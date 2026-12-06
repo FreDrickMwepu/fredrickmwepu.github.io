@@ -14,7 +14,7 @@ export const site = {
     'Fredrick Mwepu is an engineer in Zambia who designs robots from the circuit board up: electronics, CAD, software and robotics AI.',
   email: 'fredrickmwepu22@gmail.com',
   links: {
-    linkedin: 'https://www.linkedin.com/in/fredrick-mwepu',
+    linkedin: 'https://www.linkedin.com/in/fredrick-mwepu-743110211/',
     github: 'https://github.com/FreDrickMwepu',
     youtube: 'https://www.youtube.com/@fredrickmwepu22',
     company: 'https://www.plastalbotbuilders.com',
