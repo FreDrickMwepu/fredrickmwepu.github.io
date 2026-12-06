@@ -8,6 +8,7 @@ status: Both arms built in CAD on the robot; boards designed
 partners: [eo-robotics]
 group: robots
 kind: Client
+loop: loops/obward-arm.mp4
 disciplines: [mechanical, electronics]
 order: 8
 cover: ../../assets/projects/eo/both-arms-front.webp
