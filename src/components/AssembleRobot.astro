@@ -1,0 +1,47 @@
+---
+// Signature moment: loose parts fly in from the edges, the robot "assembles" (the red linocut
+// robot appears as they converge), then it drives off. Driven purely by scrolling through the
+// section. Without scroll timelines or with reduced motion it simply shows the finished robot.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import robotArt from '../assets/art/robot-linocut.png';
+
+const files = import.meta.glob<ImageMetadata>('../assets/parts/*-line.webp', { eager: true, import: 'default' });
+const art = (name: string) => files[`../assets/parts/${name}-line.webp`];
+
+// from = where it starts (viewport units, off to the sides); to = where it lands (px from centre)
+const loose = [
+  { part: 'board', w: 170, fx: '-42vw', fy: '-30vh', fr: '-40deg', tx: '-10px', ty: '-70px' },
+  { part: 'wheel', w: 110, fx: '-46vw', fy: '26vh', fr: '120deg', tx: '-150px', ty: '50px' },
+  { part: 'vwheel', w: 110, fx: '44vw', fy: '30vh', fr: '-140deg', tx: '150px', ty: '60px' },
+  { part: 'motor', w: 130, fx: '-30vw', fy: '40vh', fr: '60deg', tx: '-70px', ty: '70px' },
+  { part: 'battery', w: 130, fx: '40vw', fy: '-34vh', fr: '50deg', tx: '50px', ty: '0px' },
+  { part: 'ultrasonic', w: 110, fx: '46vw', fy: '-4vh', fr: '-30deg', tx: '210px', ty: '-20px' },
+  { part: 'servo', w: 100, fx: '-48vw', fy: '-6vh', fr: '35deg', tx: '-210px', ty: '-30px' },
+  { part: 'printed', w: 160, fx: '-4vw', fy: '46vh', fr: '-20deg', tx: '0px', ty: '20px' },
+].filter((p) => art(p.part));
+---
+
+<section class="assemble" aria-label="The RoboCore robot, built from its parts">
+  <div class="assemble-stage">
+    <div class="wrap section-head assemble-head">
+      <div>
+        <p class="eyebrow">05 · Build</p>
+        <h2>From a box of parts to a robot</h2>
+      </div>
+    </div>
+    <div class="assemble-scene">
+      {
+        loose.map((p) => (
+          <div class="loose" style={`--w:${p.w}px; --fx:${p.fx}; --fy:${p.fy}; --fr:${p.fr}; --tx:${p.tx}; --ty:${p.ty}`} aria-hidden="true">
+            <Image src={art(p.part)} alt="" widths={[220, 340]} sizes={`${p.w}px`} loading="lazy" />
+          </div>
+        ))
+      }
+      <div class="assembled">
+        <Image src={robotArt} alt="The finished RoboCore robot, drawn as a red linocut print" widths={[500, 900]} sizes="(min-width: 900px) 520px, 80vw" loading="lazy" quality={90} />
+      </div>
+    </div>
+    <p class="eyebrow assemble-hint" aria-hidden="true">Keep scrolling ↓</p>
+  </div>
+</section>

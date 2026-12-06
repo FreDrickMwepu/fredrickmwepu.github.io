@@ -1,0 +1,36 @@
+---
+import { site } from '../data/site';
+import { url, pathWithoutBase } from '../lib/url';
+
+const path = pathWithoutBase(Astro.url.pathname);
+// Work and Experiments are groups on the home page; a case page (/work/<slug>) counts as Work
+const nav = [
+  { href: '/#work', label: 'Work', match: '/work' },
+  { href: '/#experiments', label: 'Experiments' },
+  { href: '/about', label: 'About', match: '/about' },
+  { href: '/cv', label: 'CV', match: '/cv' },
+];
+const isActive = (match?: string) => !!match && (path === match || path.startsWith(`${match}/`));
+---
+
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href={url('/')} aria-label={`${site.name}, home`}>
+      <span class="monogram" aria-hidden="true">{site.shortName}</span>
+      <span class="brand-name">{site.name}</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        {
+          nav.map((n) => (
+            <li>
+              <a href={url(n.href)} aria-current={isActive(n.match) ? 'page' : undefined}>
+                {n.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

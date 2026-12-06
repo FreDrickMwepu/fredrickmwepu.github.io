@@ -1,0 +1,18 @@
+---
+// The work list now lives on the home page, grouped by what it is; this page keeps old links working.
+import { url } from '../../lib/url';
+const to = url('/#work');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${to}`} />
+    <title>Work · Fredrick Mwepu</title>
+  </head>
+  <body>
+    <p><a href={to}>The work is on the home page →</a></p>
+  </body>
+</html>

@@ -1,0 +1,107 @@
+---
+// "What I do" as a collage of equipment tiles, each in the palette, with duotone cutouts
+// overlapping the tile edges. All drawings are original SVG.
+import { Image } from 'astro:assets';
+import { disciplines } from '../data/site';
+import standCut from '../assets/cutouts/fred-at-stand.png';
+import boardCut from '../assets/cutouts/board-v2.png';
+
+const byId = Object.fromEntries(disciplines.map((d) => [d.id, d]));
+const tools = (id: string, n = 3) => byId[id].tools.slice(0, n).join(' · ');
+
+// Training curve noise and waveform bar heights (fixed so the drawing never changes)
+const noisy = '30,196 44,190 58,182 70,186 84,164 98,156 110,161 124,136 138,127 152,131 166,113 182,107 198,110 214,96 232,93 250,90 266,88 282,87';
+const bars = [10, 26, 44, 18, 60, 32, 76, 46, 28, 66, 38, 22, 52, 16, 8];
+---
+
+<div class="kit">
+  <div class="tile tile-deep kit-mech">
+    <svg class="tile-art" viewBox="0 0 300 230" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <path d="M248 22 H278 V52 M278 178 V208 H248 M52 208 H22 V178" />
+      </g>
+      <g transform="translate(0 8)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M150 70 L193.3 95 L150 120 L106.7 95 Z" fill="currentColor" fill-opacity="0.22" />
+        <path d="M150 70 L193.3 95 L193.3 145 L150 170 L106.7 145 L106.7 95 Z M106.7 95 L150 120 L193.3 95 M150 120 V170" fill="none" />
+      </g>
+      <g stroke-width="2.5" stroke-linecap="round">
+        <circle cx="258" cy="120" r="12" fill="none" stroke="currentColor" />
+        <path d="M258 113 V127 M251 120 H265" stroke="currentColor" />
+        <path d="M206 200 H232" stroke="#dd110a" />
+        <path d="M206 200 V174" stroke="currentColor" />
+        <path d="M206 200 L192 210" stroke="#84b4e6" />
+      </g>
+    </svg>
+    <p class="tile-label"><b>{byId.mechanical.label}</b><span>{tools('mechanical', 2)}</span></p>
+  </div>
+
+  <div class="tile tile-red kit-word">
+    <p class="poster-word" aria-hidden="true"><span>WHAT</span><span>I DO</span></p>
+  </div>
+
+  <div class="tile tile-sky kit-curve">
+    <p class="tile-label"><b>{byId['robotics-ai'].label}</b><span>{tools('robotics-ai', 2)}</span></p>
+    <svg class="tile-art tile-art-flow" viewBox="0 66 300 164" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path d="M30 76 V206 H284" fill="none" stroke="currentColor" stroke-width="2" />
+      <path d="M30 84 H284" fill="none" stroke="#dd110a" stroke-width="2" stroke-dasharray="6 6" />
+      <polyline points={noisy} fill="none" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.35" />
+      <path d="M30 200 C90 190 120 140 170 112 S250 90 282 88" fill="none" stroke="currentColor" stroke-width="3" />
+      <g fill="#cfe1f5" stroke="currentColor" stroke-width="2.5">
+        <circle cx="30" cy="200" r="6" />
+        <circle cx="112" cy="152" r="6" />
+        <circle cx="196" cy="101" r="6" />
+      </g>
+      <circle cx="282" cy="88" r="7" fill="#dd110a" />
+      <text x="34" y="222" font-family="JetBrains Mono Variable, monospace" font-size="11" fill="currentColor">training steps →</text>
+    </svg>
+  </div>
+
+  <div class="tile tile-blue kit-person">
+    <p class="tile-label"><b>At the bench</b><span>ICTAZ Tech Fair, 2026</span></p>
+    <figure class="cutout kit-person-cut">
+      <Image src={standCut} alt="Fredrick explaining a circuit board to visitors at the ICTAZ Tech Fair" widths={[300, 475]} sizes="230px" />
+    </figure>
+  </div>
+
+  <div class="tile tile-sand kit-elec">
+    <svg class="tile-art" viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#dd110a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+        <path d="M0 184 H90 L120 154 H200 M0 204 H110 L140 174 H230 M0 122 H60 L90 92 H150 M400 40 H322 L292 70 V122 M400 72 H342 L312 102 V160" />
+      </g>
+      <g fill="#e8d8ae" stroke="#dd110a" stroke-width="3">
+        <circle cx="200" cy="154" r="6" /><circle cx="230" cy="174" r="6" /><circle cx="150" cy="92" r="6" />
+        <circle cx="292" cy="122" r="6" /><circle cx="312" cy="160" r="6" />
+      </g>
+    </svg>
+    <p class="tile-label"><b>{byId.electronics.label}</b><span>{tools('electronics')}</span></p>
+    <figure class="cutout kit-board-cut">
+      <Image src={boardCut} alt="The RoboCore V2 controller board" widths={[400, 700, 1000]} sizes="(min-width: 900px) 360px, 80vw" />
+    </figure>
+  </div>
+
+  <div class="tile tile-deep kit-soft">
+    <p class="tile-label"><b>{byId.software.label}</b><span>{tools('software')}</span></p>
+    <svg class="tile-art tile-art-flow" viewBox="10 76 240 126" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+      <g font-family="Archivo Variable, sans-serif" font-weight="700" font-size="15">
+        <rect x="24" y="84" width="150" height="36" rx="7" fill="#dd110a" />
+        <rect x="24" y="120" width="196" height="36" rx="7" fill="#84b4e6" />
+        <rect x="24" y="156" width="124" height="36" rx="7" fill="#fbf4db" />
+        <rect x="40" y="118" width="22" height="7" rx="2" fill="#dd110a" />
+        <rect x="40" y="154" width="22" height="7" rx="2" fill="#84b4e6" />
+        <text x="38" y="108" fill="#fbf4db">forever</text>
+        <text x="38" y="144" fill="#1d3b5e">drive forward</text>
+        <text x="38" y="180" fill="#1d3b5e">wait 1 s</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="tile tile-red kit-wave">
+    <p class="tile-label"><b>Sensors</b><span>IMU · encoders · sonar</span></p>
+    <svg class="tile-art tile-art-flow" viewBox="0 90 160 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path d="M8 140 H152" stroke="currentColor" stroke-opacity="0.4" stroke-width="1" />
+      <g fill="currentColor">
+        {bars.map((h, i) => <rect x={12 + i * 9.4} y={140 - h / 2} width="5.2" height={h} rx="2.6" />)}
+      </g>
+    </svg>
+  </div>
+</div>

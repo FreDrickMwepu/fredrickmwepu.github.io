@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { disciplineLabel } from '../data/site';
+import { url } from '../lib/url';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { project, headingLevel = 'h3' } = Astro.props;
+const d = project.data;
+const Heading = headingLevel;
+---
+
+<article class="card" data-disciplines={d.disciplines.join(' ')}>
+  <a class="card-link" href={url(`/work/${project.id}`)}>
+    <div class:list={['card-media', `fit-${d.coverFit}`, { 'card-media-empty': !d.cover }]}>
+      {
+        d.cover ? (
+          <Image src={d.cover} alt={d.coverAlt} widths={[480, 800, 1100]} sizes="(min-width: 760px) 560px, 100vw" />
+        ) : (
+          <span class="media-label" aria-hidden="true">{disciplineLabel(d.disciplines[0])}</span>
+        )
+      }
+    </div>
+    <div class="card-body">
+      <Heading class="card-title">{d.title}</Heading>
+      <p class="card-summary">{d.summary}</p>
+      <ul class="chips" aria-label="Disciplines">
+        {d.disciplines.map((x) => <li class="chip">{disciplineLabel(x)}</li>)}
+        {d.year && <li class="chip">{d.year}</li>}
+      </ul>
+    </div>
+  </a>
+</article>

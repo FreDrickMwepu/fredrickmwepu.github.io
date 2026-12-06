@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import WorkGroups from '../components/WorkGroups.astro';
+import { site, workGroups } from '../data/site';
+import { url } from '../lib/url';
+import robotArt from '../assets/art/robot-linocut.png';
+import studio from '../assets/cutouts/fred-studio.png';
+import unoLine from '../assets/parts/uno-line.webp';
+
+// the ticker names what's below: the groups of work
+const tickerOnce = [...workGroups.map((g) => g.title.toUpperCase()), 'ZAMBIA'].join(' ✦ ') + ' ✦ ';
+const tickerText = tickerOnce + tickerOnce;
+---
+
+<Base parts={24} partsStart={4}>
+  <section class="wrap hero">
+    <!-- decorative: an Arduino drawing behind the big letters -->
+    <div class="hero-part hero-part-uno" aria-hidden="true"><Image src={unoLine} alt="" widths={[300, 440]} sizes="300px" /></div>
+    <p class="poster-word" aria-hidden="true"><span>FRED</span><span>RICK</span></p>
+    <div class="hero-art" style={`--art: url(${robotArt.src})`}>
+      <Image
+        src={robotArt}
+        alt="The RoboCore robot drawn as a red linocut print"
+        widths={[600, 900, 1183]}
+        sizes="(min-width: 1100px) 760px, 92vw"
+        quality={92}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="hero-copy">
+      <div>
+        <p class="eyebrow">{site.name} · {site.location}</p>
+        <h1 style="margin-top: 12px">I build robots from the circuit board up.</h1>
+      </div>
+      <div>
+        <p class="lead">
+          I got into robotics through competitions and stayed for one moment: a learner watching a robot they built
+          move for the first time. Everything here chases that moment, from the robots and the boards inside them to the
+          software that teaches them, plus a few experiments I made just to see what would happen.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-accent" href="#work">See the work</a>
+          <a class="btn btn-outline" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker-clip" aria-hidden="true">
+    <div class="ticker">
+      <div class="ticker-track"><span>{tickerText}</span><span>{tickerText}</span></div>
+    </div>
+  </div>
+
+  <div id="work">
+    <WorkGroups />
+  </div>
+
+  <section class="wrap section split">
+    <figure class="cutout cutout-tilt-l home-cutout">
+      <Image
+        src={studio}
+        alt="Studio portrait of Fredrick smiling with his arms crossed"
+        widths={[400, 582]}
+        sizes="(min-width: 900px) 380px, 80vw"
+      />
+    </figure>
+    <div>
+      <p class="eyebrow">Off the bench</p>
+      <h2>Hi, I'm Fredrick.</h2>
+      <p>
+        When I'm not building, I'm studying computer engineering at the Copperbelt University, or teaching
+        other people to build.
+      </p>
+      <p>
+        I like owning the whole stack: the board, the parts, the code, and the explanation that makes it make sense.
+      </p>
+      <a class="link-arrow" href={url('/about')}>More about me →</a>
+    </div>
+  </section>
+</Base>

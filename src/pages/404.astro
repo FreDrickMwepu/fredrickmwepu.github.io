@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+import robotArt from '../assets/art/robot-linocut.png';
+import peek from '../assets/cutouts/fred-peek.png';
+---
+
+<Base title="Page not found" parts={3} partsStart={30}>
+  <section class="wrap not-found">
+    <p class="poster-word" aria-hidden="true">404</p>
+    <div class="hero-art" aria-hidden="true" style={`--art: url(${robotArt.src})`}>
+      <Image src={robotArt} alt="" widths={[600, 900]} sizes="(min-width: 1000px) 620px, 64vw" quality={92} />
+    </div>
+    <h1>This robot took a wrong turn.</h1>
+    <p>The page you were looking for isn't here. It may have moved, or the link has a typo.</p>
+    <div class="btn-row">
+      <a class="btn btn-accent" href={url('/')}>Back to home</a>
+      <a class="btn btn-outline" href={url('/#work')}>See my work</a>
+    </div>
+    <figure class="cutout cutout-tilt-l peek-cutout">
+      <Image src={peek} alt="Fredrick peeking up at the camera from under a cap" widths={[200, 400]} sizes="200px" />
+    </figure>
+  </section>
+</Base>

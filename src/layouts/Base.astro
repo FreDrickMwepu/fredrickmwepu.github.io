@@ -1,0 +1,136 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PartsLayer from '../components/PartsLayer.astro';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  parts?: number; // floating background parts on this page
+  partsStart?: number; // % down the page where they start
+  description?: string;
+}
+
+const { title, description = site.description, parts = 10, partsStart = 6 } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.headline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <meta name="theme-color" content="#84B4E6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="author" content={site.name} />
+    <script is:inline>
+      // Turn scroll motion on before first paint, unless the visitor prefers reduced motion.
+      // If the reveal script below hasn't started within 2.5 s, switch it off so nothing stays hidden.
+      (function () {
+        if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!('IntersectionObserver' in window)) return;
+        var root = document.documentElement;
+        root.classList.add('motion');
+        setTimeout(function () { if (!window.__motionReady) root.classList.remove('motion'); }, 2500);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <div class="page-body">
+      <PartsLayer count={parts} start={partsStart} />
+      <main id="main"><slot /></main>
+    </div>
+    <Footer />
+    <script>
+      const root = document.documentElement;
+      if (root.classList.contains('motion')) {
+        (window as unknown as { __motionReady: boolean }).__motionReady = true;
+
+        const groups = [
+          '.section-head, .page-head > :not(.cutout), .case-head > *, .proof-item, .card, .wcard, .tile, .skill, .steps li, ' +
+            '.photo-row figure, .row, .facts > div, .gallery figure, .journey-photo, .timeline li, .split > div, ' +
+            '.cover-frame, .case-sheet, .cv-grid, .filters, .footer-grid > *',
+          '.cutout, .collage-item',
+          '.band .poster-word, .site-footer .poster-word',
+          '.timeline',
+        ];
+        const targets = new Set<HTMLElement>();
+        for (const sel of groups) document.querySelectorAll<HTMLElement>(sel).forEach((el) => targets.add(el));
+
+        // Stagger siblings of the same kind: 0, 1, 2 ... capped so long lists don't drag
+        for (const el of targets) {
+          if (!el.parentElement) continue;
+          const kin = [...el.parentElement.children].filter((c) => targets.has(c as HTMLElement));
+          el.style.setProperty('--i', String(Math.min(kin.indexOf(el), 6)));
+        }
+
+        // Count the leading number up (8,000+  100+  24 of 600+); years like 2026 stay still
+        const fmt = new Intl.NumberFormat('en-US');
+        const countUp = (el: HTMLElement) => {
+          const text = (el.textContent ?? '').trim();
+          const m = text.match(/^(\d[\d,]*)([\s\S]*)$/);
+          if (!m) return;
+          const target = Number(m[1].replace(/,/g, ''));
+          if (!m[1].includes(',') && target >= 1900 && target <= 2100) return;
+          const start = performance.now();
+          const step = (now: number) => {
+            const p = Math.min(1, (now - start) / 1400);
+            el.textContent = fmt.format(Math.round(target * (1 - Math.pow(1 - p, 3)))) + m[2];
+            if (p < 1) requestAnimationFrame(step);
+          };
+          el.textContent = '0' + m[2];
+          requestAnimationFrame(step);
+        };
+
+        // Watch each element itself, except the giant poster words: they start fully clipped,
+        // and Chrome counts a clipped element as off screen, so watch their container instead.
+        const watch = new Map<Element, HTMLElement[]>();
+        for (const el of targets) {
+          const key = el.classList.contains('poster-word') && el.parentElement ? el.parentElement : el;
+          watch.set(key, [...(watch.get(key) ?? []), el]);
+        }
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (!e.isIntersecting) continue;
+              for (const el of watch.get(e.target) ?? []) {
+                el.classList.add('is-in');
+                el.querySelectorAll<HTMLElement>('.proof-value').forEach(countUp);
+              }
+              io.unobserve(e.target);
+            }
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+        );
+        watch.forEach((_, key) => io.observe(key));
+
+        // Browsers without CSS scroll timelines (e.g. Firefox): feed the scroll position to the
+        // wood-grain drift through --sy, at most once per frame.
+        if (!CSS.supports('animation-timeline: view()')) {
+          let frame = 0;
+          const update = () => {
+            frame = 0;
+            root.style.setProperty('--sy', String(Math.round(window.scrollY)));
+          };
+          window.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+          update();
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,318 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { disciplineLabel, workGroups } from '../../data/site';
+import { url } from '../../lib/url';
+import jersey from '../../assets/cutouts/fred-jersey.png';
+import { iconSvg, toolIcon } from '../../lib/icons';
+import { partners } from '../../data/partners';
+import Chapters from '../../components/Chapters.astro';
+import '../../styles/flow-icons.css';
+
+export async function getStaticPaths() {
+  // same order as the home page: by group, flagships first, then order
+  const groupIndex = (g: string) => workGroups.findIndex((w) => w.id === g);
+  const rank = (p: { data: { kind: string; featured: boolean } }) => (p.data.kind === 'Flagship' ? 0 : p.data.featured ? 1 : 2);
+  const all = (await getCollection('projects', (p) => !p.data.draft)).sort(
+    (a, b) =>
+      groupIndex(a.data.group) - groupIndex(b.data.group) ||
+      rank(a) - rank(b) ||
+      a.data.order - b.data.order,
+  );
+  return all.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: all[(i + 1) % all.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { Content, headings } = await render(project);
+const d = project.data;
+const group = workGroups.find((w) => w.id === d.group);
+const backHref = `/#${d.group}`;
+// Story pages: each "## Chapter" in the markdown becomes a numbered entry in the chapter list
+const chapters = d.story ? headings.filter((h) => h.depth === 2) : [];
+// a story with pictures inline doesn't need the gallery below; one without keeps it (posters, photo sets)
+const showGallery = d.gallery.length > 0 && !(chapters.length > 0 && /!\[/.test(project.body ?? ''));
+// Photo galleries are a bento grid on 6 columns that always fills its rows: a big lead tile with two stacked
+// beside it, then rows of three or two (or one full-width tile). Posters keep their masonry wall instead.
+const isWall = d.group === 'design';
+// a set of upright photos (phone shots) gets upright tiles instead: rows of three, or pairs
+const portraitSet = d.gallery.length > 1 && d.gallery.every((g) => g.src.height > g.src.width * 1.1);
+function bentoSpans(n: number, portrait = false): string[] {
+  if (portrait) {
+    const out: string[] = [];
+    for (let r = n; r > 0; ) {
+      if (r === 4 || r === 2) { out.push(...Array(r).fill('b-half b-port')); r = 0; }
+      else { out.push('b-third b-port', 'b-third b-port', 'b-third b-port'); r -= 3; }
+    }
+    return out;
+  }
+  if (n === 1) return ['b-full'];
+  if (n === 2) return ['b-half b-tall', 'b-half b-tall'];
+  const spans = ['b-lead', 'b-side', 'b-side'];
+  let r = n - 3;
+  while (r > 0) {
+    if (r === 4) { spans.push('b-half', 'b-half', 'b-half', 'b-half'); r = 0; }
+    else if (r >= 3) { spans.push('b-third', 'b-third', 'b-third'); r -= 3; }
+    else if (r === 2) { spans.push('b-half', 'b-half'); r = 0; }
+    else { spans.push('b-full'); r = 0; }
+  }
+  return spans;
+}
+const spans = bentoSpans(d.gallery.length, portraitSet);
+// a gallery tile with a video plays it (muted, looping, only while on screen); its picture is the poster
+const posters = await Promise.all(d.gallery.map((g) => (g.video ? getImage({ src: g.src, width: 1280, format: 'webp' }) : null)));
+// the organisations row under the title (a typo in an id stops the build rather than vanishing quietly)
+const orgs = d.partners.map((id) => {
+  const p = partners[id];
+  if (!p) throw new Error(`${project.id}: unknown partner "${id}" (see src/data/partners.ts)`);
+  return p;
+});
+const LOGO_H = 40;
+---
+
+<Base title={d.title} description={d.summary}>
+  <article>
+    <header class="wrap case-head">
+      <a class="back" href={url(backHref)}>← {group?.title ?? 'Work'}</a>
+      <ul class="chips" aria-label="Disciplines">
+        {d.disciplines.map((x) => <li class="chip">{disciplineLabel(x)}</li>)}
+      </ul>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+      <dl class="meta">
+        {
+          d.year && (
+            <div>
+              <dt>Year</dt>
+              <dd>{d.year}</dd>
+            </div>
+          )
+        }
+        <div>
+          <dt>My role</dt>
+          <dd>{d.role}</dd>
+        </div>
+        {
+          d.team && (
+            <div>
+              <dt>Team</dt>
+              <dd>{d.team}</dd>
+            </div>
+          )
+        }
+        <div>
+          <dt>Status</dt>
+          <dd>{d.status}</dd>
+        </div>
+      </dl>
+      {
+        orgs.length > 0 && (
+          <div class="orgs">
+            <p class="orgs-label" id="orgs-label">With</p>
+            <ul class="org-list" aria-labelledby="orgs-label">
+              {orgs.map((o) => (
+                <li class:list={['org', { 'org-named': o.named || (!o.logo && !o.svg) }]} title={o.name}>
+                  {o.logo && o.named ? (
+                    <>
+                      <Image src={o.logo} alt="" layout="fixed" height={LOGO_H} width={Math.round((LOGO_H * o.logo.width) / o.logo.height)} densities={[1, 2]} />
+                      <span>{o.name}</span>
+                    </>
+                  ) : o.logo ? (
+                    <Image src={o.logo} alt={o.name} layout="fixed" height={LOGO_H} width={Math.round((LOGO_H * o.logo.width) / o.logo.height)} densities={[1, 2]} />
+                  ) : o.svg ? (
+                    <span class="org-svg" role="img" aria-label={o.name} set:html={o.svg} />
+                  ) : (
+                    <>
+                      <Fragment set:html={iconSvg(o.icon ?? 'ui/users')} />
+                      <span>{o.name}</span>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      {
+        d.tools.length > 0 && (
+          <div class="orgs">
+            <p class="orgs-label" id="tools-label">Tools</p>
+            <ul class="tool-list" aria-labelledby="tools-label">
+              {d.tools.map((t) => (
+                <li>
+                  <Fragment set:html={toolIcon(t)} />
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      {
+        d.links.length > 0 && (
+          <div class="orgs">
+            <p class="orgs-label" id="links-label">Links</p>
+            <ul class="head-links" aria-labelledby="links-label">
+              {d.links.map((l) => (
+                <li>
+                  <a href={l.url} rel="noopener">
+                    {l.label} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </header>
+
+    <div class="wrap">
+      {
+        d.cover && (
+          <div class:list={['cover-frame', `fit-${d.coverFit}`]}>
+            <Image
+              src={d.cover}
+              alt={d.coverAlt}
+              widths={[640, 1024, 1600]}
+              sizes="(min-width: 1224px) 1160px, 100vw"
+              loading="eager"
+            />
+          </div>
+        )
+      }
+      {
+        d.facts.length > 0 && (
+          <dl class="facts">
+            {d.facts.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
+    </div>
+
+    <div class="wrap"><div class="sheet case-sheet"><div class="case-body">
+      <div class="story-col">
+        {
+          chapters.length > 0 && (
+            // a slim bar that sticks under the header while reading: where you are, and one segment per chapter
+            <nav class="chapter-bar" aria-label="Chapters">
+              <p class="chapter-now" aria-live="polite">
+                <span class="chapter-count"><span class="chapter-num">01</span> / {String(chapters.length).padStart(2, '0')}</span>
+                <b class="chapter-name">{chapters[0].text}</b>
+              </p>
+              <ol class="chapter-ticks">
+                {chapters.map((c, i) => (
+                  <li>
+                    <a href={`#${c.slug}`} aria-label={`${String(i + 1).padStart(2, '0')} ${c.text}`} title={c.text}></a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )
+        }
+        <div class:list={['prose', { story: chapters.length > 0 }]}>
+          {chapters.length > 0 ? <Chapters><Content /></Chapters> : <Content />}
+        </div>
+      </div>
+    </div></div></div>
+
+    {
+      showGallery && (
+        <section class:list={['wrap', 'gallery', isWall ? ['gallery-wall', { 'gallery-wall-2': d.gallery.length <= 4 }] : 'bento']} aria-label={isWall ? 'The posters' : 'More images'}>
+          {d.gallery.map((g, i) => (
+            <figure class:list={isWall ? undefined : [spans[i], { 'b-contain': ['webp', 'png'].includes(g.src.format) }]}>
+              {d.group === 'design' ? (
+                // posters open full size in a new tab
+                <a href={g.src.src} target="_blank" rel="noopener" aria-label={`${g.alt} (opens full size)`}>
+                  <Image src={g.src} alt={g.alt} widths={[480, 800, 1200]} sizes="(min-width: 1000px) 380px, (min-width: 640px) 50vw, 100vw" />
+                </a>
+              ) : g.video ? (
+                <video muted loop playsinline preload="none" poster={posters[i]?.src} aria-label={g.alt}>
+                  <source src={url(g.video)} type="video/mp4" />
+                </video>
+              ) : (
+                <Image src={g.src} alt={g.alt} widths={[480, 800, 1200]} sizes="(min-width: 1224px) 780px, (min-width: 760px) 66vw, 100vw" />
+              )}
+              {g.caption && <figcaption>{g.caption}</figcaption>}
+            </figure>
+          ))}
+        </section>
+      )
+    }
+
+    <nav class="wrap next" aria-label="Next project">
+      <a href={url(`/work/${next.id}`)}>
+        <span class="eyebrow">Next project</span>
+        <span class="next-title">{next.data.title} →</span>
+      </a>
+      <figure class="cutout cutout-tilt-r next-cutout" aria-hidden="true">
+        <Image src={jersey} alt="" widths={[200, 400]} sizes="160px" />
+      </figure>
+    </nav>
+  </article>
+</Base>
+
+<script>
+  // Story pages: the chapter bar shows the chapter being read, and each segment fills as its chapter is read
+  const bar = document.querySelector<HTMLElement>('.chapter-bar');
+  const heads = [...document.querySelectorAll<HTMLElement>('.story h2[id]')];
+  if (bar && heads.length) {
+    const story = document.querySelector<HTMLElement>('.prose.story')!;
+    const ticks = [...bar.querySelectorAll<HTMLAnchorElement>('.chapter-ticks a')];
+    const num = bar.querySelector('.chapter-num')!;
+    const name = bar.querySelector('.chapter-name')!;
+    let frame = 0;
+    let shown = -1;
+    const mark = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.4;
+      const tops = heads.map((h) => h.getBoundingClientRect().top);
+      const end = story.getBoundingClientRect().bottom;
+      let current = 0;
+      tops.forEach((top, i) => {
+        if (top < line) current = i;
+      });
+      ticks.forEach((a, i) => {
+        const start = tops[i];
+        const stop = i + 1 < tops.length ? tops[i + 1] : end;
+        const p = Math.max(0, Math.min(1, (line - start) / Math.max(1, stop - start)));
+        a.style.setProperty('--p', p.toFixed(3));
+        if (i === current) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+      if (current !== shown) {
+        shown = current;
+        num.textContent = String(current + 1).padStart(2, '0');
+        name.textContent = heads[current].textContent ?? '';
+      }
+      // a line under the bar only while it is stuck under the header
+      const stickTop = parseFloat(getComputedStyle(bar).top) || 0;
+      bar.classList.toggle('is-stuck', bar.getBoundingClientRect().top <= stickTop + 1 && tops[0] < stickTop + bar.offsetHeight);
+    };
+    const soon = () => {
+      if (!frame) frame = requestAnimationFrame(mark);
+    };
+    mark();
+    addEventListener('scroll', soon, { passive: true });
+    addEventListener('resize', soon);
+  }
+  // videos in the story and in the gallery play while on screen (a story video keeps its controls)
+  const clips = document.querySelectorAll<HTMLVideoElement>('.story-video video, .bento video');
+  if (clips.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      }
+    }, { threshold: 0.4 });
+    clips.forEach((v) => io.observe(v));
+  }
+</script>

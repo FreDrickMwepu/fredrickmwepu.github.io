@@ -1,0 +1,266 @@
+---
+// Decorative parts floating behind the page content. Not content: aria-hidden, no links.
+// Parts come from src/assets/parts (made by tools/parts/make_parts.py): <name>-red / <name>-line.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { pathWithoutBase } from '../lib/url';
+
+interface Props {
+  count?: number; // how many parts on this page
+  start?: number; // first part starts this far down the page (%), e.g. below a hero
+  from?: number; // where this page starts in the catalogue (defaults by page, see below)
+}
+const { count = 8, start = 6 } = Astro.props;
+
+const files = import.meta.glob<ImageMetadata>('../assets/parts/*.webp', { eager: true, import: 'default' });
+const art = (name: string) => files[`../assets/parts/${name}.webp`];
+
+// Every part on the site, with its width (px at mid depth). Neighbours are mixed (boards, mechanics,
+// tools, space) because each page shows a run of consecutive parts.
+const catalogue: { part: string; w: number }[] = [
+  // home (12)
+  { part: 'uno', w: 170 }, { part: 'servo', w: 130 }, { part: 'gear', w: 150 }, { part: 'board', w: 170 },
+  { part: 'rocket', w: 90 }, { part: 'vwheel', w: 130 }, { part: 'breadboard', w: 180 }, { part: 'esp32', w: 150 },
+  { part: 'ultrasonic', w: 150 }, { part: 'wheel', w: 150 }, { part: 'ribbon', w: 190 }, { part: 'robotcar', w: 160 },
+  // work (8)
+  { part: 'uno2', w: 160 }, { part: 'mechanism', w: 160 }, { part: 'bearing', w: 140 }, { part: 'esp32s', w: 150 },
+  { part: 'shuttle', w: 120 }, { part: 'motor', w: 140 }, { part: 'l298n', w: 150 }, { part: 'arm', w: 150 },
+  // about (8)
+  { part: 'uno3', w: 170 }, { part: 'spring', w: 150 }, { part: 'printer3d', w: 180 }, { part: 'imu', w: 140 },
+  { part: 'spaceship', w: 170 }, { part: 'stepper', w: 140 }, { part: 'multimeter', w: 110 }, { part: 'battery', w: 150 },
+  // lab (8)
+  { part: 'uno4', w: 160 }, { part: 'resistors', w: 120 }, { part: 'calipers', w: 160 }, { part: 'circuit', w: 170 },
+  { part: 'launch', w: 120 }, { part: 'screws', w: 160 }, { part: 'iron', w: 170 }, { part: 'diyrobot', w: 130 },
+  // cv (8)
+  { part: 'uno5', w: 150 }, { part: 'capacitor', w: 140 }, { part: 'shuttle2', w: 160 }, { part: 'leds', w: 150 },
+  { part: 'uno6', w: 160 }, { part: 'printed', w: 160 }, { part: 'spaceship2', w: 170 }, { part: 'caps', w: 150 },
+];
+
+// Home (24 parts), About and CV (10 each) between them show every part; other pages (case
+// studies, 404) start at a point taken from their path, so they differ but stay the same per build.
+const pageStart: Record<string, number> = { '/': 0, '/about': 24, '/cv': 34 };
+const path = pathWithoutBase(Astro.url.pathname);
+const hash = [...path].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const from = Astro.props.from ?? pageStart[path] ?? hash % catalogue.length;
+
+type Depth = 'far' | 'mid' | 'near';
+// Placement by position on the page: alternate sides, cycle the depths. Near parts are the red
+// linocut ones (the rarest); far and mid parts are cream line drawings.
+const slots: { side: 'left' | 'right'; depth: Depth; r: number }[] = [
+  { side: 'right', depth: 'mid', r: -14 },
+  { side: 'left', depth: 'far', r: -12 },
+  { side: 'right', depth: 'near', r: 8 },
+  { side: 'left', depth: 'mid', r: 14 },
+  { side: 'right', depth: 'far', r: 18 },
+  { side: 'left', depth: 'near', r: -10 },
+];
+const SIZE = 1.4; // all parts, on top of the per-part width
+const scale: Record<Depth, number> = { far: 0.8, mid: 1, near: 0.9 };
+// px moved while crossing the screen; kept small so parts can sit in the gaps between text
+const travel: Record<Depth, number> = { far: 12, mid: 20, near: 30 };
+const spins = (name: string) => name.includes('wheel') || name === 'gear' || name === 'bearing';
+
+const parts = Array.from({ length: Math.max(0, count) }, (_, i) => {
+  const c = catalogue[(from + i) % catalogue.length];
+  const s = slots[i % slots.length];
+  const red = s.depth === 'near';
+  const w = Math.round(c.w * SIZE * scale[s.depth]);
+  const x = red ? '1%' : `-${Math.round(w * 0.3)}px`; // line parts tuck partly off the edge
+  const top = start + ((i + 0.5) * (97 - start)) / count;
+  const spin = spins(c.part);
+  return { ...s, part: c.part, i, w, x, top, red, spin, r: spin ? 0 : s.r, src: art(`${c.part}-${red ? 'red' : 'line'}`) };
+}).filter((p) => p.src);
+---
+
+{
+  parts.length > 0 && (
+    <div class="parts-layer" aria-hidden="true">
+      {parts.map((p) => (
+        <div
+          class:list={['part', `part-${p.depth}`, p.red ? 'part-red' : 'part-line', { 'part-spin': p.spin }]}
+          data-side={p.side}
+          data-top={p.top.toFixed(2)}
+          style={`top:${p.top.toFixed(1)}%; ${p.side}:${p.x}; --w:${p.w}px; --r:${p.r}deg; --a:${travel[p.depth]}px; --i:${p.i}`}
+        >
+          <Image src={p.src} alt="" widths={[220, 440]} sizes={`${p.w}px`} loading="lazy" />
+        </div>
+      ))}
+    </div>
+  )
+}
+
+<script>
+  // Without this the parts sit at fixed spots and many end up behind cards, photos and bands.
+  // Once the page has laid out, each part moves to an open patch of blue near its spot: it may tuck
+  // partly behind a card, photo or band (that just hides a bit of it), but it never slides behind
+  // text on the open page, at any point of its scroll drift, and never onto another part. A part
+  // with no room anywhere is left out. Runs again when the width changes.
+  type Box = [number, number, number, number]; // left, top, right, bottom (layer coordinates)
+  type Shape = { w: number; h: number; cos: number; sin: number; a: number };
+  const PAD = 12;
+
+  function obstacles(main: HTMLElement, o: DOMRect) {
+    const text: Box[] = [], box: Box[] = [];
+    // Content that has not scrolled into view yet waits a little lower (scroll reveals); measure
+    // where it will be, by taking the translate of its ancestors back out.
+    const lift = new Map<Element, number>();
+    const offsetOf = (el: Element | null): number => {
+      if (!el || el === main) return 0;
+      if (lift.has(el)) return lift.get(el)!;
+      const t = getComputedStyle(el).translate.split(' ');
+      const v = (t.length > 1 ? parseFloat(t[1]) || 0 : 0) + offsetOf(el.parentElement);
+      lift.set(el, v);
+      return v;
+    };
+    const rect = (r: DOMRect, dy: number): Box => [r.left - o.left - PAD, r.top - o.top - dy - PAD, r.right - o.left + PAD, r.bottom - o.top - dy + PAD];
+    const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (!n.nodeValue?.trim()) continue;
+      const dy = offsetOf(n.parentElement);
+      range.selectNodeContents(n);
+      for (const r of range.getClientRects()) if (r.width > 2 && r.height > 2) text.push(rect(r, dy)); // line boxes only
+    }
+    for (const el of main.querySelectorAll<HTMLElement | SVGElement>('*')) {
+      if (el instanceof SVGElement && !(el instanceof SVGSVGElement)) continue;
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      const media = /^(img|svg|video|canvas|iframe)$/i.test(el.tagName);
+      const clipText = `${cs.backgroundClip} ${cs.getPropertyValue('-webkit-background-clip')}`.includes('text');
+      const rgba = cs.backgroundColor.match(/[\d.]+/g);
+      const alpha = rgba ? (rgba.length > 3 ? Number(rgba[3]) : 1) : 0;
+      if (media || (!clipText && (alpha > 0.5 || cs.backgroundImage !== 'none'))) {
+        const r = el.getBoundingClientRect();
+        // cut-outs and the robot art are see-through around their edges: a part tucked behind one
+        // shows through and looks like a pile-up, so treat them like text (keep clear)
+        const seeThrough = media && el.closest('.hero-art, .hero-part, .cutout, .collage-item');
+        if (r.width > 2 && r.height > 2) (seeThrough ? text : box).push(rect(r, offsetOf(el)));
+      }
+    }
+    return { text, box };
+  }
+
+  function covered(x: number, y: number, s: Shape, W: number, text: Box[], box: Box[]) {
+    // Sample the part (box at x, y, turned by its tilt) on a grid. box = share tucked behind cards,
+    // photos and bands; text = share that meets text on the open page at any point of its drift
+    // (text boxes are stretched up and down by the drift a). Peeking off the page edge is fine as
+    // long as most of the part is on the page.
+    let inBox = 0, onText = 0, onPage = 0;
+    const N = 8, cx = x + s.w / 2, cy = y + s.h / 2;
+    for (let i = 0; i < N; i++) {
+      for (let j = 0; j < N; j++) {
+        const lx = ((i + 0.5) / N - 0.5) * s.w, ly = ((j + 0.5) / N - 0.5) * s.h;
+        const px = cx + lx * s.cos - ly * s.sin, py = cy + lx * s.sin + ly * s.cos;
+        if (px < 0 || px > W) continue;
+        onPage++;
+        if (box.some((b) => px > b[0] && px < b[2] && py > b[1] && py < b[3])) inBox++;
+        else if (text.some((b) => px > b[0] && px < b[2] && py > b[1] - s.a && py < b[3] + s.a)) onText++;
+      }
+    }
+    // seen = share of the whole part that shows (on the page and not tucked behind anything)
+    return onPage < N * N * 0.55 ? { box: 1, text: 1, seen: 0 } : { box: inBox / onPage, text: onText / onPage, seen: (onPage - inBox) / (N * N) };
+  }
+
+  function place() {
+    const layer = document.querySelector<HTMLElement>('.parts-layer');
+    const main = document.querySelector<HTMLElement>('#main');
+    if (!layer || !main) return;
+    const parts = [...layer.querySelectorAll<HTMLElement>('.part')];
+    parts.forEach((p) => p.classList.remove('part-off'));
+    const shown = parts.filter((p) => getComputedStyle(p).display !== 'none'); // far parts are off on phones
+    if (!shown.length) return;
+    const o = layer.getBoundingClientRect();
+    const W = layer.clientWidth, H = layer.clientHeight;
+    const { text, box } = obstacles(main, o);
+    const tops = shown.map((p) => (Number(p.dataset.top) / 100) * H);
+    // Parts drift up and down by --a × --drift while you scroll (CSS part-float) and bob a little.
+    const moving = CSS.supports('animation-timeline: view()') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const drift = moving ? Number(getComputedStyle(layer).getPropertyValue('--drift')) || 1 : 0;
+    const shape = (p: HTMLElement): Shape => {
+      const turn = ((parseFloat(p.style.getPropertyValue('--r')) || 0) * Math.PI) / 180; // spinning parts are round, 0
+      const a = (parseFloat(p.style.getPropertyValue('--a')) || 0) * drift + (moving ? 8 : 0);
+      return { w: p.offsetWidth, h: p.offsetHeight, cos: Math.cos(turn), sin: Math.sin(turn), a };
+    };
+    const gap = shown.length > 1 ? (tops[tops.length - 1] - tops[0]) / (shown.length - 1) : H / 3;
+    const reach = Math.max(160, gap * 0.75); // how far up or down a part may move to find room
+    const xFor = (right: boolean, w: number, f: number) => (right ? W - w * f : w * f - w); // f = share of the width on the page
+    const inBounds = (right: boolean, x: number, w: number) => (right ? x >= W * 0.35 : x + w <= W * 0.65);
+    const nearRows = (list: Box[], y0: number, y1: number) => list.filter((b) => b[3] > y0 && b[1] < y1);
+    // highest a part may sit: its tilted outline and drift must stay below the top of the layer
+    // (the sticky header sits right above it)
+    const minTop = (s: Shape) => s.a + (Math.abs(s.w * s.sin) + Math.abs(s.h * s.cos) - s.h) / 2 + 12;
+
+    const placed: { right: boolean; cy: number }[] = [];
+    const put = (p: HTMLElement, x: number, y: number, s: Shape) => {
+      p.style.top = `${y}px`;
+      p.style.left = `${x}px`;
+      p.style.right = 'auto';
+      // later parts treat this one like text: its turned outline plus a margin, never overlapped
+      const ex = (Math.abs(s.w * s.cos) + Math.abs(s.h * s.sin) - s.w) / 2 + 20;
+      const ey = (Math.abs(s.w * s.sin) + Math.abs(s.h * s.cos) - s.h) / 2 + 20 + s.a;
+      text.push([x - ex, y - ey, x + s.w + ex, y + s.h + ey]);
+      placed.push({ right: x + s.w / 2 > W / 2, cy: y + s.h / 2 });
+    };
+
+    // 1. near its own spot, on its own side
+    const homeless: HTMLElement[] = [];
+    for (const [k, p] of shown.entries()) {
+      const s = shape(p), right = p.dataset.side === 'right';
+      const y0 = tops[k] - reach - s.a - s.w, y1 = tops[k] + reach + s.h + s.a + s.w;
+      const t = nearRows(text, y0, y1), b = nearRows(box, y0, y1);
+      let best: { x: number; y: number; score: number } | null = null;
+      for (let dy = 0; dy <= reach; dy += 20) {
+        for (const y of dy ? [tops[k] + dy, tops[k] - dy] : [tops[k]]) {
+          if (y < minTop(s) || y + s.h > H) continue;
+          for (const f of [0.6, 0.75, 0.9, 1.05, 1.25, 1.6, 2.1, 2.8, 3.6]) {
+            const x = xFor(right, s.w, f);
+            if (!inBounds(right, x, s.w)) continue;
+            const c = covered(x, y, s, W, t, b);
+            if (c.text > 0.02 || c.seen < 0.5) continue;
+            // prefer: little tucked away, close to its spot, mostly on the page, near the edge
+            const score = c.box * 4 + (dy / reach) * 0.6 + Math.max(0, 1 - f) * 1.2 + Math.max(0, f - 1.05) * 0.05;
+            if (!best || score < best.score) best = { x, y, score };
+          }
+        }
+      }
+      if (best) put(p, best.x, best.y, s);
+      else homeless.push(p);
+    }
+
+    // 2. no room there: the most open free patch anywhere on the page, away from the other parts
+    for (const p of homeless) {
+      const s = shape(p);
+      let best: { x: number; y: number; room: number } | null = null;
+      for (let y = minTop(s); y + s.h <= H; y += 48) {
+        const y0 = y - s.a - s.w, y1 = y + s.h + s.a + s.w;
+        const t = nearRows(text, y0, y1), b = nearRows(box, y0, y1);
+        for (const right of [true, false]) {
+          // distance to the nearest part on the same side of the page
+          const room = Math.min(...placed.filter((c) => c.right === right).map((c) => Math.abs(c.cy - (y + s.h / 2))), Infinity);
+          if (room < 200 || (best && room <= best.room)) continue;
+          for (const f of [0.92, 1.05, 0.8, 1.25, 1.6, 0.66, 2.1, 2.8, 3.6]) {
+            const x = xFor(right, s.w, f);
+            if (!inBounds(right, x, s.w)) continue;
+            const c = covered(x, y, s, W, t, b);
+            if (c.text <= 0.02 && c.seen >= 0.6) { best = { x, y, room }; break; }
+          }
+        }
+      }
+      if (best) put(p, best.x, best.y, s);
+      else p.classList.add('part-off');
+    }
+    layer.classList.add('is-placed');
+  }
+
+  let lastWidth = 0;
+  const run = () => requestAnimationFrame(() => { lastWidth = innerWidth; place(); });
+  document.fonts?.ready.then(run);
+  if (document.readyState === 'complete') run();
+  else addEventListener('load', run);
+  let timer = 0;
+  addEventListener('resize', () => {
+    if (innerWidth === lastWidth) return; // phones fire resize when the address bar slides
+    clearTimeout(timer);
+    timer = window.setTimeout(run, 200);
+  });
+</script>

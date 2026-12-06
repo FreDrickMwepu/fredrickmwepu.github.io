@@ -1,0 +1,51 @@
+---
+// One project in the grouped work list: a short tag, the title, and a visual that moves when it
+// can (a muted loop from public/loops), otherwise the cover, otherwise a linocut part.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/url';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  wide?: boolean; // the odd one out at the end of a group spans both columns
+}
+
+const { project, wide = false } = Astro.props;
+const d = project.data;
+
+const parts = import.meta.glob<ImageMetadata>('../assets/parts/*-red.webp', { eager: true, import: 'default' });
+const fallbackPart = { robots: 'wheel', boards: 'board', software: 'esp32', teaching: 'breadboard', experiments: 'gear' }[d.group];
+const art = parts[`../assets/parts/${fallbackPart}-red.webp`];
+const poster = d.loop ? d.loop.replace(/\.(mp4|webm)$/, '.webp') : undefined;
+// Posters and design: a small fan of up to three pieces that slowly shuffles (a design piece with a loop plays it instead)
+const fan = d.group === 'design' && !d.loop
+  ? [d.cover, ...d.gallery.map((g) => g.src)].filter((x, i, all) => x && all.findIndex((y) => y?.src === x.src) === i).slice(0, 3)
+  : [];
+---
+
+<article class:list={['wcard', { 'wcard-wide': wide }]}>
+  <a class="wcard-link" href={url(`/work/${project.id}`)}>
+    <div class="wcard-text">
+      <span class="wcard-tag">{d.kind}</span>
+      <h3 class="wcard-title">{d.title}</h3>
+    </div>
+    <div class:list={['wcard-media', `fit-${d.coverFit}`, { 'wcard-media-art': !d.loop && !d.cover, 'wcard-fan': fan.length > 0 }]}>
+      {
+        fan.length > 0 ? (
+          fan.map((img, i) => (
+            <Image class:list={['fan-item', `fan-${i}`, `fan-of-${fan.length}`]} src={img!} alt="" widths={[300, 600]} sizes="260px" />
+          ))
+        ) : d.loop ? (
+          <video class="wcard-video" muted loop playsinline preload="none" poster={url(poster)} aria-hidden="true">
+            <source src={url(d.loop)} type="video/mp4" />
+          </video>
+        ) : d.cover ? (
+          <Image src={d.cover} alt={d.coverAlt} widths={[480, 800, 1100]} sizes="(min-width: 760px) 640px, 100vw" />
+        ) : (
+          art && <Image src={art} alt="" widths={[220, 440]} sizes="200px" />
+        )
+      }
+    </div>
+  </a>
+</article>
