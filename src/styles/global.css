@@ -133,14 +133,12 @@ p, ul, ol { margin: 0; }
 }
 .header-bar { display: flex; align-items: center; gap: 8px; height: var(--header-h); }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
-.monogram {
-  position: relative; font-family: var(--font-display); font-weight: 900; font-stretch: 125%;
-  font-size: 1.6rem; letter-spacing: -0.04em; color: var(--cream); line-height: 1;
-}
-.monogram::after {
-  content: ''; position: absolute; right: -9px; bottom: 2px; width: 7px; height: 7px; border-radius: 50%; background: var(--red);
-}
-.brand-name { font-weight: 700; font-size: 1rem; white-space: nowrap; margin-left: 6px; }
+/* FM burst logo (viewBox 296 x 168) */
+.brand-logo { display: block; height: 42px; width: auto; aspect-ratio: 296 / 168; flex: none; }
+@media (min-width: 1024px) { .brand-logo { height: 50px; } }
+.brand:hover .brand-logo { transform: rotate(-3deg) scale(1.04); }
+@media (prefers-reduced-motion: no-preference) { .brand-logo { transition: transform .2s ease; } }
+.brand-name { font-weight: 700; font-size: 1rem; white-space: nowrap; }
 @media (max-width: 560px) { .brand-name { display: none; } }
 .nav-list { display: flex; gap: 2px; list-style: none; padding: 0; }
 .nav-list a { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; font-weight: 650; font-size: 0.98rem; }

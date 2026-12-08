@@ -1,6 +1,8 @@
 ---
 import { site } from '../data/site';
 import { url, pathWithoutBase } from '../lib/url';
+// FM burst logo, letters-only version (from ~/RoboCoreProjects/FM_Logo/marks/burst/fm-burst-letters.svg)
+import FmLogo from '../assets/art/fm-logo.svg';
 
 const path = pathWithoutBase(Astro.url.pathname);
 // Work and Experiments are groups on the home page; a case page (/work/<slug>) counts as Work
@@ -16,7 +18,7 @@ const isActive = (match?: string) => !!match && (path === match || path.startsWi
 <header class="site-header">
   <div class="wrap header-bar">
     <a class="brand" href={url('/')} aria-label={`${site.name}, home`}>
-      <span class="monogram" aria-hidden="true">{site.shortName}</span>
+      <FmLogo class="brand-logo" aria-hidden="true" focusable="false" />
       <span class="brand-name">{site.name}</span>
     </a>
     <nav aria-label="Main">
