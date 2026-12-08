@@ -2,9 +2,9 @@
 import { Image, getImage } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { disciplineLabel, workGroups } from '../../data/site';
+import { disciplineLabel, site, workGroups } from '../../data/site';
 import { url } from '../../lib/url';
-import jersey from '../../assets/cutouts/fred-jersey.png';
+import chin from '../../assets/cutouts/fred-chin.png';
 import { iconSvg, toolIcon } from '../../lib/icons';
 import { partners } from '../../data/partners';
 import Chapters from '../../components/Chapters.astro';
@@ -71,9 +71,21 @@ const orgs = d.partners.map((id) => {
   return p;
 });
 const LOGO_H = 40;
+// structured data for search engines: this project, made by Fredrick
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: d.title,
+  description: d.summary,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  image: new URL(url(`/og/${project.id}.jpg`), Astro.site).href,
+  ...(d.year ? { dateCreated: d.year } : {}),
+  keywords: d.tools.join(', '),
+  creator: { '@type': 'Person', name: site.name, url: new URL(url('/'), Astro.site).href },
+};
 ---
 
-<Base title={d.title} description={d.summary}>
+<Base title={d.title} description={d.summary} image={`og/${project.id}.jpg`} jsonLd={jsonLd}>
   <article>
     <header class="wrap case-head">
       <a class="back" href={url(backHref)}>← {group?.title ?? 'Work'}</a>
@@ -247,14 +259,28 @@ const LOGO_H = 40;
       )
     }
 
+    <aside class="wrap signoff" aria-label="A note from Fredrick">
+      <div class="signoff-card">
+        <figure class="cutout cutout-tilt-r signoff-cutout" aria-hidden="true">
+          <Image src={chin} alt="" widths={[200, 400]} sizes="180px" />
+        </figure>
+        <div class="signoff-text">
+          <p class="eyebrow">From me</p>
+          <p class="signoff-title">Questions about this build, or want to make one?</p>
+          <p>Ask me anything about it: how it works, what I'd change, or how to start on one of your own.</p>
+          <div class="btn-row">
+            <a class="btn btn-accent" href={site.links.linkedin} rel="noopener">Message me on LinkedIn</a>
+            <a class="btn btn-outline" href={`mailto:${site.email}?subject=${encodeURIComponent(`About ${d.title}`)}`}>Email me</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
     <nav class="wrap next" aria-label="Next project">
       <a href={url(`/work/${next.id}`)}>
         <span class="eyebrow">Next project</span>
         <span class="next-title">{next.data.title} →</span>
       </a>
-      <figure class="cutout cutout-tilt-r next-cutout" aria-hidden="true">
-        <Image src={jersey} alt="" widths={[200, 400]} sizes="160px" />
-      </figure>
     </nav>
   </article>
 </Base>

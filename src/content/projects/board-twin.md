@@ -20,6 +20,8 @@ facts:
   - { label: On screen, value: 'The board, a plane or the robot' }
   - { label: Tests, value: 'Motors, encoders, sonar, tilt' }
 story: true
+links:
+  - { label: Try it in your browser, url: '/play/board-twin/' }
 ---
 
 ## The spark

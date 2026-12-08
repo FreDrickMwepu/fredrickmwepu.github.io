@@ -1,0 +1,24 @@
+/* Share-preview cards (1200 x 630) in the site's look. Fonts come from the project's own node_modules. */
+@font-face { font-family: 'Archivo'; src: url('../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2-variations'); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: 'JBMono'; src: url('../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations'); font-weight: 100 800; }
+:root { --blue: #84b4e6; --cream: #fbf4db; --red: #dd110a; --deep: #1d3b5e; --media-bg: #6fa2d8; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { font-family: 'Archivo', sans-serif; background: var(--blue); color: var(--deep); -webkit-font-smoothing: antialiased; }
+.grain { background-image: var(--grain-d), var(--grain-l); }
+.frame { position: absolute; inset: 0; padding: 34px; }
+.card { width: 100%; height: 100%; border-radius: 30px; background-color: var(--cream); padding: 22px; display: grid; grid-template-columns: 1fr 600px; gap: 34px; }
+.text { display: flex; flex-direction: column; padding: 26px 0 18px 26px; }
+.group { font-family: 'JBMono', monospace; font-size: 19px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
+.tag { align-self: flex-start; margin-top: 18px; font-family: 'JBMono', monospace; font-size: 17px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+       padding: 7px 13px; border: 2px solid var(--deep); border-radius: 10px; }
+h1 { margin-top: 22px; font-weight: 900; font-stretch: 115%; letter-spacing: -0.02em; line-height: 1.02; }
+.who { margin-top: auto; font-family: 'JBMono', monospace; font-size: 18px; font-weight: 600; }
+.who b { color: var(--red); }
+.media { border-radius: 20px; overflow: hidden; background: var(--media-bg); }
+.media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media.contain img { object-fit: contain; padding: 22px; }
+:root {
+  --grain-d: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.12 0 0 0 0 0.2 2.6 0 0 0 -1.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)' opacity='0.5'/%3E%3C/svg%3E");
+  --grain-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.97 0 0 0 0 0.88 -2.6 0 0 0 1.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)' opacity='0.45'/%3E%3C/svg%3E");
+}

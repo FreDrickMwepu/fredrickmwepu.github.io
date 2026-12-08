@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- "BUILD." for the footer: each letter filled with one of Fredrick's projects, a navy extruded side, a cream outline.
+     Render: node tools/render.mjs tools/build_letters/build.html tools/build_letters/build.png 1900 480 1
+     then trim + save as src/assets/art/build-letters.webp (see tools/build_letters/save.py). -->
+<style>
+@font-face { font-family: 'Archivo'; src: url('../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2-variations'); font-weight: 100 900; font-stretch: 62% 125%; }
+* { margin: 0; box-sizing: border-box; }
+html, body { background: transparent; }
+.word { position: relative; padding: 30px 60px 60px 30px; font-family: 'Archivo'; font-weight: 900; font-stretch: 125%; font-size: 400px; line-height: .8; letter-spacing: -0.04em; white-space: nowrap; }
+.word > div { white-space: nowrap; }
+.depth { color: #1d3b5e; text-shadow: 1px 1px 0 #1d3b5e, 2px 2px 0 #1d3b5e, 3px 3px 0 #1d3b5e, 4px 4px 0 #1d3b5e, 5px 5px 0 #1d3b5e, 6px 6px 0 #1d3b5e, 7px 7px 0 #1d3b5e, 8px 8px 0 #1d3b5e, 9px 9px 0 #1d3b5e, 10px 10px 0 #1d3b5e, 11px 11px 0 #1d3b5e, 12px 12px 0 #1d3b5e, 13px 13px 0 #1d3b5e, 14px 14px 0 #1d3b5e, 15px 15px 0 #1d3b5e, 16px 16px 0 #1d3b5e, 17px 17px 0 #1d3b5e, 18px 18px 0 #1d3b5e, 19px 19px 0 #fbf4db, 20px 20px 0 #fbf4db; }
+.face { position: absolute; left: 30px; top: 30px; }
+.face span { color: transparent; -webkit-text-fill-color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-size: cover; background-position: center; -webkit-text-stroke: 7px #fbf4db; paint-order: stroke fill; }
+.face .b { background-image: url('file:///Users/fred/RoboCoreProjects/fredrick-portfolio/src/assets/projects/wheel-leg-r5.webp'); background-color: #ffffff; background-repeat: no-repeat; background-size: 360px auto; background-position: 0px 58px; }
+.u { background-image: url('file:///Users/fred/RoboCoreProjects/fredrick-portfolio/src/assets/projects/cad/cargo-tricycle.webp'); background-color: #6fa2d8; }
+.i { background-image: url('file:///Users/fred/RoboCoreProjects/fredrick-portfolio/src/assets/projects/timelapse/02_layout.jpg'); background-color: #6fa2d8; }
+.l { background-image: url('file:///Users/fred/RoboCoreProjects/fredrick-portfolio/src/assets/projects/twin/ring-run.jpg'); background-color: #6fa2d8; }
+.face .d { background-image: url('file:///Users/fred/RoboCoreProjects/fredrick-portfolio/src/assets/projects/robocore-robot-iso-fl.webp'); background-color: #6fa2d8; background-repeat: no-repeat; background-size: 470px auto; background-position: -40px 90px; }
+.dot { color: #fbf4db; -webkit-text-fill-color: #fbf4db; }
+</style></head><body>
+<div class="word"><div class="depth">BUILD.</div><div class="face"><span class="b">B</span><span class="u">U</span><span class="i">I</span><span class="l">L</span><span class="d">D</span><span class="dot">.</span></div></div>
+</body></html>

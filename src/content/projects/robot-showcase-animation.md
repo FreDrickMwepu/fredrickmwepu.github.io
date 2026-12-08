@@ -6,6 +6,7 @@ role: 3D cleanup, materials, lighting and animation
 status: Rendered
 group: experiments
 kind: Animation
+loop: loops/robot-showcase-animation.mp4
 disciplines: [design-media]
 lab: true
 order: 5

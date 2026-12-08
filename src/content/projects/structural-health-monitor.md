@@ -8,6 +8,7 @@ status: University group project
 partners: [cbu]
 group: boards
 kind: Coursework
+loop: loops/structural-health-monitor.mp4
 disciplines: [electronics, software]
 order: 9
 cover: ../../assets/projects/cad/rc-frame.webp

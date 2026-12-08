@@ -1,0 +1,41 @@
+---
+// Playground: the RoboCore board twin running live in the page against its built-in demo board.
+// The app itself is a copy of ~/RoboCoreProjects/RoboCore_Board_Twin/web in public/play/board-twin/app
+// (refresh it with tools/copy_twin.sh); "?demo" starts the demo board straight away.
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const app = url('/play/board-twin/app/index.html?demo');
+---
+
+<Base
+  title="Try the board twin"
+  description="The RoboCore board twin running in your browser: tilt the demo board, swap it for the robot, or play Ring Run."
+  image="og/board-twin.jpg"
+>
+  <header class="wrap case-head">
+    <a class="back" href={url('/#software')}>← Software</a>
+    <p class="eyebrow">Playground</p>
+    <h1>Try the board twin</h1>
+    <p class="lead">
+      This is the test page I use for the RoboCore V2 board, running here against its built-in demo board. Tilt the board with the arrow keys, hold
+      U or B for its two buttons, swap it for the robot or a plane, or press Play game for Ring Run.
+    </p>
+    <div class="orgs">
+      <p class="orgs-label">Links</p>
+      <ul class="head-links">
+        <li><a href={app} target="_blank" rel="noopener">Open it full screen ↗</a></li>
+        <li><a href={url('/work/board-twin/')}>How it was built →</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="play-frame">
+      <iframe src={app} title="RoboCore board twin, running the demo board" allow="serial; fullscreen" loading="lazy"></iframe>
+    </div>
+    <p class="play-note">
+      Works best on a computer. Have a RoboCore V2 board? Plug it in over USB and press Connect USB, in Chrome or Edge.
+    </p>
+  </div>
+</Base>

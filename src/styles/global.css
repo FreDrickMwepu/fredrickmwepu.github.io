@@ -357,6 +357,10 @@ p, ul, ol { margin: 0; }
 .case-head { padding-block: 40px 28px; display: grid; gap: 14px; }
 .case-head h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); font-weight: 900; font-stretch: 118%; letter-spacing: -0.03em; }
 .case-head .lead { max-width: 64ch; color: var(--deep); }
+/* playground: a live app framed like a cover */
+.play-frame { border-radius: var(--radius-lg); overflow: hidden; background: #1c2633; border: 6px solid var(--cream); }
+.play-frame iframe { display: block; width: 100%; height: min(86vh, 900px); min-height: 620px; border: 0; }
+.play-note { margin: 14px 0 56px; font-family: var(--font-mono); font-size: 0.82rem; color: var(--deep); }
 .back { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600; text-decoration: none; width: fit-content; }
 .back:hover { text-decoration: underline; }
 .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 14px 24px; margin: 10px 0 0; padding-top: 18px; border-top: 2px solid var(--line); }
@@ -475,6 +479,20 @@ p, ul, ol { margin: 0; }
   .chapter-name { font-size: 0.9rem; }
   .chapter-ticks a { width: 16px; }
 }
+/* "What's in it": each part and why it was picked (dl.parts in the markdown) */
+.story .parts { display: grid; gap: 12px; margin: 26px 0 30px; }
+@media (min-width: 700px) { .story .parts { grid-template-columns: 1fr 1fr; } }
+.story .parts > div { padding: 14px 16px; border: 2px solid var(--line); border-radius: 14px; }
+.story .parts dt { font-weight: 800; font-stretch: 108%; color: var(--deep); line-height: 1.25; }
+.story .parts dt small { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 6px; vertical-align: 2px;
+  font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; letter-spacing: .04em; background: var(--red); color: var(--cream); }
+.story .parts dd { margin: 6px 0 0; font-size: 0.95rem; line-height: 1.55; color: var(--text-2); }
+/* "If I built it again": numbered lessons (ol.retro in the markdown) */
+.story .retro { list-style: none; padding: 0; margin: 22px 0 10px; counter-reset: retro; display: grid; gap: 18px; }
+.story .retro li { counter-increment: retro; position: relative; padding-left: 58px; margin: 0; font-size: 1.04rem; line-height: 1.6; }
+.story .retro li::before { content: counter(retro, decimal-leading-zero); position: absolute; left: 0; top: -2px;
+  font-family: var(--font-display); font-weight: 900; font-stretch: 125%; font-size: 1.9rem; line-height: 1; color: var(--red); }
+.story .retro b { display: block; font-weight: 800; font-stretch: 108%; color: var(--deep); }
 /* a video inside the story (raw <figure class="story-video"> in the markdown): full width of the text column */
 .story .story-video { margin: 28px 0 32px; border-radius: var(--radius); overflow: hidden; background: #1b1b1b; }
 .story .story-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
@@ -519,7 +537,15 @@ p, ul, ol { margin: 0; }
 .gallery-wall img { background: var(--deep); }
 .next { display: flex; align-items: flex-end; gap: 16px; border-top: 2px solid var(--line); }
 .next a { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 32px 0 72px; text-decoration: none; }
-.next-cutout { flex: none; width: clamp(92px, 12vw, 160px); margin-bottom: 44px; }
+/* a short personal note at the end of every project page */
+.signoff { margin-block: 8px 40px; }
+.signoff-card { display: grid; gap: 18px 32px; align-items: center; background-color: var(--cream); background-image: var(--grain-d), var(--grain-l);
+  border-radius: var(--radius-lg); padding: clamp(22px, 3vw, 34px); color: var(--deep); }
+@media (min-width: 760px) { .signoff-card { grid-template-columns: auto 1fr; } }
+.signoff-cutout { width: clamp(130px, 16vw, 190px); margin: -40px 0 -12px; }
+.signoff-title { margin: 6px 0 8px; font-family: var(--font-display); font-weight: 900; font-stretch: 115%; font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.08; letter-spacing: -0.02em; }
+.signoff-text > p:not(.eyebrow):not(.signoff-title) { max-width: 56ch; margin-bottom: 18px; }
+@media (max-width: 759px) { .signoff-cutout { margin: -56px auto -8px 0; } }
 .not-found .peek-cutout { width: clamp(130px, 18vw, 200px); margin-top: 28px; }
 .next .eyebrow { color: var(--deep); }
 .next-title { font-family: var(--font-display); font-weight: 900; font-stretch: 120%; font-size: clamp(1.8rem, 4.6vw, 3rem); letter-spacing: -0.03em; }
@@ -551,6 +577,9 @@ p, ul, ol { margin: 0; }
 /* ---------- Footer (red poster) ---------- */
 .site-footer { padding-top: 56px; overflow: hidden; }
 .site-footer .poster-word { font-size: clamp(3.6rem, 15vw, 12.5rem); margin-bottom: 36px; }
+/* BUILD. as project-filled letters: the art is 4.12 x 0.76 em of its own 400 px render, so it scales with the text */
+.site-footer .build-letters { margin-top: 0.05em; }
+.site-footer .build-letters img { display: block; width: 4.12em; max-width: 100%; height: auto; }
 .footer-grid { display: grid; gap: 36px; padding-bottom: 48px; }
 @media (min-width: 900px) { .footer-grid { grid-template-columns: 1.4fr 1fr; align-items: end; gap: 64px; } }
 .site-footer .eyebrow { color: var(--cream); }

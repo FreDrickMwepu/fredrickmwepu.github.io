@@ -11,9 +11,25 @@ import unoLine from '../assets/parts/uno-line.webp';
 // the ticker names what's below: the groups of work
 const tickerOnce = [...workGroups.map((g) => g.title.toUpperCase()), 'ZAMBIA'].join(' ✦ ') + ' ✦ ';
 const tickerText = tickerOnce + tickerOnce;
+// structured data for search engines: who Fredrick is
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: new URL(url('/'), Astro.site).href,
+  image: new URL(url('/og/home.jpg'), Astro.site).href,
+  jobTitle: site.role,
+  description: site.description,
+  email: `mailto:${site.email}`,
+  address: { '@type': 'PostalAddress', addressCountry: 'ZM' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'The Copperbelt University' },
+  worksFor: { '@type': 'Organization', name: 'Plastal-Bot Builders', url: site.links.company },
+  knowsAbout: ['CAD', 'Fusion 360', 'PCB design', 'KiCad', 'Embedded systems', 'ESP32', 'Robotics', 'Reinforcement learning', 'Teaching robotics'],
+  sameAs: [site.links.linkedin, site.links.github, site.links.youtube],
+};
 ---
 
-<Base parts={24} partsStart={4}>
+<Base parts={24} partsStart={4} jsonLd={person}>
   <section class="wrap hero">
     <!-- decorative: an Arduino drawing behind the big letters -->
     <div class="hero-part hero-part-uno" aria-hidden="true"><Image src={unoLine} alt="" widths={[300, 440]} sizes="300px" /></div>

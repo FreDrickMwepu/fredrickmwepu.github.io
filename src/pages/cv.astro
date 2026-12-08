@@ -24,7 +24,7 @@ const featured = (await getCollection('projects', (p) => p.data.featured && !p.d
       <a href={site.links.company}>plastalbotbuilders.com</a>
     </div>
     <div class="cv-actions no-print">
-      <button class="btn btn-accent" type="button" data-print>Save as PDF</button>
+      <a class="btn btn-accent" href={url('/fredrick-mwepu-cv.pdf')} download="Fredrick-Mwepu-CV.pdf">Download CV (PDF)</a>
       <a class="btn btn-outline" href={url('/#work')}>See the projects</a>
     </div>
     </div>
@@ -151,6 +151,3 @@ const featured = (await getCollection('projects', (p) => p.data.featured && !p.d
   </div></div>
 </Base>
 
-<script>
-  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
-</script>

@@ -16,10 +16,14 @@ cover: ../../assets/projects/wheel-leg-anatomy.webp
 coverAlt: Labelled 3D model of the wheel-leg robot showing its controller, legs, motors and wheels
 tools: [Fusion 360, MuJoCo, Stable-Baselines3, Python, Bambu Lab A1 mini]
 facts:
-  - { label: Brain, value: 'RoboCore V2 (ESP32-S3 + LSM6DSOX)' }
-  - { label: Legs, value: 'Parallelogram links, one MG90S servo each' }
-  - { label: Drive, value: 'DG01D-E gearmotors with encoders' }
-  - { label: Training, value: 'PPO in MuJoCo' }
+  - { label: Brain, value: 'RoboCore V2 (ESP32-S3)' }
+  - { label: Weight, value: 'About 540 g (from the CAD)' }
+  - { label: Height, value: '139–197 mm to the board top' }
+  - { label: Width, value: '181 mm across the wheels' }
+  - { label: Battery, value: 'Three 18650 cells in parallel' }
+  - { label: Leg travel, value: '−40° to +40°' }
+  - { label: Speed, value: '0.3 m/s, in simulation' }
+  - { label: Pushes, value: 'Takes 2 N, falls at 2.5 N (simulation)' }
 gallery:
   - src: ../../assets/projects/wheel-leg-poses.webp
     alt: The wheel-leg robot in several poses from crouched to fully standing
@@ -73,6 +77,19 @@ The training is built around the real hardware. The simulated robot only gets wh
 ![The simulated wheel-leg robot in MuJoCo being pushed sideways while it balances](../../assets/projects/stories/wheel-leg-sim-push.webp)
 *In the simulator: a 2-newton push, and the robot catches itself.*
 
+## What's in it
+
+### Every part had to earn its place.
+
+<dl class="parts">
+  <div><dt>RoboCore V2 controller</dt><dd>Our own board, and the reason this robot exists: an ESP32-S3 with the motion sensor right on the board.</dd></div>
+  <div><dt>Two MG90S servos at the hips</dt><dd>Cheap, light and already in my box. The catch: they can't tell the board where they are, so the robot only knows the angle it last asked for.</dd></div>
+  <div><dt>Two DG01D-E gearmotors</dt><dd>Small gearmotors with encoders, so the board can measure how fast each wheel turns.</dd></div>
+  <div><dt>683ZZ ball bearings</dt><dd>In every leg pivot. A printed pin wobbles; a bearing doesn't.</dd></div>
+  <div><dt>Three 18650 cells</dt><dd>In parallel: one cell's voltage, three cells' runtime. The V2 board runs straight from a single cell.</dd></div>
+  <div><dt>Bambu Lab A1 mini <small>my go-to</small></dt><dd>My own printer. Every printed part is laid out to fit its 180 mm bed.</dd></div>
+</dl>
+
 ## What broke
 
 ### My first trained robot drove off backwards.
@@ -90,7 +107,24 @@ The fixes came from both sides. In the design, the feet became a skid at the bac
 
 Across twenty randomised robots, the current policy stands, drives, turns, stops, crouches and rises again without a single fall, and it stays up through almost every 2-newton push. Harder shoves still knock it over three times out of four, so that's what the next training run is for.
 
+<figure class="story-video">
+  <video muted loop playsinline controls preload="none" poster="../../video/wheel-leg-sim.webp" aria-label="The trained wheel-leg robot in the MuJoCo simulator: balancing, taking a push, driving, turning, crouching, standing tall and spinning">
+    <source src="../../video/wheel-leg-sim.mp4" type="video/mp4" />
+  </video>
+  <figcaption>The trained robot in the simulator: balancing, a 2-newton push, driving, turning, crouching and standing tall. About 35 seconds, no sound.</figcaption>
+</figure>
+
 The parts are ready for my printer. After that comes the hard part every robot learner meets: making what works in simulation work on the floor.
 
 ![The wheel-leg robot in several poses from crouched to fully standing](../../assets/projects/wheel-leg-poses.webp)
 *From crouched to standing.*
+
+## If I built it again
+
+### Three things I'd do differently.
+
+<ol class="retro">
+  <li><b>Servos that know where they are.</b> Smart serial servos report their own angle. Mine are guessing, and the robot has to guess with them.</li>
+  <li><b>Real parts in the CAD from day one.</b> My first design was drawn around parts that didn't fit. Now every motor and servo goes in as its real model before I draw anything around it.</li>
+  <li><b>Something on the floor sooner.</b> The simulator taught the robot a lot, but a rough printed version early on would have taught me what the simulator can't.</li>
+</ol>
