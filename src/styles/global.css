@@ -138,11 +138,11 @@ p, ul, ol { margin: 0; }
 @media (min-width: 1024px) { .brand-logo { height: 50px; } }
 .brand:hover .brand-logo { transform: rotate(-3deg) scale(1.04); }
 @media (prefers-reduced-motion: no-preference) { .brand-logo { transition: transform .2s ease; } }
-.brand-name { font-weight: 700; font-size: 1rem; white-space: nowrap; }
-@media (max-width: 560px) { .brand-name { display: none; } }
 .nav-list { display: flex; gap: 2px; list-style: none; padding: 0; }
 .nav-list a { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; font-weight: 650; font-size: 0.98rem; }
 .nav-list a:hover { background: rgba(251, 244, 219, 0.45); }
+/* four menu words must fit beside the logo on a 375 px phone */
+@media (max-width: 440px) { .nav-list a { padding: 8px 6px; font-size: 0.92rem; } }
 .nav-list a[aria-current='page'] {
   text-decoration: underline; text-decoration-color: var(--red);
   text-decoration-thickness: 3px; text-underline-offset: 9px;
@@ -172,7 +172,7 @@ p, ul, ol { margin: 0; }
 .hero-part { position: absolute; z-index: -1; pointer-events: none; }
 .hero-part-uno { width: min(25vw, 320px); top: 34px; right: calc(var(--gutter) - 24px); rotate: 14deg; }
 .hero-part-uno img { opacity: 0.8; }
-.hero-copy { position: relative; display: grid; gap: 20px 48px; margin-top: clamp(64px, 13vw, 170px); align-items: end; }
+.hero-copy { position: relative; display: grid; gap: 20px 48px; margin-top: clamp(64px, 13vw, 170px); align-items: start; }
 @media (min-width: 900px) { .hero-copy { grid-template-columns: 1.1fr 1fr; } }
 .hero-copy h1 { font-size: clamp(2.1rem, 4.8vw, 3.6rem); font-weight: 900; font-stretch: 115%; }
 .hero-copy .lead { margin-bottom: 22px; color: var(--deep); }
@@ -246,6 +246,19 @@ p, ul, ol { margin: 0; }
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .wcard-media.fit-contain img { object-fit: contain; padding: 14px; }
+/* Device-scene loops (loopFit: contain, rendered 16:10 on the media blue): the whole video, centred in the card window
+   whatever its shape, its edges fading into the blue so no line shows where browsers decode the video's blue a shade off */
+.wcard-media.loop-contain { container-type: size; }
+.wcard-media.loop-contain video {
+  --feather: 5%;
+  inset: auto; top: 50%; left: 50%; width: min(100cqw, 160cqh); height: auto; aspect-ratio: 16 / 10; translate: -50% -50%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--feather), #000 calc(100% - var(--feather)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--feather), #000 calc(100% - var(--feather)), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 var(--feather), #000 calc(100% - var(--feather)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--feather), #000 calc(100% - var(--feather)), transparent);
+  mask-composite: intersect;
+}
 .wcard-link:hover .wcard-media :is(img, video) { scale: 1.04; }
 .wcard-media-art { display: grid; place-items: center; background: var(--deep); }
 /* Posters and design: a fan of three pieces on deep blue */
@@ -306,6 +319,21 @@ p, ul, ol { margin: 0; }
   .split { grid-template-columns: 2fr 3fr; gap: 56px; }
   .split-text-first { grid-template-columns: 3fr 2fr; }
 }
+/* About header: the wide arms-out cutout sits beside the headline and the intro runs underneath in two columns,
+   so neither column is left half empty (Fred 2026-12-10: "This page has a lot of [blank] spaces") */
+.about-head { display: grid; gap: 22px; grid-template-areas: "title" "photo" "intro"; }
+.about-title { grid-area: title; }
+.about-head .about-cutout { grid-area: photo; }
+.about-intro { grid-area: intro; }
+.about-intro .lead { margin-top: 0; }
+.about-intro p + p, .about-intro > div { margin-top: 14px; }
+@media (min-width: 900px) {
+  .about-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: "title photo" "intro intro"; gap: 30px 48px; align-items: center; }
+  .about-intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: start; }
+  .about-intro > div { margin-top: 0; }
+  /* on wide screens the cutout reaches a little into the page margin (Fred: "make this one bigger") */
+  .cutout.about-cutout { margin-right: calc(-1 * clamp(0px, (100vw - 1280px) / 2, 90px)); }
+}
 .portrait { margin: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--cream); border: 6px solid var(--cream); }
 .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: calc(var(--radius-lg) - 6px); }
 .split h2 { font-size: clamp(2rem, 4.6vw, 3.2rem); margin: 8px 0 16px; }
@@ -320,6 +348,76 @@ p, ul, ol { margin: 0; }
 .photo-row figure { margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--cream); }
 .photo-row img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .photo-row figcaption { padding: 10px 14px; font-size: 0.86rem; color: var(--text-2); }
+
+/* ---------- Highlights (About): one story told in full, then a few more good days ---------- */
+.hl-feature { display: grid; gap: 28px; }
+@media (min-width: 900px) { .hl-feature { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: start; } }
+.hl-kicker { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; color: var(--red); }
+.hl-story h3 { font-size: clamp(1.9rem, 3.8vw, 2.8rem); font-weight: 900; font-stretch: 116%; letter-spacing: -0.025em; margin: 8px 0 18px; }
+.hl-story > p:not(.hl-kicker) { line-height: 1.65; }
+.hl-story > p + p { margin-top: 14px; }
+.hl-quote { margin: 26px 0 0; padding: 4px 0 4px 18px; border-left: 4px solid var(--red); }
+.hl-quote blockquote { margin: 0; }
+.hl-quote blockquote p { font-family: var(--font-display); font-weight: 850; font-stretch: 110%; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.2; letter-spacing: -0.01em; }
+.hl-quote figcaption { margin-top: 8px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-2); }
+.hl-lead { margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--media-bg); }
+.hl-lead img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.hl-notes { margin-top: 18px; padding-top: 16px; border-top: 2px solid var(--line); display: grid; gap: 10px; font-size: 0.92rem; line-height: 1.5; color: var(--text-2); }
+.hl-notes a { color: var(--red); font-weight: 700; text-underline-offset: 3px; }
+.hl-strip { margin-top: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 900px) { .hl-strip { gap: 16px; } .hl-strip img { aspect-ratio: 16 / 10; } }
+/* two FIRST Global photos under the notes; on desktop they take up whatever height the story leaves, so the side
+   column ends with the story instead of leaving a blank patch (Fred 2026-12-10) */
+.hl-minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.hl-minis figure { margin: 0; border-radius: calc(var(--radius) - 6px); overflow: hidden; background: var(--media-bg); }
+.hl-minis img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (min-width: 900px) {
+  .hl-feature { align-items: stretch; }
+  .hl-side { display: flex; flex-direction: column; }
+  .hl-minis { flex: 1; min-height: 150px; }
+  .hl-minis figure { position: relative; }
+  .hl-minis img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+}
+/* Pivotal achievements: one tile per achievement, picture beside the words on wide screens */
+/* the Yango card mirrors the FIRST Global one: photos on the left, story on the right */
+.hl-strip + .hl-feature { margin-top: 28px; }
+@media (min-width: 900px) {
+  .hl-feature.hl-flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .hl-flip .hl-side { order: -1; }
+}
+.ach-grid { display: grid; gap: 16px; margin-top: 16px; }
+/* an odd tile out at the end takes the whole row, headline left and words right, so no half row is left empty */
+@media (min-width: 1100px) {
+  .ach-grid > .ach:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 0; }
+  .ach-grid > .ach-plain:last-child:nth-child(odd) .ach-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-items: end; }
+  .ach-grid > .ach-plain:last-child:nth-child(odd) .hl-kicker { grid-column: 1 / -1; }
+  .ach-grid > .ach-plain:last-child:nth-child(odd) .ach-text h3 { margin-bottom: 0; }
+  .ach-grid > .ach-plain:last-child:nth-child(odd) .ach-text p:last-child { margin: 0; padding-top: 0; }
+}
+@media (min-width: 1100px) { .ach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ach { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.ach-media { margin: 0; position: relative; aspect-ratio: 16 / 10; background: var(--media-bg); }
+.ach-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ach-sticker img { object-fit: contain; object-position: 50% 100%; inset: 14px 14px 0; width: calc(100% - 28px); height: calc(100% - 14px); rotate: -3deg; }
+.ach-text { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+.ach-text h3 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 900; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.1; margin: 8px 0 10px; }
+.ach-text p:last-child { line-height: 1.55; color: var(--text-2); }
+/* the one without a picture: headline at the top, the words at the foot of the tile */
+.ach-plain .ach-text { padding: 26px 28px 28px; }
+.ach-plain .ach-text h3 { font-size: clamp(2rem, 3.6vw, 2.8rem); }
+.ach-plain .ach-text p:last-child { margin-top: auto; padding-top: 18px; }
+/* from 640px the picture sits beside the words (one tile per row until 1100px, two after), and the words sit at
+   the foot of the tile so no tile shows a gap under its text */
+@media (min-width: 640px) {
+  .ach { flex-direction: row; min-height: 230px; }
+  .ach-plain { min-height: 0; }
+  .ach-media { aspect-ratio: auto; flex: 0 0 40%; }
+  .ach-text p:last-child { margin-top: auto; padding-top: 14px; }
+}
+@media (min-width: 1100px) {
+  .ach, .ach-plain { min-height: 250px; }
+  .ach-media { flex-basis: 46%; }
+}
 
 /* ---------- Work: filters, groups, rows ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
@@ -376,12 +474,14 @@ p, ul, ol { margin: 0; }
 .org { display: flex; align-items: center; gap: 8px; min-height: 54px; padding: 7px 14px; border-radius: 12px; background: var(--cream); color: var(--deep); }
 .org img { display: block; height: 40px; width: auto; }
 .org-svg svg { display: block; height: 28px; width: auto; }
+.org-svg-named svg, .org-svg-big svg { height: 40px; }
 .org-named { font-weight: 750; font-size: 0.9rem; line-height: 1.2; }
 .org .ico { width: 22px; height: 22px; flex: none; color: var(--red); }
 @media (max-width: 639px) {
   .org { min-height: 46px; padding: 6px 11px; }
   .org img { height: 32px; }
   .org-svg svg { height: 22px; }
+  .org-svg-named svg, .org-svg-big svg { height: 32px; }
   .org-named { font-size: 0.82rem; }
 }
 .cover-frame { border-radius: var(--radius-lg); overflow: hidden; background: var(--media-bg); aspect-ratio: 16 / 9; }
@@ -425,8 +525,8 @@ p, ul, ol { margin: 0; }
 .story p:has(> img) img { width: 100%; max-width: none; height: auto; border-radius: var(--radius); border: 1px solid var(--line); background: #fff; }
 .story p:has(> img) em { grid-column: 1 / -1; font-style: normal; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.5; color: var(--text-2); }
 @media (max-width: 560px) { .story p:has(> img + img) { grid-template-columns: 1fr; } }
-.story .flow { list-style: none; padding: 0; margin: 30px 0 34px; display: grid; gap: 22px; }
-.story .flow li { position: relative; margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--chip-bg); color: var(--deep); line-height: 1.4; }
+.story .flow { list-style: none; padding: 0; margin: 30px 0 34px; display: grid; gap: 12px; counter-reset: step; }
+.story .flow li { position: relative; margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--chip-bg); color: var(--deep); line-height: 1.4; counter-increment: step; }
 .story .flow b { display: block; font-family: var(--font-display); font-weight: 800; font-stretch: 108%; font-size: 1.02rem; }
 .story .flow span { display: block; margin-top: 4px; font-size: 0.84rem; }
 /* a step with an icon (data-icon, see tools/flow_icons.py): a red line icon on a cream disc above its title */
@@ -436,29 +536,12 @@ p, ul, ol { margin: 0; }
   content: ''; position: absolute; top: 9px; left: 9px; width: 20px; height: 20px; background: var(--red);
   -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
 }
-.story .flow li:not(:last-child)::after { content: '↓'; position: absolute; left: 50%; bottom: -21px; transform: translateX(-50%); color: var(--red); font-weight: 900; font-size: 1rem; line-height: 1; }
+/* steps are numbered like the chapter eyebrows (red mono 01, 02 ...), no arrows between tiles */
+.story .flow li::after { content: counter(step, decimal-leading-zero); position: absolute; top: 16px; right: 16px; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; line-height: 1; color: var(--red); }
+.story .flow li:not([data-icon]) b { padding-right: 28px; }
 @media (min-width: 700px) {
-  .story .flow { grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr)); gap: 20px; }
-  .story .flow li:not(:last-child)::after { content: '→'; left: auto; right: -16px; bottom: auto; top: 50%; transform: translateY(-50%); }
+  .story .flow { grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr)); }
 }
-/* the chapter bar: sticks under the header while the story is read (current chapter + one segment per chapter) */
-.chapter-bar {
-  position: sticky; top: var(--header-h); z-index: 5; display: flex; align-items: center; gap: 16px;
-  height: 46px; margin: 0 0 -46px; padding: 0; background: var(--cream); border-bottom: 2px solid var(--line);
-  opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s;
-}
-.chapter-bar.is-stuck { opacity: 1; visibility: visible; }
-.chapter-now { margin: 0; flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
-.chapter-count { flex: none; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-2); }
-.chapter-num { font-weight: 600; color: var(--red); }
-.chapter-name { overflow: hidden; text-overflow: ellipsis; font-weight: 750; font-size: 0.98rem; color: var(--deep); }
-.chapter-ticks { list-style: none; margin: 0; padding: 0; display: flex; gap: 5px; }
-.chapter-ticks a { display: block; position: relative; width: 30px; height: 22px; }
-.chapter-ticks a::before, .chapter-ticks a::after { content: ''; position: absolute; left: 0; top: 9px; height: 4px; border-radius: 2px; }
-.chapter-ticks a::before { right: 0; background: var(--line); }
-.chapter-ticks a::after { width: calc(var(--p, 0) * 100%); background: var(--red); }
-.chapter-ticks a:hover::before, .chapter-ticks a:focus-visible::before { background: color-mix(in srgb, var(--red) 35%, transparent); }
-.chapter-ticks a[aria-current='true']::before, .chapter-ticks a[aria-current='true']::after { top: 8px; height: 6px; border-radius: 3px; }
 @media (min-width: 1000px) {
   .story .chapter {
     display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); column-gap: clamp(36px, 4.5vw, 72px);
@@ -466,16 +549,10 @@ p, ul, ol { margin: 0; }
   }
   .story .chapter:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
   .story .chapter h2 { margin: 0 0 14px; padding: 0; border: 0; }
-  .story .chapter-head { position: sticky; top: calc(var(--header-h) + 28px); align-self: start; }
+  .story .chapter-head { align-self: start; }
   .story .chapter-head h3 { margin-bottom: 0; max-width: none; }
   .story .chapter-body > :first-child { margin-top: 0; }
   .story .chapter-body :is(p:has(> img), .flow, .story-video) { margin-top: 26px; }
-  .chapter-bar { display: none; }
-}
-@media (max-width: 639px) {
-  .chapter-bar { gap: 10px; }
-  .chapter-name { font-size: 0.9rem; }
-  .chapter-ticks a { width: 16px; }
 }
 /* "What's in it": each part and why it was picked (dl.parts in the markdown) */
 .story .parts { display: grid; gap: 12px; margin: 26px 0 30px; }
@@ -528,22 +605,97 @@ p, ul, ol { margin: 0; }
   .bento figure.b-port:last-child:nth-child(even) { grid-column: span 1; }
   .bento figure.b-port:last-child:nth-child(odd) { grid-column: span 2; }
   .bento figcaption { left: 6px; bottom: 6px; font-size: 0.72rem; padding: 3px 7px; }
+  /* square posters stay square on phones: two per row, a lone last one full width */
+  .gallery.bento-square { grid-auto-rows: auto; }
+  .bento-square figure, .bento-square figure.b-port { grid-column: span 1; grid-row: auto; aspect-ratio: 1; }
+  .bento-square figure:last-child:nth-child(odd), .bento-square figure.b-port:last-child:nth-child(odd) { grid-column: span 2; }
+  .bento-square figure:last-child:nth-child(even), .bento-square figure.b-port:last-child:nth-child(even) { grid-column: span 1; }
+}
+
+/* Story bento (storyBento pages): chapters as cream tiles in one grid with the gallery pictures (Fred 2026-12-10).
+   Order comes from --o (wide) and --om (phones), set per tile in [slug].astro. */
+.story-bento { counter-reset: chapter; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-block: 32px 40px; }
+.story-bento > .story { display: contents; }
+.story-bento .chapter { order: var(--om); grid-column: 1 / -1; margin: 0; padding: clamp(22px, 5vw, 36px); border: 0; }
+/* outranks the older `.story .chapter:first-child { padding-top: 0 }`, which left the first tile with no top padding */
+.story-bento .story .chapter:first-child { padding-top: clamp(22px, 5vw, 36px); }
+.story-bento .chapter h2 { margin: 0 0 12px; padding: 0; border: 0; }
+.story-bento .chapter-head h3 { margin-bottom: 18px; max-width: 24ch; }
+.story-bento .chapter-body > :first-child { margin-top: 0; }
+.story-bento .chapter-body > :last-child { margin-bottom: 0; }
+.story-bento .chapter-body .flow { margin: 22px 0 24px; }
+.story-bento .sb-img { order: var(--om); margin: 0; aspect-ratio: 1; border-radius: var(--radius); overflow: hidden; background: var(--media-bg); }
+.story-bento .sb-img.m-wide { grid-column: 1 / -1; }
+.story-bento .sb-img { position: relative; }
+/* the picture fills its tile and never sets the row height (a tall photo would stretch the chapter beside it) */
+.story-bento .sb-img :is(img, video) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.story-bento .sb-img figcaption { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 5px 10px; border-radius: 8px; background: var(--cream); color: var(--deep); font-size: 0.8rem; line-height: 1.3; }
+@media (min-width: 960px) {
+  .story-bento-wrap { container-type: inline-size; }
+  .story-bento { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; grid-auto-rows: minmax(calc((100cqw - 80px) / 6), auto); }
+  .story-bento .chapter, .story-bento .sb-img { order: var(--o); }
+  .story-bento .chapter { display: flex; flex-direction: column; grid-column: span 4; padding: clamp(26px, 2.6vw, 40px); }
+  .story-bento .story .chapter:first-child { padding-top: clamp(26px, 2.6vw, 40px); }
+  .story-bento .chapter-head { display: block; }
+  .story-bento .chapter-head h3 { font-size: clamp(2rem, 3.5vw, 3.3rem); max-width: 16ch; }
+  .story-bento .chapter-body > p { font-size: 1.1rem; }
+  .story-bento .sb-r0 { grid-column: 1 / -1; }
+  .story-bento .sb-r0 .chapter-head h3 { max-width: 24ch; }
+  /* full-width chapter: the flow runs across, the paragraphs sit side by side under it */
+  .story-bento .sb-r0 .chapter-body { columns: 2; column-gap: clamp(32px, 4vw, 56px); }
+  .story-bento .sb-r0 .chapter-body > :not(p) { column-span: all; }
+  .story-bento .sb-r0 .chapter-body > p { break-inside: avoid; margin-top: 0; }
+  /* full-width chapter without a diagram: headline on the left, text on the right */
+  .story-bento .sb-r0:not(:has(.flow), .sb-long, .sb-pic) { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: clamp(32px, 4vw, 56px); align-items: end; }
+  .story-bento .sb-r0:not(:has(.flow), .sb-long, .sb-pic) .chapter-head h3 { margin-bottom: 0; }
+  .story-bento .sb-r0:not(:has(.flow), .sb-long, .sb-pic) .chapter-body { columns: auto; }
+  /* full-width chapter with a diagram and a picture: diagram across, text on the left, picture on the right (newspaper columns left a gap under the text) */
+  .story-bento .sb-r0 .chapter-body:has(> .flow):has(> p > img) { columns: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr); column-gap: clamp(32px, 4vw, 56px); align-items: start; }
+  .story-bento .sb-r0 .chapter-body:has(> .flow):has(> p > img) > .flow { grid-column: 1 / -1; }
+  .story-bento .sb-r0 .chapter-body:has(> .flow):has(> p > img) > p { grid-column: 1; margin-top: 0; }
+  /* the text pair sits centred beside the picture: the first paragraph hugs the middle from above, the next from below */
+  .story-bento .sb-r0 .chapter-body:has(> .flow):has(> p > img) > p:not(:has(> img)) { align-self: end; }
+  .story-bento .sb-r0 .chapter-body:has(> .flow):has(> p > img) > p:not(:has(> img)) ~ p:not(:has(> img)) { align-self: start; }
+  .story-bento .sb-r0 .chapter-body:has(> .flow):has(> p > img) > p:has(> img) { grid-column: 2; grid-row: 2 / span 2; margin: 0; }
+  /* full-width chapter with a parts list or a video: headline on top, the content across the tile (no empty column under the headline) */
+  .story-bento .sb-r0:is(:has(.parts), :has(.story-video)) { display: flex; }
+  .story-bento .sb-r0:is(:has(.parts), :has(.story-video)) .chapter-head h3 { margin-bottom: 18px; }
+  .story-bento .sb-r0 .parts { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 0; }
+  .story-bento .sb-r0 .parts > div:last-child:nth-child(4n + 3) { grid-column: span 2; }
+  .story-bento .sb-r0:has(.story-video) .chapter-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: clamp(32px, 4vw, 56px); align-items: start; }
+  .story-bento .sb-r0:has(.story-video) .chapter-body > p { grid-column: 1; margin-top: 0; }
+  .story-bento .sb-r0:has(.story-video) .chapter-body > .story-video { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
+  /* two short chapters with no picture: side by side, headline on top and the text at the foot of the tile */
+  /* one picture in the text: headline and words on the left, the picture beside them filling the right column */
+  .story-bento .sb-r0.sb-pic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 4vw, 56px); row-gap: 0; align-content: start; }
+  .story-bento .sb-pic .chapter-head { grid-column: 1; }
+  .story-bento .sb-pic .chapter-body { display: contents; columns: auto; }
+  .story-bento .sb-pic .chapter-body > p:not(:has(> img)) { grid-column: 1; margin: 0 0 14px; }
+  .story-bento .sb-pic .chapter-body > p:has(> img) { grid-column: 2; grid-row: 1 / span 12; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .story-bento .sb-pic .chapter-body > p > img { flex: 1; min-height: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
+  .story-bento .sb-r0.sb-half { grid-column: span 3; display: flex; }
+  .story-bento .sb-r0.sb-half .chapter-head h3 { max-width: 16ch; margin-bottom: 18px; font-size: clamp(1.8rem, 2.6vw, 2.5rem); }
+  .story-bento .sb-r0.sb-half.sb-narrow { grid-column: span 2; }
+  .story-bento .sb-r0.sb-half.sb-wide { grid-column: span 4; }
+  /* the words follow the headline; a hole under the headline reads as space left for something (Fred: "Who have you left this space for?") */
+  .story-bento .sb-r0.sb-half .chapter-body { columns: auto; }
+  .story-bento .sb-r1 { grid-row: span 2; }
+  .story-bento .sb-r2 { grid-row: span 4; }
+  .story-bento .sb-r3 { grid-row: span 6; }
+  .story-bento .sb-img, .story-bento .sb-img.m-wide { aspect-ratio: auto; grid-column: span 2; grid-row: span 2; }
+  .story-bento .sb-img.sb-big { grid-column: span 3; grid-row: span 3; }
+  /* pictures fill their tiles edge to edge, no blue mat around them (Fred 2026-12-10: "I don't like the blue spaces
+     that are being left, the images need to occupy the space") */
 }
 .gallery-wall-2 { columns: 2 280px; } /* four pieces or fewer: two even columns, no empty third */
 .gallery-wall figure { break-inside: avoid; margin-bottom: 16px; display: inline-block; width: 100%; }
 .gallery-wall a { display: block; cursor: zoom-in; }
 .gallery-wall img { background: var(--deep); }
+.page-credits { margin-top: 32px; margin-bottom: 14px; font-size: 0.82rem; line-height: 1.5; color: var(--text-2); }
+.page-credits span { font-weight: 700; margin-right: 6px; }
+.page-credits a { color: inherit; text-underline-offset: 3px; }
 .next { display: flex; align-items: flex-end; gap: 16px; border-top: 2px solid var(--line); }
 .next a { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 32px 0 72px; text-decoration: none; }
-/* a short personal note at the end of every project page */
-.signoff { margin-block: 8px 40px; }
-.signoff-card { display: grid; gap: 18px 32px; align-items: center; background-color: var(--cream); background-image: var(--grain-d), var(--grain-l);
-  border-radius: var(--radius-lg); padding: clamp(22px, 3vw, 34px); color: var(--deep); }
-@media (min-width: 760px) { .signoff-card { grid-template-columns: auto 1fr; } }
-.signoff-cutout { width: clamp(130px, 16vw, 190px); margin: -40px 0 -12px; }
-.signoff-title { margin: 6px 0 8px; font-family: var(--font-display); font-weight: 900; font-stretch: 115%; font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.08; letter-spacing: -0.02em; }
-.signoff-text > p:not(.eyebrow):not(.signoff-title) { max-width: 56ch; margin-bottom: 18px; }
-@media (max-width: 759px) { .signoff-cutout { margin: -56px auto -8px 0; } }
 .not-found .peek-cutout { width: clamp(130px, 18vw, 200px); margin-top: 28px; }
 .next .eyebrow { color: var(--deep); }
 .next-title { font-family: var(--font-display); font-weight: 900; font-stretch: 120%; font-size: clamp(1.8rem, 4.6vw, 3rem); letter-spacing: -0.03em; }
@@ -577,7 +729,7 @@ p, ul, ol { margin: 0; }
 .site-footer .poster-word { font-size: clamp(3.6rem, 15vw, 12.5rem); margin-bottom: 36px; }
 /* BUILD. as project-filled letters: the art is 4.12 x 0.76 em of its own 400 px render, so it scales with the text */
 .site-footer .build-letters { margin-top: 0.05em; }
-.site-footer .build-letters img { display: block; width: 4.12em; max-width: 100%; height: auto; }
+.site-footer .build-letters img { display: block; width: 4.12em; max-width: calc(100% - var(--cut)); height: auto; }
 .footer-grid { display: grid; gap: 36px; padding-bottom: 48px; }
 @media (min-width: 900px) { .footer-grid { grid-template-columns: 1.4fr 1fr; align-items: end; gap: 64px; } }
 .site-footer .eyebrow { color: var(--cream); }
@@ -608,6 +760,8 @@ p, ul, ol { margin: 0; }
 .head-cutout-img { width: clamp(140px, 20vw, 230px); justify-self: end; margin-bottom: -40px; position: relative; z-index: 2; }
 /* A cutout on the right of a section heading, overlapping the top of what follows */
 .section-cutout { width: clamp(200px, 26vw, 320px); margin-bottom: -34px; margin-left: auto; position: relative; z-index: 2; }
+/* the words take the rest of the row, so the cutout sits beside them instead of wrapping onto a line of its own */
+.section-head:has(> .section-cutout) > div { flex: 1 1 420px; min-width: 0; }
 @media (max-width: 759px) { .section-cutout { width: min(72%, 300px); margin: 4px auto -40px; } }
 .collage {
   list-style: none; padding: 0; margin: 0;
@@ -625,10 +779,11 @@ p, ul, ol { margin: 0; }
   display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 999px; white-space: nowrap;
   font-family: var(--font-mono); font-size: 0.75rem; background: var(--cream); color: var(--deep);
 }
-.footer-poster { position: relative; }
+/* --cut = the photo's width; the BUILD. letters stop where it starts, so the photo never covers the D */
+.footer-poster { position: relative; --cut: clamp(120px, 30vw, 380px); }
 .footer-cutout {
   position: absolute; right: var(--gutter); bottom: -10px;
-  width: clamp(120px, 30vw, 380px); rotate: -4deg;
+  width: var(--cut); rotate: -4deg;
 }
 
 /* ---------- Grain on flat colour surfaces (photos stay clean) ---------- */
@@ -819,14 +974,14 @@ body, .site-header, .on-red, .ticker, .band-paper, .tile,
 
   /* Scroll reveals */
   html.motion :is(.section-head, .page-head > :not(.cutout), .case-head > *, .hero ~ .wrap .proof-item, .card, .wcard, .tile, .skill,
-    .steps li, .photo-row figure, .row, .facts > div, .gallery figure, .journey-photo, .timeline li,
+    .steps li, .hl-feature, .photo-row figure, .row, .facts > div, .gallery figure, .journey-photo, .timeline li,
     .split > div, .cover-frame, .case-sheet, .cv-grid, .filters, .footer-grid > *) {
     transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
       transform 0.2s, box-shadow 0.2s;
     transition-delay: calc(var(--i, 0) * 70ms), calc(var(--i, 0) * 70ms), 0s, 0s;
   }
   html.motion :is(.section-head, .page-head > :not(.cutout), .case-head > *, .hero ~ .wrap .proof-item, .card, .wcard, .tile, .skill,
-    .steps li, .photo-row figure, .row, .facts > div, .gallery figure, .journey-photo, .timeline li,
+    .steps li, .hl-feature, .photo-row figure, .row, .facts > div, .gallery figure, .journey-photo, .timeline li,
     .split > div, .cover-frame, .case-sheet, .cv-grid, .filters, .footer-grid > *):not(.is-in) {
     opacity: 0; translate: 0 26px;
   }

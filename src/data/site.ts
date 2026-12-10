@@ -11,7 +11,7 @@ export const site = {
   intro:
     "Computer engineering student at the Copperbelt University and co-founder of Plastal-Bot Builders. I design the circuit boards, the parts and the software behind RoboCore, a robotics kit designed and built in Zambia for classrooms.",
   description:
-    'Fredrick Mwepu is an engineer in Zambia who designs robots from the circuit board up: electronics, CAD, software and robotics AI.',
+    'The work of Fredrick Mwepu, a creative engineer in Zambia: robots from the circuit board up, software that teaches them, design and experiments.',
   email: 'fredrickmwepu22@gmail.com',
   links: {
     linkedin: 'https://www.linkedin.com/in/fredrick-mwepu-743110211/',
@@ -32,49 +32,49 @@ export const disciplines: {
   {
     id: 'electronics',
     label: 'Electronics',
-    blurb: 'Schematics, 4-layer boards and bringing them up on the bench.',
+    blurb: 'Schematics, 4-layer boards, and the patient part: bringing them to life on the bench.',
     tools: ['KiCad', 'ESP32', 'Motor drivers', 'IMUs and sensors'],
   },
   {
     id: 'mechanical',
     label: 'Mechanical',
-    blurb: 'Parts designed around the way they will be printed, cut and assembled.',
+    blurb: "Parts designed around how they'll be printed, cut and put together, so the model and the real thing agree.",
     tools: ['Fusion 360', 'FDM and resin', 'Laser cutting', 'DFM'],
   },
   {
     id: 'software',
     label: 'Software',
-    blurb: 'Desktop apps, firmware and web tools that learners and teams use.',
+    blurb: 'Desktop apps, firmware and web tools that learners and teams actually use.',
     tools: ['Flutter', 'C++', 'Python', 'TypeScript'],
   },
   {
     id: 'robotics-ai',
     label: 'Robotics and AI',
-    blurb: 'Simulation, control and teaching robots skills before they hit the floor.',
+    blurb: 'Simulation and control: teaching robots their skills before they ever touch the floor.',
     tools: ['MuJoCo', 'Reinforcement learning', 'Workers AI'],
   },
   {
     id: 'design-media',
     label: 'Design and media',
-    blurb: 'Renders, video and interactive visuals that explain the hardware.',
+    blurb: 'Renders, video and interactive visuals that make hardware easy to understand.',
     tools: ['Blender', 'Figma', 'TouchDesigner'],
   },
   {
     id: 'teaching',
     label: 'Teaching',
-    blurb: 'Workshops, video courses and clubs that get more people building.',
+    blurb: 'Workshops, video courses and clubs that turn curious people into builders.',
     tools: ['Workshops', 'Video tutorials', 'Mentoring'],
   },
 ];
 
 // The work, grouped by what it is (each project's `group`), in page order
 export const workGroups = [
-  { id: 'robots', title: 'Robots', line: 'Things that roll, balance and grip.' },
-  { id: 'boards', title: 'Boards and machines', line: 'Circuit boards, CAD models, and parts I printed or laser cut.' },
-  { id: 'software', title: 'Software', line: 'An app that teaches robotics, a tool that tests boards, and our team website.' },
-  { id: 'teaching', title: 'Teaching', line: 'Bootcamps, workshops and school visits that get more people building.' },
-  { id: 'design', title: 'Posters and design', line: 'Posters, identities and thumbnails for events, clubs and my own channels.' },
-  { id: 'experiments', title: 'Experiments', line: 'Things I made to learn a tool, or just to see what would happen.' },
+  { id: 'robots', title: 'Robots', line: 'Things that roll, balance and grip, designed part by part until they could stand on their own wheels.' },
+  { id: 'boards', title: 'Boards and machines', line: "The parts you don't see in the photos: circuit boards, CAD models and pieces I printed or laser cut, plus machines I modelled for other people." },
+  { id: 'software', title: 'Software', line: "Code that people actually use: an app that takes learners from blocks to real C++, a page that tests boards in the browser, and our team's website." },
+  { id: 'teaching', title: 'Teaching', line: 'Bootcamps, workshops and school visits. The work that matters most is the kind that gets someone else building.' },
+  { id: 'design', title: 'Posters and design', line: 'Where the creative side gets loud: posters, identities and thumbnails for events, clubs and my own channels.' },
+  { id: 'experiments', title: 'Experiments', line: 'No brief and no deadline. Things I made to learn a tool, or just to see what would happen.' },
 ] as const;
 
 export const disciplineLabel = (id: string) => disciplines.find((d) => d.id === id)?.label ?? id;
@@ -91,11 +91,6 @@ export const journey = [
     year: '2022',
     title: 'FIRST Global Challenge, Geneva',
     text: "Part of Zambia's national robotics team, building our entry for an international competition.",
-  },
-  {
-    year: '2022',
-    title: 'Genius Excel Mentorship',
-    text: 'Inaugural fellow. I now sit on the selection committee.',
   },
   {
     year: '2024',
@@ -198,7 +193,7 @@ export const cv = {
     { title: 'AI for Good Youth Robotics Challenge', text: 'National winner, international finals in Geneva', when: '2026' },
     { title: 'Yango Pan-African STEM Fellowship', text: '24 fellows from 600+ applicants across six countries', when: '2026' },
     { title: 'FEDEVEL', text: 'Featured the RoboCore circuit board as community project work', when: '2026' },
-    { title: 'Genius Excel Mentorship', text: 'Inaugural fellow, now on the selection committee', when: '2022' },
+    { title: 'FIRST Global Challenge', text: "Bronze Judges' Award with Zambia's national team, Geneva", when: '2022' },
   ],
   certifications: [
     'C++, C#, JavaScript, SQL and web development fundamentals · Sololearn, 2023–2024',

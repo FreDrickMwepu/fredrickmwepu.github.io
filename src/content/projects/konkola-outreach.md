@@ -1,6 +1,6 @@
 ---
 title: Konkola Trust School outreach
-summary: A three-day robotics series at Konkola Trust Secondary School, introducing learners to software tools, electronics and CAD, and to how they all meet in a robot.
+summary: "Three days at Konkola Trust Secondary School showing learners that robotics isn't one subject: software, electronics and CAD, all meeting in a robot car they could drive."
 year: '2024'
 role: Lead instructor
 team: Plastal-Bot Builders
@@ -25,7 +25,9 @@ story: true
 
 ### Robotics isn't one subject. We wanted learners to see that.
 
-In June 2024, Plastal-Bot Builders spent three days at Konkola Trust Secondary School. The aim was to show robotics as what it really is: software, electronics and design, all working together in one machine.
+From the outside, robotics can look like one thing. It's really three: software, electronics and design, all working together in a single machine.
+
+In June 2024, Plastal-Bot Builders spent three days at Konkola Trust Secondary School to show learners exactly that.
 
 ![The Konkola Copper Mines sign for Konkola Secondary Trust School](../../assets/projects/konkola/school-sign.jpg) ![A Raspberry Pi wired to a breadboard and a small servo on a school desk](../../assets/projects/konkola/raspberry-pi.jpg)
 *Konkola Trust Secondary School, and some of the kit we brought.*
@@ -41,6 +43,8 @@ In June 2024, Plastal-Bot Builders spent three days at Konkola Trust Secondary S
   <li data-icon="ui/car"><b>A robot car</b><span>Code that drives it forward, back, left and right</span></li>
 </ol>
 
+Each day added a layer. First the tools engineers actually use, then circuits wired by hand, then parts designed in 3D. And at the end, all three came together in a robot car.
+
 ![Two learners, seen from behind, working on a design in Tinkercad](../../assets/projects/konkola/tinkercad.jpg) ![A learner at a computer with a 3D design on screen](../../assets/projects/konkola/cad-screen.jpg)
 *Learning the software tools, and designing in 3D.*
 
@@ -54,4 +58,4 @@ In June 2024, Plastal-Bot Builders spent three days at Konkola Trust Secondary S
 
 ### Learners who saw the whole robot.
 
-By the end of the three days, the learners had seen robotics as an interdiscipline: software, electronics and design meeting in one machine they could drive.
+By the end of the three days, robotics was no longer a black box. The learners had seen the whole machine: software, electronics and design, meeting in a car they could drive themselves.

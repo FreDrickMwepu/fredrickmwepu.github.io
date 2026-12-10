@@ -1,6 +1,6 @@
 ---
 title: RoboCore in motion
-summary: Short 3D clips of the RoboCore robot driving, following a line, measuring distance and lifting, plus two missions, made so people can see what the robot does.
+summary: "Short 3D clips of the RoboCore robot driving, following a line, measuring distance and lifting, plus two full missions, so anyone can see what the robot is for in seconds."
 year: '2026'
 role: 3D animation in Blender
 team: RoboCore team, Plastal-Bot Builders
@@ -43,18 +43,22 @@ story: true
 
 ### People asked what the robot actually does.
 
-At the ICTAZ Tech Fair, visitors loved the board, but some couldn't see the whole project. They asked what problem it solves, and how it does it. A picture of a robot standing still doesn't answer that.
+At the ICTAZ Tech Fair, visitors loved the board, but some couldn't see the whole project. They asked the fair question: what problem does it solve, and how? A picture of a robot standing still doesn't answer that. A robot doing its job does.
 
 ## How it works
 
 ### The real design, set in motion.
 
-The robot in every clip is the actual Fusion 360 design, brought into Blender. Four abilities, six seconds each, loop without a jump: it drives a figure-eight, follows a line, stops 15 cm short of a block, and lifts and grips. Then two missions put them together. In the delivery mission it follows a line, grips a block and sets it down in the goal. In the clean-up mission it drops two bottles in the recycling bin, one at a time.
+The robot in every clip is the actual Fusion 360 design, brought into Blender. No stand-in, no illustration.
 
-Every clip comes wide for screens and vertical for phones.
+First come four abilities, six seconds each, each one looping without a jump: it drives a figure-eight, follows a line, stops 15 cm short of a block, and lifts and grips.
+
+Then two missions put the abilities together. In the delivery mission, it follows a line, grips a block and sets it down in the goal. In the clean-up mission, it drops two bottles into the recycling bin, one at a time.
+
+Every clip comes in two shapes: wide for screens, vertical for phones.
 
 ## Where it is now
 
 ### Illustrations, until the real robot is built.
 
-These clips show the design doing its jobs. The real robot isn't assembled yet, so it hasn't done these missions for real. That's the next step.
+These clips show the design doing its jobs. The real robot isn't assembled yet, so it hasn't run these missions for real. That's the next step.

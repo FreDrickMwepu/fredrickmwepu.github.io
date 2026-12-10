@@ -4,7 +4,6 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { disciplineLabel, site, workGroups } from '../../data/site';
 import { url } from '../../lib/url';
-import chin from '../../assets/cutouts/fred-chin.png';
 import { iconSvg, toolIcon } from '../../lib/icons';
 import { partners } from '../../data/partners';
 import Chapters from '../../components/Chapters.astro';
@@ -33,19 +32,22 @@ const group = workGroups.find((w) => w.id === d.group);
 const backHref = `/#${d.group}`;
 // Story pages: each "## Chapter" in the markdown becomes a numbered entry in the chapter list
 const chapters = d.story ? headings.filter((h) => h.depth === 2) : [];
-// a story with pictures inline doesn't need the gallery below; one without keeps it (posters, photo sets)
-const showGallery = d.gallery.length > 0 && !(chapters.length > 0 && /!\[/.test(project.body ?? ''));
+// every project with gallery pictures shows them in the bento grid (posters: the wall), story pages too (Fred 2026-12-10)
+const showGallery = d.gallery.length > 0;
 // Photo galleries are a bento grid on 6 columns that always fills its rows: a big lead tile with two stacked
 // beside it, then rows of three or two (or one full-width tile). Posters keep their masonry wall instead.
 const isWall = d.group === 'design';
 // a set of upright photos (phone shots) gets upright tiles instead: rows of three, or pairs
 const portraitSet = d.gallery.length > 1 && d.gallery.every((g) => g.src.height > g.src.width * 1.1);
-function bentoSpans(n: number, portrait = false): string[] {
-  if (portrait) {
+// a set of square posters gets near-square tiles, so no poster is cropped: rows of three, the last four or two as big pairs
+const squareSet = !portraitSet && d.gallery.length > 2 && d.gallery.every((g) => g.src.height >= g.src.width * 0.9 && g.src.height <= g.src.width * 1.1);
+function bentoSpans(n: number, portrait = false, square = false): string[] {
+  if (portrait || square) {
+    const third = portrait ? 'b-third b-port' : 'b-third';
     const out: string[] = [];
     for (let r = n; r > 0; ) {
       if (r === 4 || r === 2) { out.push(...Array(r).fill('b-half b-port')); r = 0; }
-      else { out.push('b-third b-port', 'b-third b-port', 'b-third b-port'); r -= 3; }
+      else { out.push(third, third, third); r -= 3; }
     }
     return out;
   }
@@ -61,7 +63,94 @@ function bentoSpans(n: number, portrait = false): string[] {
   }
   return spans;
 }
-const spans = bentoSpans(d.gallery.length, portraitSet);
+const spans = bentoSpans(d.gallery.length, portraitSet, squareSet);
+// Story bento (`storyBento`, Fred 2026-12-10): the chapters become cream tiles in one grid with the gallery pictures.
+// Wide screens: 6 columns on a square unit. A chapter is 4 columns wide with 1 or 2 square pictures stacked beside it
+// (by how long it is, so the tile is about as tall as its text), sides alternating; a chapter with a flow diagram or a
+// lot of text runs full width at its own height. The pictures left over fill whole rows between chapters (three
+// squares, or two big ones). Phones: each chapter full width, then its pictures two to a row (an odd last one full width).
+// Every story page is laid out this way (Fred 2026-12-10: "Bento grid on every page description"). Short chapters left
+// without a picture sit side by side as half tiles; poster pages keep their wall below, so their chapters are text tiles.
+const storyBento = chapters.length > 0;
+const chapterTiles: { cls: string; style: string }[] = [];
+const imageTiles: { cls: string; style: string }[] = [];
+if (storyBento) {
+  const N = isWall ? 0 : d.gallery.length;
+  const sections = (project.body ?? '').split(/^## /m).slice(1);
+  // measured on the UniPod page: ~90 words beside one picture fill the tile; a flow diagram needs the full width
+  const wants = sections.map((p) => {
+    if (p.includes('class="flow"')) return 0;
+    const words = p.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+    return words <= 110 ? 1 : words <= 240 ? 2 : 0;
+  });
+  let used = 0;
+  const stacks = chapters.map((_, i) => {
+    const want = wants[i] ?? 1;
+    const k = Math.min(want, N - used);
+    used += k;
+    return k;
+  });
+  let left = N - used;
+  const words = sections.map((p) => p.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length);
+  // one spare picture: a second one beside a chapter with the text to carry two (a short chapter beside two stacked
+  // pictures is a tall empty tile); otherwise take back the last single picture and the two make a row of big ones
+  let freed = false;
+  if (left === 1) {
+    const i = stacks.findIndex((k, j) => k === 1 && words[j] >= 150);
+    if (i >= 0) { stacks[i]++; left = 0; }
+    else { const j = stacks.lastIndexOf(1); if (j >= 0) { stacks[j] = 0; left = 2; freed = true; } }
+  }
+  // two spare pictures: rather than a pair of oversized ones, free the last single picture for a row of three
+  if (left === 2 && !freed) { const i = stacks.lastIndexOf(1); if (i >= 0) { stacks[i] = 0; left = 3; } }
+  const rows: number[] = [];
+  while (left > 0) {
+    if (left === 4 || left === 2) { rows.push(2); left -= 2; }
+    else if (left === 1) { rows.push(1); left = 0; }
+    else { rows.push(3); left -= 3; }
+  }
+  // two chapters in a row left without a picture, both plain text and short, sit side by side as half tiles
+  const plain = sections.map((p) => !/!\[|class="(flow|parts)"|story-video/.test(p));
+  // full-width chapters with nothing but text, or with one picture in the text: long text runs in two columns under
+  // the headline, and a single picture sits beside the words at their height, so no column is left half empty
+  const extras = sections.map((p) => /class="(flow|parts)"|story-video/.test(p));
+  const pics = sections.map((p) => (p.match(/!\[/g) ?? []).length);
+  const half = chapters.map(() => false);
+  const pairStart = chapters.map(() => false);
+  const narrow = chapters.map(() => false);
+  const wide = chapters.map(() => false);
+  for (let i = 0; i + 1 < chapters.length; i++) {
+    const ok = (j: number) => stacks[j] === 0 && plain[j] && words[j] <= 150;
+    if (ok(i) && ok(i + 1)) {
+      half[i] = half[i + 1] = pairStart[i] = true;
+      // a pair of very different lengths: the shorter chapter takes a third of the row and the longer two thirds, so
+      // the two tiles end up about the same height (Fred 2026-12-10 on an equal pair: "Who have you left this space for?")
+      const [a, b] = [words[i], words[i + 1]];
+      if (Math.max(a, b) >= 1.6 * Math.min(a, b)) { narrow[a < b ? i : i + 1] = true; wide[a < b ? i + 1 : i] = true; }
+      i++;
+    }
+  }
+  // one row of pictures per chapter, full-width chapters first (their pictures follow them; never between a pair);
+  // spare rows go after the last
+  const rowsFor = chapters.map(() => [] as number[]);
+  const prefer = chapters.map((_, i) => i).filter((i) => !pairStart[i]).sort((a, b) => Number(stacks[a] > 0) - Number(stacks[b] > 0) || a - b);
+  rows.forEach((r, j) => rowsFor[j < prefer.length ? prefer[j] : chapters.length - 1].push(r));
+  let o = 0, om = 0, img = 0, side = 0;
+  const place = (cls: string) => { imageTiles[img++] = { cls, style: `--o: ${o++}` }; };
+  chapters.forEach((_, i) => {
+    const k = stacks[i];
+    const tile = { cls: `sheet sb-text sb-r${k}${half[i] ? ' sb-half' : ''}${narrow[i] ? ' sb-narrow' : ''}${wide[i] ? ' sb-wide' : ''}${k === 0 && !half[i] && !extras[i] && pics[i] === 0 && words[i] > 110 ? ' sb-long' : ''}${k === 0 && !half[i] && !extras[i] && pics[i] === 1 ? ' sb-pic' : ''}`, style: `--o: 0; --om: ${om++}` };
+    const first = img;
+    if (k > 0 && side++ % 2 === 1) { place('sb-img'); tile.style = `--o: ${o++}; --om: ${om - 1}`; for (let j = 1; j < k; j++) place('sb-img'); }
+    else { tile.style = `--o: ${o++}; --om: ${om - 1}`; for (let j = 0; j < k; j++) place('sb-img'); }
+    chapterTiles[i] = tile;
+    // the rows that follow this chapter
+    const mine = rowsFor[i];
+    for (const r of mine) for (let j = 0; j < r; j++) place(r === 3 ? 'sb-img' : 'sb-img sb-big');
+    // phone order: the chapter, then all its pictures; an odd last one goes full width
+    for (let j = first; j < img; j++) imageTiles[j].style += `; --om: ${om++}`;
+    if ((img - first) % 2 === 1) imageTiles[img - 1].cls += ' m-wide';
+  });
+}
 // a gallery tile with a video plays it (muted, looping, only while on screen); its picture is the poster
 const posters = await Promise.all(d.gallery.map((g) => (g.video ? getImage({ src: g.src, width: 1280, format: 'webp' }) : null)));
 // the organisations row under the title (a typo in an id stops the build rather than vanishing quietly)
@@ -134,8 +223,13 @@ const jsonLd = {
                     </>
                   ) : o.logo ? (
                     <Image src={o.logo} alt={o.name} layout="fixed" height={LOGO_H} width={Math.round((LOGO_H * o.logo.width) / o.logo.height)} densities={[1, 2]} />
+                  ) : o.svg && o.named ? (
+                    <>
+                      <span class="org-svg org-svg-named" set:html={o.svg} />
+                      <span>{o.name}</span>
+                    </>
                   ) : o.svg ? (
-                    <span class="org-svg" role="img" aria-label={o.name} set:html={o.svg} />
+                    <span class:list={['org-svg', { 'org-svg-big': o.big }]} role="img" aria-label={o.name} set:html={o.svg} />
                   ) : (
                     <>
                       <Fragment set:html={iconSvg(o.icon ?? 'ui/users')} />
@@ -209,35 +303,41 @@ const jsonLd = {
       }
     </div>
 
-    <div class="wrap"><div class="sheet case-sheet"><div class="case-body">
-      <div class="story-col">
-        {
-          chapters.length > 0 && (
-            // a slim bar that sticks under the header while reading: where you are, and one segment per chapter
-            <nav class="chapter-bar" aria-label="Chapters">
-              <p class="chapter-now" aria-live="polite">
-                <span class="chapter-count"><span class="chapter-num">01</span> / {String(chapters.length).padStart(2, '0')}</span>
-                <b class="chapter-name">{chapters[0].text}</b>
-              </p>
-              <ol class="chapter-ticks">
-                {chapters.map((c, i) => (
-                  <li>
-                    <a href={`#${c.slug}`} aria-label={`${String(i + 1).padStart(2, '0')} ${c.text}`} title={c.text}></a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          )
-        }
-        <div class:list={['prose', { story: chapters.length > 0 }]}>
-          {chapters.length > 0 ? <Chapters><Content /></Chapters> : <Content />}
+    {
+      storyBento ? (
+        <div class="wrap story-bento-wrap">
+          <div class="story-bento">
+            <div class="prose story">
+              <Chapters tiles={chapterTiles}><Content /></Chapters>
+            </div>
+            {!isWall && d.gallery.map((g, i) => (
+              <figure class={imageTiles[i]?.cls} style={imageTiles[i]?.style}>
+                {g.video ? (
+                  <video muted loop playsinline preload="none" poster={posters[i]?.src} aria-label={g.alt}>
+                    <source src={url(g.video)} type="video/mp4" />
+                  </video>
+                ) : (
+                  <Image src={g.src} alt={g.alt} widths={[480, 800, 1200]} sizes="(min-width: 960px) 600px, 50vw" style={g.src.height > g.src.width * 1.05 ? 'object-position: 50% 0%' : undefined} />
+                )}
+                {g.caption && <figcaption>{g.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
         </div>
-      </div>
-    </div></div></div>
+      ) : (
+        <div class="wrap"><div class="sheet case-sheet"><div class="case-body">
+          <div class="story-col">
+            <div class:list={['prose', { story: chapters.length > 0 }]}>
+              {chapters.length > 0 ? <Chapters><Content /></Chapters> : <Content />}
+            </div>
+          </div>
+        </div></div></div>
+      )
+    }
 
     {
-      showGallery && (
-        <section class:list={['wrap', 'gallery', isWall ? ['gallery-wall', { 'gallery-wall-2': d.gallery.length <= 4 }] : 'bento']} aria-label={isWall ? 'The posters' : 'More images'}>
+      showGallery && (!storyBento || isWall) && (
+        <section class:list={['wrap', 'gallery', isWall ? ['gallery-wall', { 'gallery-wall-2': d.gallery.length <= 4 }] : ['bento', { 'bento-square': squareSet }]]} aria-label={isWall ? 'The posters' : 'More images'}>
           {d.gallery.map((g, i) => (
             <figure class:list={isWall ? undefined : [spans[i], { 'b-contain': ['webp', 'png'].includes(g.src.format) }]}>
               {d.group === 'design' ? (
@@ -259,22 +359,16 @@ const jsonLd = {
       )
     }
 
-    <aside class="wrap signoff" aria-label="A note from Fredrick">
-      <div class="signoff-card">
-        <figure class="cutout cutout-tilt-r signoff-cutout" aria-hidden="true">
-          <Image src={chin} alt="" widths={[200, 400]} sizes="180px" />
-        </figure>
-        <div class="signoff-text">
-          <p class="eyebrow">From me</p>
-          <p class="signoff-title">Questions about this build, or want to make one?</p>
-          <p>Ask me anything about it: how it works, what I'd change, or how to start on one of your own.</p>
-          <div class="btn-row">
-            <a class="btn btn-accent" href={site.links.linkedin} rel="noopener">Message me on LinkedIn</a>
-            <a class="btn btn-outline" href={`mailto:${site.email}?subject=${encodeURIComponent(`About ${d.title}`)}`}>Email me</a>
-          </div>
-        </div>
-      </div>
-    </aside>
+    {
+      d.credits.length > 0 && (
+        <p class="wrap page-credits">
+          <span>Credits</span>
+          {d.credits.map((c, i) => (
+            <>{i > 0 && ' · '}<a href={c.url} target="_blank" rel="noopener">{c.label}</a></>
+          ))}
+        </p>
+      )
+    }
 
     <nav class="wrap next" aria-label="Next project">
       <a href={url(`/work/${next.id}`)}>
@@ -286,51 +380,8 @@ const jsonLd = {
 </Base>
 
 <script>
-  // Story pages: the chapter bar shows the chapter being read, and each segment fills as its chapter is read
-  const bar = document.querySelector<HTMLElement>('.chapter-bar');
-  const heads = [...document.querySelectorAll<HTMLElement>('.story h2[id]')];
-  if (bar && heads.length) {
-    const story = document.querySelector<HTMLElement>('.prose.story')!;
-    const ticks = [...bar.querySelectorAll<HTMLAnchorElement>('.chapter-ticks a')];
-    const num = bar.querySelector('.chapter-num')!;
-    const name = bar.querySelector('.chapter-name')!;
-    let frame = 0;
-    let shown = -1;
-    const mark = () => {
-      frame = 0;
-      const line = window.innerHeight * 0.4;
-      const tops = heads.map((h) => h.getBoundingClientRect().top);
-      const end = story.getBoundingClientRect().bottom;
-      let current = 0;
-      tops.forEach((top, i) => {
-        if (top < line) current = i;
-      });
-      ticks.forEach((a, i) => {
-        const start = tops[i];
-        const stop = i + 1 < tops.length ? tops[i + 1] : end;
-        const p = Math.max(0, Math.min(1, (line - start) / Math.max(1, stop - start)));
-        a.style.setProperty('--p', p.toFixed(3));
-        if (i === current) a.setAttribute('aria-current', 'true');
-        else a.removeAttribute('aria-current');
-      });
-      if (current !== shown) {
-        shown = current;
-        num.textContent = String(current + 1).padStart(2, '0');
-        name.textContent = heads[current].textContent ?? '';
-      }
-      // a line under the bar only while it is stuck under the header
-      const stickTop = parseFloat(getComputedStyle(bar).top) || 0;
-      bar.classList.toggle('is-stuck', bar.getBoundingClientRect().top <= stickTop + 1 && tops[0] < stickTop + bar.offsetHeight);
-    };
-    const soon = () => {
-      if (!frame) frame = requestAnimationFrame(mark);
-    };
-    mark();
-    addEventListener('scroll', soon, { passive: true });
-    addEventListener('resize', soon);
-  }
   // videos in the story and in the gallery play while on screen (a story video keeps its controls)
-  const clips = document.querySelectorAll<HTMLVideoElement>('.story-video video, .bento video');
+  const clips = document.querySelectorAll<HTMLVideoElement>('.story-video video, .bento video, .story-bento .sb-img video');
   if (clips.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {

@@ -1,6 +1,6 @@
 ---
 title: RoboCore IDE and Cog
-summary: A desktop coding app where learners stack blocks, read the C++ it writes, and ask an AI helper called Cog for the next step.
+summary: "A desktop coding app where learners stack blocks, watch them become real C++, and ask Cog, a built-in AI helper, what to try next."
 year: '2026'
 role: Product design in Figma, Mac app, Cog assistant
 team: RoboCore software team, Plastal-Bot Builders
@@ -9,12 +9,13 @@ partners: [robocore, plastal]
 group: software
 kind: Flagship
 loop: loops/robocore-ide.mp4
+loopFit: contain
 disciplines: [software, robotics-ai]
 featured: true
 story: true
 order: 2
-cover: ../../assets/projects/ide-cog-blocks.webp
-coverAlt: The RoboCore IDE with Cog suggesting a stack of blocks
+cover: ../../assets/projects/ide-devices.webp
+coverAlt: The RoboCore IDE running on three computers, a MacBook Pro on macOS, a Dell monitor on Windows and a Lenovo ThinkPad on Linux
 tools: [Figma, Flutter, Dart, C++, Cloudflare Workers AI]
 facts:
   - { label: Blocks, value: '74 blocks in 10 categories' }
@@ -22,18 +23,22 @@ facts:
   - { label: Code view, value: 'Blocks and C++ side by side' }
   - { label: Assistant, value: 'Cog, on Cloudflare Workers AI' }
 gallery:
-  - src: ../../assets/projects/ide-blocks.webp
-    alt: Block categories and a program built from blocks in the RoboCore IDE
-    caption: Programs are built from blocks first
-  - src: ../../assets/projects/ide-code.webp
-    alt: The C++ code view in the RoboCore IDE
-    caption: The same program as real C++
-  - src: ../../assets/projects/ide-explain.webp
-    alt: Cog explaining a piece of code in plain language
-    caption: Cog explains code in plain language
+  - src: ../../assets/projects/ide-mac-cog.webp
+    alt: The RoboCore IDE on a MacBook Pro, with a block program, the C++ it makes and Cog's panel side by side
+    caption: Blocks, C++ and Cog, on a Mac
+  - src: ../../assets/projects/ide-windows-examples.webp
+    alt: The RoboCore IDE's examples screen on a Dell monitor running Windows
+    caption: The ready-made examples, on Windows
+  - src: ../../assets/projects/ide-linux-board.webp
+    alt: The RoboCore IDE's board setup in the dark theme on a Lenovo ThinkPad running Ubuntu
+    caption: Board setup in the dark theme, on Linux
 links:
   - { label: RoboCore IDE page, url: 'https://www.plastalbotbuilders.com/robocore/ide' }
   - { label: Download the app, url: 'https://www.plastalbotbuilders.com/robocore/download' }
+credits:
+  - { label: 'MacBook Pro 16″ 3D model by jackbaeten (CC BY 4.0)', url: 'https://sketchfab.com/3d-models/macbook-pro-m3-16-inch-2024-8e34fc2b303144f78490007d91ff57c4' }
+  - { label: 'Dell P2314H 3D model by dub (CC BY 4.0)', url: 'https://sketchfab.com/3d-models/dell-p2314h-23-led-monitor-bb9d6552c2604ef19fa3d879ca6642e7' }
+  - { label: 'Lenovo ThinkPad 3D model by masanimations (CC BY 4.0)', url: 'https://sketchfab.com/3d-models/lenovo-thinkpad-laptop-c46575a1769040159db80dd60b727f7c' }
 ---
 
 ## The spark
@@ -69,13 +74,7 @@ The second turn came once it ran. It started as a web app that sent code to a se
   <li data-icon="ui/usb"><b>Upload</b><span>Over USB to a RoboCore board, an Arduino or an ESP32</span></li>
 </ol>
 
-![The C++ code view in the RoboCore IDE](../../assets/projects/ide-code.webp)
-*The code view: the program the blocks wrote, as real C++.*
-
 Cog sits beside all of this. Learners choose how much help they want: hints first, an explanation, or code written for them. When Cog suggests blocks, they arrive as a loose stack next to the program, so the learner still decides where they go.
-
-![Block categories and a program built from blocks in the RoboCore IDE](../../assets/projects/ide-blocks.webp) ![Cog explaining a piece of code in plain language](../../assets/projects/ide-explain.webp)
-*The block library, and Cog explaining an error in plain words.*
 
 ## What broke
 

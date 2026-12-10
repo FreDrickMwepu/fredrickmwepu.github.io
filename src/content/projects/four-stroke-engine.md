@@ -1,6 +1,6 @@
 ---
 title: Four-cylinder engine model
-summary: An inline four-cylinder engine modelled in Fusion 360, down to the pistons and the crankshaft, then 3D printed in PLA.
+summary: "An inline four-cylinder engine modelled in Fusion 360, down to every piston and the crankshaft, then 3D printed in PLA, part by part."
 year: '2026'
 role: CAD in Fusion 360 (someone else's project) and 3D printing
 status: Parts printed
@@ -44,16 +44,18 @@ story: true
 
 ### Someone else's engine, my CAD.
 
-The engine was someone else's project. My part was the CAD, turning the idea into parts that fit and move together, and then printing them.
+The engine was someone else's idea. My job was to make it real: turn it into parts that fit and move together, then print them.
 
 ## How it works
 
 ### Turn the crank, and the pistons follow.
 
-A four-cylinder engine, modelled part by part in Fusion 360: the block, the sump, the cylinder liners, four pistons with their pins, four connecting rods and the crankshaft. Everything is jointed, so turning the crankshaft drives the pistons up and down their bores.
+A four-cylinder engine, modelled part by part in Fusion 360: the block, the sump, the cylinder liners, four pistons with their pins, four connecting rods and the crankshaft.
+
+Everything is jointed, so the model behaves like the real thing. Turn the crankshaft and the pistons rise and fall in their bores.
 
 ## Where it is now
 
 ### From the screen to the desk.
 
-The pistons, rods, pins and bearing caps alone took about eleven and a half hours on a Bambu Lab A1 mini, over four plates. The block and the liners came after.
+Then it left the screen. The pistons, rods, pins and bearing caps alone took about eleven and a half hours on a Bambu Lab A1 mini, spread over four plates. The block and the liners came after.

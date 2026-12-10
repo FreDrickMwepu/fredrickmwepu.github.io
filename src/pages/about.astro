@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { site, disciplines } from '../data/site';
-import { url } from '../lib/url';
 import armsWide from '../assets/cutouts/fred-arms-wide.png';
 import standPhoto from '../assets/people/ictaz-stand.webp';
 import genevaTeam from '../assets/people/geneva-team.webp';
@@ -15,94 +14,279 @@ import selfie from '../assets/cutouts/fred-selfie.png';
 import redTee from '../assets/cutouts/fred-redtee.png';
 import hoodie from '../assets/cutouts/fred-hoodie.png';
 import crew from '../assets/cutouts/fred-crew.png';
+import fgcTeamFlag from '../assets/highlights/fgc-team-flag.webp';
+import fgcSketch from '../assets/highlights/fgc-sketch.webp';
+import fgcBuild from '../assets/highlights/fgc-build.webp';
+import fgcDriver from '../assets/highlights/fgc-driver-station.webp';
+import fgcPhotoWall from '../assets/highlights/fgc-photo-wall.webp';
+import boardV1 from '../assets/projects/stories/controller-v1.webp';
+import yangoPitch from '../assets/highlights/yango-pitch.webp';
+import yangoLaptop from '../assets/highlights/yango-laptop.webp';
+import yangoDryRun from '../assets/highlights/yango-dry-run.webp';
+import yangoPanel from '../assets/highlights/yango-panel.webp';
+import yangoEternals from '../assets/highlights/yango-eternals.webp';
+
+// FIRST Global 2022, from the first sketch to the last photo (all 4:3 except the photo wall).
+// The first two sit in the card's side column under the notes, the last two make a wide row under the card.
+const fgcStrip = [
+  { src: fgcSketch, alt: 'Hand-drawn sketch of a chain drive between two sprockets, labelled more speed and more torque' },
+  { src: fgcBuild, alt: 'The robot half built: aluminium frame, motors, wheels and a string-driven lift' },
+  { src: fgcDriver, alt: "Zambia's flag on the driver station, with the competition field and other teams behind" },
+  { src: fgcPhotoWall, alt: 'Team Zambia cheering with arms raised at the FIRST Global photo wall, the robot at their feet', position: '22% 50%' },
+];
+const fgcSide = fgcStrip.slice(0, 2);
+const fgcRow = fgcStrip.slice(2);
+
+// Yango Fellowship 2026 in Abidjan, told from Fred's own posts about it. It ends on "recognised" only: no award name
+// and no award photo (Fred 2026-12-10). Same layout as the FIRST Global card, mirrored: photos left, story right.
+const yangoSide = [
+  { src: yangoLaptop, alt: 'Fredrick and two teammates leaning over a laptop to review their slides at Yango’s Africa headquarters', position: '28% 50%' },
+  { src: yangoDryRun, alt: 'Fredrick in a white T-shirt at the dry run, the RoboCore Zambia title slide behind him' },
+];
+const yangoRow = [
+  { src: yangoPanel, alt: 'The fellowship cohort listening to a panel of Yango country heads in a bright room with palm plants' },
+  { src: yangoEternals, alt: 'The Eternals team on stage with their certificates and red Yango bags' },
+];
+
+// The other achievements, as tiles under the FIRST Global story (same facts as the Record page's Recognition list)
+const achievements = [
+  {
+    kicker: 'AI for Good · 2026',
+    title: 'National winners, then Geneva',
+    text: "Plastal-Bot Builders won Zambia's national round of the AI for Good Youth Robotics Challenge and represented the country at the international finals in Geneva.",
+    img: genevaTeam,
+    alt: 'The Plastal-Bot Builders team together in Switzerland',
+  },
+  {
+    kicker: 'FEDEVEL · 2026',
+    title: 'The RoboCore board, featured',
+    text: 'FEDEVEL featured the RoboCore circuit board as community project work.',
+    img: boardV1,
+    alt: 'The first RoboCore controller board, rendered in KiCad',
+  },
+];
+
+// The match clips FIRST Global cut from its livestream
+const fgcMatches = [
+  'https://youtube.com/clip/Ugkxq0haTPTOXN42vSfizYQESUO4zXB-THOa',
+  'https://youtube.com/clip/UgkxML95Zu5dxdWBspuM1voAfx_SPbgQS-Gx',
+  'https://youtube.com/clip/Ugkxu8TR2DmTd4fvIMj-ewxLSmjXO6VBs6C-',
+];
 
 // Sticker collage: width in px on desktop, tilt in degrees, optional caption
 const shots = [
-  { src: yango, w: 230, r: -4, alt: 'Fredrick giving two thumbs up at the Yango Fellowship 2026 photo wall', caption: 'Yango Fellowship, 2026' },
   { src: redTee, w: 210, r: 4, alt: 'Selfie of Fredrick in a red T-shirt, giving a thumbs up' },
   { src: mirrorCamo, w: 150, r: -2, alt: 'Mirror selfie of Fredrick in a white T-shirt and camo trousers' },
   { src: shades, w: 240, r: 3, alt: 'Selfie of Fredrick wearing a pair of sunglasses' },
+  { src: yango, w: 190, r: -2, alt: 'Fredrick giving two thumbs up at the Yango Fellowship 2026 photo wall' },
   { src: hoodie, w: 170, r: -3, alt: 'Fredrick leaning against a sunlit wall in a hoodie and T-shirt' },
   { src: tie, w: 220, r: 4, alt: 'Mirror selfie of Fredrick in a shirt and tie, giving a thumbs up' },
   { src: selfie, w: 230, r: -3, alt: 'Selfie of Fredrick smiling and giving a thumbs up' },
 ];
-
-const steps = [
-  {
-    title: 'Start from the person using it',
-    text: 'A learner, a teacher, a student with a brief. What they need decides the board, the parts and the price.',
-  },
-  {
-    title: 'Design for how it gets made',
-    text: 'Print orientation, tolerances, connectors and cost are decided in CAD, not fixed after the first failure.',
-  },
-  {
-    title: 'Build it, test it, write it down',
-    text: 'Bring-up checklists, simulations and honest notes on what still fails, so the next version is better.',
-  },
-];
 ---
 
-<Base title="About" description={`About ${site.name}: engineer, co-founder and robotics educator in ${site.location}.`}>
-  <section class="wrap page-head split split-text-first">
-    <div>
+<Base title="About" description={`About ${site.name}: engineer, designer and teacher in ${site.location}, and a creative at heart.`}>
+  <section class="wrap page-head about-head">
+    <div class="about-title">
       <p class="eyebrow">About</p>
-      <h1>Engineer, builder, teacher.</h1>
-      <p class="lead" style="margin-top: 18px">
-        I'm {site.name}, a computer engineering student at the Copperbelt University and a
-        co-founder of Plastal-Bot Builders.
-      </p>
-      <p style="margin-top: 14px">
-        I lead the mechanical and electronic design of RoboCore, a robotics platform designed and built in Zambia so
-        schools can teach robotics with tools they understand. That means a 4-layer controller board in KiCad, a
-        flat-pack robot in Fusion 360, renders in Blender and a coding app with an AI helper.
-      </p>
-      <p style="margin-top: 14px">
-        At Mukuba UniPod I'm a CAD intern: I help engineering students turn their briefs into working models and keep
-        the hub's printers busy. Before all of that, I was part of Zambia's team at the FIRST Global Challenge in
-        2022, which is where robotics stopped being a hobby for me.
-      </p>
+      <h1>Engineer, designer, teacher.</h1>
     </div>
-    <figure class="cutout cutout-tilt-r">
+    <div class="about-intro">
+      <p class="lead">
+        <strong>I'm Fredrick, a creative at heart and curious about almost everything.</strong> I study computer
+        engineering, but I've never let one subject decide what I make. My interests run wide, and I don't keep them in
+        separate boxes: what I pick up in one place usually ends up shaping something somewhere else.
+      </p>
+      <div>
+        <p>
+          What I love most is the moment an idea stops being a thought and becomes something real, something people can
+          see, use or feel. I learn by doing: picking up a new tool, getting it wrong, and going again until it works. Then
+          I share it, because ideas grow when more people get to play with them.
+        </p>
+        <p>
+          I'm proudly Zambian, and a lot of what I do is about showing what can be imagined and made here. This site is a
+          record of that journey so far: the work, the people I've made it with, and the days I'm proud of.
+        </p>
+      </div>
+    </div>
+    <figure class="cutout cutout-tilt-r about-cutout">
       <Image
         src={armsWide}
         alt="Fredrick smiling with his arms spread wide"
         widths={[400, 745]}
-        sizes="(min-width: 900px) 460px, 92vw"
+        sizes="(min-width: 900px) 680px, 92vw"
         loading="eager"
       />
     </figure>
   </section>
 
-  <section class="wrap section" style="padding-top: 24px">
+  <section class="wrap section highlights" style="padding-top: 24px" aria-labelledby="highlights-title">
     <div class="section-head">
       <div>
-        <p class="eyebrow">How I work</p>
-        <h2>Three habits I bring to every project</h2>
+        <p class="eyebrow">Highlights</p>
+        <h2 id="highlights-title">Pivotal achievements</h2>
       </div>
     </div>
-    <ol class="steps">
+
+    <article class="sheet hl-feature">
+      <div class="hl-story">
+        <p class="hl-kicker">Geneva, October 2022</p>
+        <h3>FIRST Global Challenge</h3>
+        <p>
+          The first time I left Zambia, it was to take a robot to Geneva. Five of us made up the national team, playing a
+          game themed on climate change against teams from all over the world.
+        </p>
+        <p>
+          It started in an exercise book, with lifts, pulleys and sprocket ratios drawn on lined paper. Building,
+          programming and getting a robot ready usually takes teams months. We did it in five days.
+        </p>
+        <p>
+          When a camera crew at the airport asked us to say something, we shouted “Zambia kuchalo!” as loud as we could,
+          and the cameraman wanted to know what it meant. I had worried about how we would be received. Instead I felt
+          celebrated as an African and proud to be Zambian.
+        </p>
+        <p>We came home with a bronze Judges’ Award.</p>
+        <figure class="hl-quote">
+          <blockquote><p>Not only did we build a robot but also friendships.</p></blockquote>
+          <figcaption>What I wrote when we got back, October 2022</figcaption>
+        </figure>
+      </div>
+      <div class="hl-side">
+        <figure class="hl-lead">
+          <Image
+            src={fgcTeamFlag}
+            alt="Team Zambia in green T-shirts holding up the Zambian flag in front of their pit in Geneva"
+            widths={[480, 750]}
+            sizes="(min-width: 900px) 520px, 92vw"
+          />
+        </figure>
+        <div class="hl-notes">
+          <p>
+            Watch our matches:{' '}
+            {fgcMatches.map((href, i) => (
+              <>
+                {i > 0 && ' · '}
+                <a href={href} target="_blank" rel="noopener">match {i + 1}</a>
+              </>
+            ))}
+          </p>
+          <p>
+            With thanks to my mentors at Genius Education Zambia, EO Robotics, The Makerspace Zambia, TME Education and
+            Zambia Robotics.
+          </p>
+        </div>
+        <div class="hl-minis">
+          {
+            fgcSide.map((s) => (
+              <figure>
+                <Image src={s.src} alt={s.alt} widths={[400, 700]} sizes="(min-width: 900px) 260px, 46vw" />
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+    </article>
+
+    <div class="photo-row hl-strip">
       {
-        steps.map((s) => (
-          <li>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-          </li>
+        fgcRow.map((s) => (
+          <figure>
+            <Image src={s.src} alt={s.alt} widths={[600, 1000]} sizes="(min-width: 900px) 600px, 48vw" style={s.position ? `object-position: ${s.position}` : undefined} />
+          </figure>
         ))
       }
-    </ol>
+    </div>
+
+    <article class="sheet hl-feature hl-flip">
+      <div class="hl-story">
+        <p class="hl-kicker">The 2026 cohort</p>
+        <h3>Yango Pan-African STEM Fellowship</h3>
+        <p>
+          The Yango Pan-African STEM Fellowship brought together 24 young people from six African countries, chosen from
+          more than 600 applicants. Each of us came in carrying an idea, and mine was RoboCore.
+        </p>
+        <p>
+          What I valued most was how much of it happened outside my comfort zone. I learned to build with a team spread
+          across countries, time zones and courses of study. I heard from people who had started in STEM and gone
+          somewhere their first degree never pointed. And I learned that an idea only lands when people can feel why it
+          matters, not just understand what it does.
+        </p>
+        <p>
+          I came away with a project I believe in even more, friendships across the continent, a team I would build with
+          again, and a little more courage on a stage than I started with.
+        </p>
+        <p>RoboCore was recognised at the fellowship’s Regional Pitch Day.</p>
+        <figure class="hl-quote">
+          <blockquote><p>Know your story. Then trust it.</p></blockquote>
+          <figcaption>What I took from the fellowship</figcaption>
+        </figure>
+      </div>
+      <div class="hl-side">
+        <figure class="hl-lead">
+          <Image
+            src={yangoPitch}
+            alt="Fredrick pitching RoboCore on stage, the screen behind him showing the robot and the words Built in Zambia, for Africa"
+            widths={[480, 750, 1040]}
+            sizes="(min-width: 900px) 520px, 92vw"
+          />
+        </figure>
+        <div class="hl-notes">
+          <p>
+            With thanks to Yango and Zindi, my mentors Florence Mulenga, Ndanji, Anastasia Chukovskaya and Bennet Otoo,
+            Team Zambia, and my Eternals teammates Kelvin, Leti and Esther.
+          </p>
+        </div>
+        <div class="hl-minis">
+          {
+            yangoSide.map((s) => (
+              <figure>
+                <Image src={s.src} alt={s.alt} widths={[400, 700]} sizes="(min-width: 900px) 260px, 46vw" style={s.position ? `object-position: ${s.position}` : undefined} />
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+    </article>
+
+    <div class="photo-row hl-strip">
+      {
+        yangoRow.map((s) => (
+          <figure>
+            <Image src={s.src} alt={s.alt} widths={[600, 1000]} sizes="(min-width: 900px) 600px, 48vw" />
+          </figure>
+        ))
+      }
+    </div>
+
+    <div class="ach-grid">
+      {
+        achievements.map((a) => (
+          <article class={`sheet ach${a.img ? '' : ' ach-plain'}`}>
+            {a.img && (
+              <figure class={`ach-media${a.sticker ? ' ach-sticker' : ''}`}>
+                <Image src={a.img} alt={a.alt} widths={a.sticker ? [300, 500] : [480, 800]} sizes="(min-width: 1100px) 300px, (min-width: 760px) 46vw, 92vw" />
+              </figure>
+            )}
+            <div class="ach-text">
+              <p class="hl-kicker">{a.kicker}</p>
+              <h3>{a.title}</h3>
+              <p>{a.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
   </section>
 
   <section class="band on-red">
     <div class="wrap section">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Skills</p>
-          <h2>What I work with</h2>
+          <p class="eyebrow">Toolbox</p>
+          <h2>Tools I use</h2>
         </div>
-        <a class="link-arrow" href={url('/cv')} style="color: inherit">Full CV →</a>
       </div>
-      <div class="grid-4">
+      <div class="grid-3">
         {
           disciplines.map((d, i) => (
             <div class="skill">
@@ -126,6 +310,11 @@ const steps = [
       <div>
         <p class="eyebrow">Teaching and teams</p>
         <h2>Robotics is better when more people can do it</h2>
+        <p class="group-line">
+          I learned robotics on a team, from people who showed me how. Now I pass it on: six-week LEGO SPIKE Prime
+          bootcamps for learners aged 10 to 16, workshops and a 30-video Fusion 360 course that have reached more than
+          100 students, and school visits where software, electronics and CAD all meet in a robot.
+        </p>
       </div>
       <figure class="cutout cutout-tilt-r section-cutout">
         <Image src={crew} alt="Fredrick, right, with two others in front of a wall of framed quotes" widths={[400, 700]} sizes="(min-width: 760px) 320px, 70vw" />
@@ -133,15 +322,11 @@ const steps = [
     </div>
     <div class="photo-row">
       <figure>
-        <Image src={bootcamp} alt="Learners working on LEGO SPIKE Prime robots at a Plastal-Bot Builders bootcamp" widths={[480, 800]} sizes="(min-width: 900px) 380px, 100vw" />
+        <Image src={bootcamp} alt="Learners working on LEGO SPIKE Prime robots at a Plastal-Bot Builders bootcamp" widths={[480, 800]} sizes="(min-width: 900px) 600px, 100vw" />
         <figcaption>LEGO SPIKE Prime bootcamp with Plastal-Bot Builders, 2025</figcaption>
       </figure>
       <figure>
-        <Image src={genevaTeam} alt="The Plastal-Bot Builders team together in Switzerland" widths={[480, 800]} sizes="(min-width: 900px) 380px, 100vw" />
-        <figcaption>With the team in Switzerland for AI for Good, 2026</figcaption>
-      </figure>
-      <figure>
-        <Image src={standPhoto} alt="Visitors at the RoboCore stand at the ICTAZ Tech Fair in Lusaka" widths={[480, 800]} sizes="(min-width: 900px) 380px, 100vw" />
+        <Image src={standPhoto} alt="Visitors at the RoboCore stand at the ICTAZ Tech Fair in Lusaka" widths={[480, 800]} sizes="(min-width: 900px) 600px, 100vw" />
         <figcaption>RoboCore's first public showing, ICTAZ Tech Fair, Lusaka 2026</figcaption>
       </figure>
     </div>
@@ -152,6 +337,7 @@ const steps = [
       <div>
         <p class="eyebrow">Off the bench</p>
         <h2>The person behind the projects</h2>
+        <p class="group-line">Not every good day happens at a workbench. Here are a few of the others.</p>
       </div>
     </div>
     <ul class="collage" aria-label="Photos of Fredrick">

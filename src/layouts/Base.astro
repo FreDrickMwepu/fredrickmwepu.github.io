@@ -75,7 +75,7 @@ const ogImage = new URL(url(`/${image}`), Astro.site);
 
         const groups = [
           '.section-head, .page-head > :not(.cutout), .case-head > *, .proof-item, .card, .wcard, .tile, .skill, .steps li, ' +
-            '.photo-row figure, .row, .facts > div, .gallery figure, .journey-photo, .timeline li, .split > div, ' +
+            '.hl-feature, .photo-row figure, .row, .facts > div, .gallery figure, .journey-photo, .timeline li, .split > div, ' +
             '.cover-frame, .case-sheet, .cv-grid, .filters, .footer-grid > *',
           '.cutout, .collage-item',
           '.band .poster-word, .site-footer .poster-word',
@@ -120,7 +120,9 @@ const ogImage = new URL(url(`/${image}`), Astro.site);
         const io = new IntersectionObserver(
           (entries) => {
             for (const e of entries) {
-              if (!e.isIntersecting) continue;
+              // 12 % of the element on screen, or (for a sheet many screens tall, which can never show 12 %) a third of the screen filled
+              const screen = e.rootBounds?.height ?? innerHeight;
+              if (!e.isIntersecting || (e.intersectionRatio < 0.12 && e.intersectionRect.height < screen / 3)) continue;
               for (const el of watch.get(e.target) ?? []) {
                 el.classList.add('is-in');
                 el.querySelectorAll<HTMLElement>('.proof-value').forEach(countUp);
@@ -128,7 +130,7 @@ const ogImage = new URL(url(`/${image}`), Astro.site);
               io.unobserve(e.target);
             }
           },
-          { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+          { threshold: [0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12], rootMargin: '0px 0px -6% 0px' },
         );
         watch.forEach((_, key) => io.observe(key));
 

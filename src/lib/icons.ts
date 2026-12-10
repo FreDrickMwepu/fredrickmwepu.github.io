@@ -23,6 +23,15 @@ export function iconSvg(name: string, className = 'ico'): string | undefined {
 // tool name (lower case) -> icon; anything not listed gets the wrench
 const toolIcons: Record<string, string> = {
   'fusion 360': 'brand/autodesk',
+  solidworks: 'brand/dassaultsystemes',
+  easyeda: 'brand/easyeda',
+  'google colab': 'brand/googlecolab',
+  tensorflow: 'brand/tensorflow',
+  pytorch: 'brand/pytorch',
+  yolo: 'ui/scan-eye',
+  'vs code': 'brand/visualstudiocode',
+  pycharm: 'brand/pycharm',
+  'arduino ide': 'brand/arduino',
   figma: 'brand/figma',
   python: 'brand/python',
   blender: 'brand/blender',

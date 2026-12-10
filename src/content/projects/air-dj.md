@@ -1,6 +1,6 @@
 ---
 title: Air DJ
-summary: A hand-tracking DJ set in TouchDesigner. Move your hands to bend the speed, volume and filter of a track.
+summary: "A DJ set you play with your bare hands: TouchDesigner and a webcam turn pinches, fists and open palms into speed, volume and filter."
 year: '2026'
 role: Concept and build
 status: Working prototype
@@ -20,7 +20,7 @@ story: true
 
 ### I wanted to learn TouchDesigner, and my hands wanted a job.
 
-A tutorial would have taught me the buttons. A project where my hands are the DJ deck taught me the tool.
+A tutorial would have taught me the buttons. A project where my hands are the DJ deck taught me the tool. So I skipped the tutorial.
 
 ## How it works
 
@@ -33,16 +33,18 @@ A tutorial would have taught me the buttons. A project where my hands are the DJ
   <li data-icon="ui/music"><b>The track</b><span>Speed, volume, filter and the visuals react</span></li>
 </ol>
 
-One pinch bends the speed, the other sweeps a filter, and the gap between my hands sets the volume. A fist pauses the track, an open palm plays it, a thumb up or down skips, and a victory sign drops the bass.
+No decks, no controller, nothing to touch. One pinch bends the speed, the other sweeps a filter, and the gap between my hands sets the volume. A fist pauses the track, an open palm plays it, a thumb up or down skips, and a victory sign drops the bass.
 
 ## What broke
 
 ### Hands are noisy, and so was my first speed range.
 
-The first speed range was far too wild, so I narrowed it. My phone's camera feed kept pausing, so I went back to the laptop's camera. I tried blurring the background, but the mask lagged behind fast fingers, so it came out. Smoothing noisy hand data like this comes straight back into robotics.
+The first speed range was far too wild, so I reined it in. My phone's camera feed kept pausing, so I went back to the laptop's camera. I tried blurring the background, but the mask lagged behind fast fingers, so it came out.
+
+The surprise lesson: smoothing noisy hand data is exactly the problem robots have with their sensors. A music toy taught me something straight back into robotics.
 
 ## Where it is now
 
 ### Working, with a second piece built on it.
 
-Air DJ works. The same hand controls now drive a second piece too: a concrete boulder that turns and breaks into dots as I move my hands.
+Air DJ works. And the same hand controls now drive a second piece: a concrete boulder that turns and breaks apart into dots as I move my hands.

@@ -1,6 +1,6 @@
 ---
 title: CBU Robotics Club identity
-summary: A look for the Copperbelt University Robotics Club, from the script wordmark and T-shirts to the posts that run the club's year.
+summary: "A look for the Copperbelt University Robotics Club, from a script wordmark that works on T-shirts to the posts that carry the club through its year."
 year: '2026'
 role: Brand and poster design
 team: CBU Robotics Club
@@ -44,16 +44,18 @@ story: true
 
 ### One club, everywhere it shows up.
 
-The CBU Robotics Club runs workshops, projects and competitions all year. It needed to look like one club wherever it appeared: on a T-shirt, an orientation poster or a member's story.
+The CBU Robotics Club runs workshops, projects and competitions all year round. That's a lot of posters, posts and shirts, made by different people at different times. The club needed to look like one club wherever it appeared: on a T-shirt, an orientation poster or a member's story.
 
 ## How it works
 
 ### A kit of parts that builds a whole year.
 
-Bright blue and black, heavy condensed type, ripped-paper edges and cut-out portraits, with a script "Robotics Club" wordmark that also works on fabric. The same pieces build an event calendar for the year, a membership drive, a World Engineering Day post and the #TellMyStory series, where members say in their own words what the club changed for them.
+Bright blue and black. Heavy condensed type. Ripped-paper edges and cut-out portraits. And a script "Robotics Club" wordmark drawn to work on fabric as well as on screen.
+
+Those few pieces build everything else: an event calendar for the year, a membership drive, a World Engineering Day post, and the #TellMyStory series, where members say in their own words what the club changed for them. That last one is my favourite. The design steps back and lets the people talk.
 
 ## Where it is now
 
 ### On the club's feeds.
 
-The identity runs across the club's social media, and the wordmark carries onto the T-shirt designs too.
+The identity runs across the club's social media, and the wordmark carries onto the T-shirts too.

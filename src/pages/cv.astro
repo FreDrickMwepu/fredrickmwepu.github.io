@@ -1,153 +1,19 @@
 ---
-import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import wwf from '../assets/cutouts/fred-wwf.png';
-import { site, cv, proof } from '../data/site';
+// The CV page became the Record page (Fred 2026-12-09: the site documents his work, it is not a job pitch);
+// this page keeps old /cv links working.
 import { url } from '../lib/url';
-
-const featured = (await getCollection('projects', (p) => p.data.featured && !p.data.draft)).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const to = url('/record');
 ---
 
-<Base title="CV" description={`CV of ${site.name}: ${site.headline}.`}>
-  <header class="wrap page-head head-cutout">
-    <div>
-    <p class="eyebrow">Curriculum vitae</p>
-    <h1>{site.name}</h1>
-    <p class="lead" style="margin-top: 10px">{site.headline} · {site.location}</p>
-    <div class="cv-contact">
-      <a href={`mailto:${site.email}`}>{site.email}</a>
-      <a href={site.links.linkedin}>linkedin.com/in/fredrick-mwepu-743110211</a>
-      <a href={site.links.github}>github.com/FreDrickMwepu</a>
-      <a href={site.links.company}>plastalbotbuilders.com</a>
-    </div>
-    <div class="cv-actions no-print">
-      <a class="btn btn-accent" href={url('/fredrick-mwepu-cv.pdf')} download="Fredrick-Mwepu-CV.pdf">Download CV (PDF)</a>
-      <a class="btn btn-outline" href={url('/#work')}>See the projects</a>
-    </div>
-    </div>
-    <figure class="cutout cutout-tilt-l head-cutout-img no-print">
-      <Image src={wwf} alt="Fredrick in a lilac shirt with a mint backpack" widths={[300, 387]} sizes="240px" loading="eager" />
-    </figure>
-  </header>
-
-  <!-- the numbers that used to sit on the home page -->
-  <section class="wrap cv-proof" aria-label="In numbers">
-    <div class="proof-grid">
-      {
-        proof.map((p) => (
-          <div class="proof-item">
-            <p class="proof-value">{p.value}</p>
-            <p class="proof-label">{p.label}</p>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <div class="wrap" style="padding-bottom: 72px"><div class="sheet cv-grid">
-    <div>
-      <section class="cv-section">
-        <h2>Profile</h2>
-        <p>{cv.profile}</p>
-      </section>
-
-      <section class="cv-section">
-        <h2>Experience</h2>
-        {
-          cv.experience.map((job) => (
-            <div class="job">
-              <div class="job-head">
-                <h3>{job.role}</h3>
-                <span class="job-when">{job.when}</span>
-              </div>
-              <p class="job-org">{job.org}</p>
-              <ul>
-                {job.points.map((pt) => (
-                  <li>{pt}</li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
-      </section>
-
-      <section class="cv-section">
-        <h2>Selected projects</h2>
-        <ul class="cv-list">
-          {
-            featured.map((p) => (
-              <li>
-                <a href={url(`/work/${p.id}`)} style="font-weight: 600">{p.data.title}</a>: {p.data.summary}
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-
-      <section class="cv-section">
-        <h2>Applied engineering</h2>
-        <ul class="cv-list">
-          {cv.applied.map((a) => <li>{a}</li>)}
-        </ul>
-      </section>
-
-      <section class="cv-section">
-        <h2>Education</h2>
-        {
-          cv.education.map((e) => (
-            <div class="job">
-              <div class="job-head">
-                <h3>{e.title}</h3>
-                <span class="job-when">{e.when}</span>
-              </div>
-              <p class="job-org">{e.org}</p>
-            </div>
-          ))
-        }
-      </section>
-    </div>
-
-    <div>
-      <section class="cv-section">
-        <h2>Skills</h2>
-        {
-          cv.skills.map((s) => (
-            <div class="skill-group">
-              <h3>{s.group}</h3>
-              <ul class="chips">
-                {s.items.map((i) => (
-                  <li class="chip">{i}</li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
-      </section>
-
-      <section class="cv-section">
-        <h2>Recognition</h2>
-        {
-          cv.recognition.map((r) => (
-            <div class="recog">
-              <h3>
-                {r.title} · {r.when}
-              </h3>
-              <p>{r.text}</p>
-            </div>
-          ))
-        }
-      </section>
-
-      <section class="cv-section">
-        <h2>Certifications</h2>
-        <ul class="cv-list">
-          {cv.certifications.map((c) => <li>{c}</li>)}
-        </ul>
-      </section>
-    </div>
-  </div></div>
-</Base>
-
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${to}`} />
+    <title>Record · Fredrick Mwepu</title>
+  </head>
+  <body>
+    <p><a href={to}>This page is now the Record →</a></p>
+  </body>
+</html>

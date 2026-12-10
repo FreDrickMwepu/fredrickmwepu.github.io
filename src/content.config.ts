@@ -20,6 +20,8 @@ const projects = defineCollection({
       group: z.enum(groupIds),
       kind: z.string(), // short tag on the card, e.g. Flagship, First build, Client
       loop: z.string().optional(), // muted card video in public/, e.g. loops/robocore-robot.mp4 (poster: same name .webp)
+      // contain = the whole loop always shows in the card window (for loops rendered on the media blue, which fills the rest)
+      loopFit: z.enum(['cover', 'contain']).default('cover'),
       cover: image().optional(),
       coverAlt: z.string().default(''),
       coverFit: z.enum(['cover', 'contain']).default('cover'),
@@ -32,11 +34,15 @@ const projects = defineCollection({
         .array(z.object({ src: image(), alt: z.string(), caption: z.string().optional(), video: z.string().optional() }))
         .default([]),
       links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
+      // credits the page owes, e.g. CC BY 3D models in the pictures: a small line above "Next project"
+      credits: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
       // organisations it was done with or for: ids from src/data/partners.ts, shown as logos under the title
       partners: z.array(z.string()).default([]),
       draft: z.boolean().default(false),
       // a long-form story: "## Chapter" + "### Claim" pairs, a chapter list, pictures inline (no gallery below)
       story: z.boolean().default(false),
+      // a story laid out as a bento: each chapter a cream tile, the gallery pictures stacked beside and between them
+      storyBento: z.boolean().default(false),
     }),
 });
 

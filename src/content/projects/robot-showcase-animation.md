@@ -1,6 +1,6 @@
 ---
 title: Robot showcase animation
-summary: A raw CAD import of a self-balancing robot turned into a cinematic, animated product shot in Blender.
+summary: "A messy CAD import of a self-balancing robot, turned into a cinematic product shot in Blender: cleaned up, dressed, lit and set in motion."
 year: '2026'
 role: 3D cleanup, materials, lighting and animation
 status: Rendered
@@ -28,13 +28,13 @@ story: true
 
 ### A robot's CAD deserves better than a grey screenshot.
 
-I wanted the self-balancing robot's CAD to look like a product, not a screenshot.
+Most robot CAD ends its life as a grey screenshot in a report. I wanted the self-balancing robot to look like a product on a launch page.
 
 ## What I was up against
 
 ### 582 objects, most of them a mess.
 
-The raw CAD import came in as 582 loose objects.
+The raw CAD import came in as 582 loose objects, unnamed and unsorted. Before anything could look good, it had to make sense.
 
 ## How it works
 
@@ -47,10 +47,10 @@ The raw CAD import came in as 582 loose objects.
   <li data-icon="ui/clapperboard"><b>Animation</b><span>Wheels rigged, a 30-second showcase with a levitation effect</span></li>
 </ol>
 
-Every part is sorted into frame, drivetrain, motors, wheels and electronics. The materials cover plastic, anodised aluminium, brushed steel, rubber and circuit boards.
+Every part is sorted into frame, drivetrain, motors, wheels and electronics. The materials cover plastic, anodised aluminium, brushed steel, rubber and circuit boards, all generated in Blender rather than painted on.
 
 ## Where it is now
 
 ### Rendered.
 
-The showcase is rendered and ready to show.
+The showcase is rendered: thirty seconds of a robot that finally looks the part.

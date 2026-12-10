@@ -1,6 +1,6 @@
 ---
 title: RoboCore board twin
-summary: A browser page that talks to the RoboCore board over USB or Wi-Fi and mirrors it in 3D, with tests for the motors, encoders and sonar, and a tilt game.
+summary: "A browser page that talks to the RoboCore board over USB or Wi-Fi and mirrors it in 3D, with tests for every motor, encoder and the sonar, and a tilt game visitors played at a tech fair."
 year: '2026'
 role: Web app and test firmware
 status: Driving real motors; the sonar test is demo-checked only
@@ -8,6 +8,7 @@ partners: [robocore]
 group: software
 kind: Test tool
 loop: loops/board-twin.mp4
+loopFit: contain
 disciplines: [software, electronics]
 lab: true
 order: 6
@@ -28,7 +29,7 @@ links:
 
 ### A test checklist is boring. A board that moves on screen isn't.
 
-Bringing up a new board means working through a long list of tests. I wanted something better: a page where the board on screen follows the real one in my hand, with the tests built in.
+Bringing up a new board means working through a long list of tests, ticking boxes one by one. I wanted something better: a page where the board on screen follows the real one in my hand, with the tests built right in. Testing should feel like playing.
 
 ## How it works
 

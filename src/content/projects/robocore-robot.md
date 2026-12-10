@@ -1,6 +1,6 @@
 ---
 title: RoboCore robot
-summary: The classroom robot built around the controller, with a flat-pack frame that learners put together, wire up and code.
+summary: "A classroom robot that learners put together, wire up and code themselves: a flat-pack frame built around the RoboCore controller."
 year: '2026'
 role: Mechanical design, cable plan and renders
 team: RoboCore team, Plastal-Bot Builders
@@ -72,9 +72,6 @@ Then I studied a flat-pack kit robot and saw another way. V3 is built from flat 
 
 The RoboCore controller sits on top, and an arm at the front lifts and grips. Every cable is modelled in Fusion 360 too, so the wiring is designed, not improvised.
 
-![The RoboCore robot raising and lowering its arm attachment](../../assets/projects/robocore-robot-arm.webp)
-*The lift and gripper.*
-
 ## What broke
 
 ### People loved the board and still asked what the robot was for.
@@ -90,6 +87,3 @@ The robot went through more than twenty design stages in Fusion to get here, and
 ### Designed down to the last cable. Next, the first one gets built.
 
 RoboCore is fully designed, rendered and costed against an imported kit, and the parts for the first build are being sourced. After that comes the build guide, written for the student holding the screwdriver, then testing, then pilots with schools and innovation hubs in Zambia.
-
-![Three-quarter render of the RoboCore robot](../../assets/projects/robocore-robot-iso.webp) ![The planned RoboCore kit box opened to show the parts inside](../../assets/projects/robocore-kit-box.webp)
-*The robot as designed, and the kit box it will ship in.*

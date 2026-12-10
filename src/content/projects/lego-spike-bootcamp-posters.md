@@ -1,6 +1,6 @@
 ---
 title: LEGO SPIKE Prime bootcamp posters
-summary: The full poster run for a Plastal-Bot Builders robotics bootcamp, from the first call for registrations to the closing thank-you.
+summary: "The full poster run for a Plastal-Bot Builders robotics bootcamp, from the first call for registrations to the closing thank-you, all built from one kit of parts."
 year: '2025'
 role: Poster and social media design
 team: Plastal-Bot Builders
@@ -47,16 +47,20 @@ story: true
 
 ### Every step of a bootcamp needs its own poster.
 
-Plastal-Bot Builders ran a LEGO Education SPIKE Prime bootcamp for young learners at the American Corner at the Copperbelt University, supported by American Spaces Zambia. Every step needed a poster: the call for registrations, the schedule, who was teaching and judging, daily reminders and a thank-you at the end.
+Plastal-Bot Builders ran a LEGO Education SPIKE Prime bootcamp for young learners at the American Corner at the Copperbelt University, supported by American Spaces Zambia.
+
+A six-week bootcamp talks to people a lot. Every step needed a poster: the call for registrations, the schedule, who was teaching and judging, daily reminders, and a thank-you at the end.
 
 ## How it works
 
 ### Build the parts once, then swap the words.
 
-Every piece is made from the same parts: a white grid with crosshair marks, blocks of teal and yellow, the LEGO Education and partner logos in fixed places, and black-and-white cut-out portraits for the people. Once the set existed, a new poster meant swapping the words and the photo, which kept the whole run looking like one event.
+Rather than design twenty posters, I designed one set of parts: a white grid with crosshair marks, blocks of teal and yellow, the LEGO Education and partner logos in fixed places, and black-and-white cut-out portraits for the people.
+
+Once the set existed, a new poster meant swapping the words and the photo. Fast to make, and the whole run looked like one event from the first post to the last.
 
 ## Where it is now
 
 ### Published for the bootcamp.
 
-The full run went out for the bootcamp. Posters that show the learners themselves are left out here.
+The full run went out with the bootcamp. Posters that show the learners themselves are left out here.

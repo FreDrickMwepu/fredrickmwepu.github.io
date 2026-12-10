@@ -1,6 +1,6 @@
 ---
 title: Modular robot arms for Obward
-summary: A matching pair of printable robot arms for EO Robotics' Obward robot, each joint a NEMA 14 stepper driving a printed planetary gearbox, ending in a servo gripper.
+summary: "A matching pair of printable arms for EO Robotics' Obward robot: NEMA 14 steppers driving printed planetary gearboxes, joint after joint, ending in a servo gripper."
 year: '2026'
 role: Mechanical design and joint electronics
 team: EO Robotics
@@ -43,13 +43,15 @@ story: true
 
 ### A robot needed a pair of arms.
 
-EO Robotics' robot, Obward, needed arms. The brief: printable, one joint design reused along the arm, and a matching left and right pair.
+EO Robotics' robot, Obward, had a body and no arms. The brief was clear: make them printable, reuse one joint design all the way down the arm, and build a matching left and right pair.
 
 ## The turn
 
 ### Small servos weren't right. Steppers were.
 
-My first arm used small hobby servos, and it didn't look or feel right. It moved to stepper motors, and then to NEMA 14 steppers, each driving a printed planetary gearbox. I also tried starting again from scratch, slimmer, with a worm drive at the shoulder. Then I saw the arm on the real robot and went back to the stepper arm. The rule from then on: improve it, don't redesign it.
+My first arm ran on small hobby servos, and it didn't look or feel right. So it moved to stepper motors, then to NEMA 14 steppers, each driving its own printed planetary gearbox.
+
+At one point I started again from scratch: slimmer, with a worm drive at the shoulder. Then I saw the arm on the real robot and went straight back to the stepper arm. The rule from that day on: improve it, don't redesign it.
 
 ## How it works
 
@@ -62,15 +64,17 @@ My first arm used small hobby servos, and it didn't look or feel right. It moved
   <li data-icon="ui/gauge"><b>Encoder</b><span>A 23 mm round board reads the joint angle</span></li>
 </ol>
 
-The shoulder swing gets its own drive, a NEMA 14 with a two-stage 25:1 gearbox, built into the robot's shoulder bay. At the end of the arm, a servo gripper opens and closes on a small bearing at its pivot. The arm is modelled with the real screws and threaded inserts it will be built with, in EO's own dark grey, and the left arm is a true mirror of the right, so both stay in step whenever one changes.
+The shoulder swing gets its own drive, a NEMA 14 with a two-stage 25:1 gearbox, tucked into the robot's shoulder bay. At the far end, a servo gripper opens and closes on a small bearing at its pivot.
+
+Every screw and threaded insert in the model is the real one it will be built with, all in EO's own dark grey. And the left arm is a true mirror of the right, so when one changes, both stay in step.
 
 ## What broke
 
 ### Strong isn't the same as good-looking, and boards like to grow.
 
-The strengthened arm frame worked but looked boxy, so it became ribbed truss bays that put material only where the load runs.
+The strengthened arm frame did its job but looked boxy. It became ribbed truss bays instead, putting material only where the load actually runs.
 
-Each joint also needs its own little driver: an ESP32-C3, a TMC2209 stepper driver and CAN bus, so every joint can be controlled and read over one cable. My first layout was 40 × 35 mm and stuck out of the arm. A 35 mm square matching the motor's back face still wasn't right. The final version is a 23 mm round board that fits the encoder's pocket, so the electronics disappear inside the arm.
+Each joint also needs its own small driver: an ESP32-C3, a TMC2209 stepper driver and CAN bus, so every joint can be controlled and read over a single cable. My first layout was 40 × 35 mm and stuck out of the arm. A 35 mm square matching the motor's back face still wasn't right. The final board is a 23 mm circle that drops into the encoder's pocket, so the electronics disappear inside the arm.
 
 ## Where it is now
 

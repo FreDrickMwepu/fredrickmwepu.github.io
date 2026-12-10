@@ -1,6 +1,6 @@
 ---
 title: UniPod workshop posters
-summary: Three workshop campaigns for Mukuba UniPod and the CBU Robotics Club, each in its own colour, plus the posters around them.
+summary: "Three workshop campaigns for Mukuba UniPod and the CBU Robotics Club, one layout and three colours, plus the posters around them."
 year: '2026'
 role: Poster design
 team: Mukuba UniPod and the CBU Robotics Club
@@ -41,13 +41,15 @@ story: true
 
 ### Every workshop needed its own campaign.
 
-Mukuba UniPod and the CBU Robotics Club ran a series of hands-on workshops. Each one needed a main poster, what you'll learn and what to bring, help installing the software before day one, and an introduction to the guest instructor.
+Mukuba UniPod and the CBU Robotics Club ran a series of hands-on workshops, and each one had a lot to say before day one: the main poster, what you'll learn and what to bring, help installing the software in advance, and an introduction to the guest instructor.
 
 ## How it works
 
 ### One layout, three colours.
 
-All three campaigns share one layout, so students learn to read it once, and colour tells them apart: blue for CAD and product design, green for embedded systems and PCB design, deep teal for computer vision and AI.
+All three campaigns share one layout, so students learn to read it once. Colour does the rest: blue for CAD and product design, green for embedded systems and PCB design, deep teal for computer vision and AI.
+
+See one poster, and you know which workshop it belongs to before you've read a word.
 
 ## Where it is now
 

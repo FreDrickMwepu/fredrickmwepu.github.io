@@ -1,6 +1,6 @@
 ---
 title: RoboCore controller V2
-summary: A 4-layer ESP32-S3 robot controller that a classroom robot, a balancing robot and a wheel-leg robot can all share.
+summary: "The robot brain I designed for RoboCore: a 4-layer ESP32-S3 controller, our own circuit drawn from scratch, shared by a classroom robot, a balancing robot and a wheel-leg robot."
 year: '2026'
 role: Schematic, PCB layout, 3D renders and bring-up
 team: RoboCore team, Plastal-Bot Builders
@@ -80,9 +80,6 @@ Here is V2 coming together, from the first schematic sheet to the finished board
 </ol>
 
 All the parts sit on the top side. That left the back free for our artwork and the pin names, so a learner who flips the board over can read what each pin is for.
-
-![Close-up render of the ESP32-S3 module on the RoboCore board](../../assets/projects/controller-v2-esp32.webp) ![Render of the underside of the RoboCore V2 board](../../assets/projects/controller-v2-bottom.webp)
-*The ESP32-S3 up close, and the back, kept for artwork and pin names.*
 
 ## What broke
 

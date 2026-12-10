@@ -30,7 +30,7 @@ const fan = d.group === 'design' && !d.loop
       <span class="wcard-tag">{d.kind}</span>
       <h3 class="wcard-title">{d.title}</h3>
     </div>
-    <div class:list={['wcard-media', `fit-${d.coverFit}`, { 'wcard-media-art': !d.loop && !d.cover, 'wcard-fan': fan.length > 0 }]}>
+    <div class:list={['wcard-media', `fit-${d.coverFit}`, { 'loop-contain': d.loop && d.loopFit === 'contain', 'wcard-media-art': !d.loop && !d.cover, 'wcard-fan': fan.length > 0 }]}>
       {
         fan.length > 0 ? (
           fan.map((img, i) => (

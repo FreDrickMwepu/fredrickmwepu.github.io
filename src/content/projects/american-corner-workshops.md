@@ -1,6 +1,6 @@
 ---
 title: Workshops at the American Corner
-summary: Hands-on coding, robotics and 3D printing workshops with Plastal-Bot Builders at the American Corner at the Copperbelt University.
+summary: "Hands-on coding, robotics and 3D printing workshops with Plastal-Bot Builders at the American Corner at the Copperbelt University, where, for many learners, the first line of code happened."
 year: '2024–2026'
 role: Lead instructor
 team: Plastal-Bot Builders
@@ -29,7 +29,9 @@ story: true
 
 ### For many of them, it was their first time coding.
 
-Our first workshop was Scratch programming at the American Corner. For many of the children it was their first time writing code, and they finished by presenting projects of their own.
+Our first workshop was Scratch programming at the American Corner. For many of the children in the room, it was the first time they had ever written code. By the end, they were standing up and presenting projects of their own.
+
+That's the moment we keep coming back for.
 
 ## How it works
 
@@ -41,10 +43,10 @@ Our first workshop was Scratch programming at the American Corner. For many of t
   <li data-icon="ui/printer"><b>3D printing</b><span>A one-day workshop in June 2026, from setup to a first print</span></li>
 </ol>
 
-In the robotics workshop, learners simulated a circuit in Tinkercad first, then wired the real thing on a breadboard beside it.
+Each workshop builds on the last. In the robotics one, learners simulated a circuit in Tinkercad first, then wired the real thing on a breadboard right beside it, so the screen and the bench told the same story.
 
 ## Where it is now
 
 ### Still going.
 
-The American Corner also hosted our six-week [LEGO SPIKE Prime bootcamp](../lego-spike-bootcamp/) in 2025, and we took the robotics workshop on the road too, for [three days at Konkola Trust Secondary School](../konkola-outreach/). The workshops carry on.
+The American Corner became a second home for our programmes. It hosted our six-week [LEGO SPIKE Prime bootcamp](../lego-spike-bootcamp/) in 2025, and we took the robotics workshop on the road too, for [three days at Konkola Trust Secondary School](../konkola-outreach/). The workshops carry on.

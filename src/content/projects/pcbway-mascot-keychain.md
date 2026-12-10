@@ -1,6 +1,6 @@
 ---
 title: PCBWay mascot keychain
-summary: My entry for PCBWay's mascot challenge, their parrot in a Liverpool kit, drawn in Fusion 360 and made on a laser cutter, cut through and engraved.
+summary: "My entry for PCBWay's mascot challenge: their parrot in a Liverpool kit, drawn in Fusion 360, then cut and engraved on a laser cutter."
 year: '2025'
 role: CAD and laser cutting
 status: Laser cut and engraved
@@ -38,7 +38,7 @@ story: true
 
 ### A mascot challenge, and a match-day kit.
 
-PCBWay ran a mascot design challenge around their parrot. I kept the parrot and dressed it for match day, in a Liverpool kit, and I wanted to make it, not just render it.
+PCBWay ran a mascot design challenge around their parrot. I kept the parrot and dressed it for match day, in a Liverpool kit. And I didn't want it to live only as a render. I wanted to hold it.
 
 ## How it works
 
@@ -51,10 +51,10 @@ PCBWay ran a mascot design challenge around their parrot. I kept the parrot and 
   <li data-icon="ui/hand"><b>The keychain</b><span>Off the machine and into my hand</span></li>
 </ol>
 
-The laser does two different jobs from the same drawing. It cuts the outline right through the wooden board, and it engraves the face, the shirt and the badge into the surface without going through.
+One drawing, two very different jobs. The laser cuts the outline clean through the wooden board, then goes back over the face, the shirt and the badge, marking them into the surface without ever breaking through.
 
 ## Where it is now
 
 ### A keychain you can actually hold.
 
-It went from a render on my screen to a piece of wood in my hand.
+It started as a render on my screen and ended as a piece of wood in my hand: small, light and ready for match day.

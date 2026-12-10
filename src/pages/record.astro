@@ -1,0 +1,141 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import wwf from '../assets/cutouts/fred-wwf.png';
+import { site, cv, proof } from '../data/site';
+import { url } from '../lib/url';
+
+const featured = (await getCollection('projects', (p) => p.data.featured && !p.data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Base title="Record" description={`A record of ${site.name}'s work: roles, projects, studies and recognition.`}>
+  <header class="wrap page-head head-cutout">
+    <div>
+    <p class="eyebrow">Record</p>
+    <h1>What I've done so far</h1>
+    <p class="lead" style="margin-top: 10px">Everything so far, in one place: the roles I've held, the projects I've built, what I've studied and the recognition along the way.</p>
+    <div class="cv-actions no-print">
+      <a class="btn btn-outline" href={url('/#work')}>See the projects</a>
+    </div>
+    </div>
+    <figure class="cutout cutout-tilt-l head-cutout-img no-print">
+      <Image src={wwf} alt="Fredrick in a lilac shirt with a mint backpack" widths={[300, 387]} sizes="240px" loading="eager" />
+    </figure>
+  </header>
+
+  <!-- the numbers that used to sit on the home page -->
+  <section class="wrap cv-proof" aria-label="In numbers">
+    <div class="proof-grid">
+      {
+        proof.map((p) => (
+          <div class="proof-item">
+            <p class="proof-value">{p.value}</p>
+            <p class="proof-label">{p.label}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <div class="wrap" style="padding-bottom: 72px"><div class="sheet cv-grid">
+    <div>
+      <section class="cv-section">
+        <h2>Roles</h2>
+        {
+          cv.experience.map((job) => (
+            <div class="job">
+              <div class="job-head">
+                <h3>{job.role}</h3>
+                <span class="job-when">{job.when}</span>
+              </div>
+              <p class="job-org">{job.org}</p>
+              <ul>
+                {job.points.map((pt) => (
+                  <li>{pt}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="cv-section">
+        <h2>Selected projects</h2>
+        <ul class="cv-list">
+          {
+            featured.map((p) => (
+              <li>
+                <a href={url(`/work/${p.id}`)} style="font-weight: 600">{p.data.title}</a>: {p.data.summary}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2>Applied engineering</h2>
+        <ul class="cv-list">
+          {cv.applied.map((a) => <li>{a}</li>)}
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2>Education</h2>
+        {
+          cv.education.map((e) => (
+            <div class="job">
+              <div class="job-head">
+                <h3>{e.title}</h3>
+                <span class="job-when">{e.when}</span>
+              </div>
+              <p class="job-org">{e.org}</p>
+            </div>
+          ))
+        }
+      </section>
+    </div>
+
+    <div>
+      <section class="cv-section">
+        <h2>Tools</h2>
+        {
+          cv.skills.map((s) => (
+            <div class="skill-group">
+              <h3>{s.group}</h3>
+              <ul class="chips">
+                {s.items.map((i) => (
+                  <li class="chip">{i}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="cv-section">
+        <h2>Recognition</h2>
+        {
+          cv.recognition.map((r) => (
+            <div class="recog">
+              <h3>
+                {r.title} · {r.when}
+              </h3>
+              <p>{r.text}</p>
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="cv-section">
+        <h2>Certifications</h2>
+        <ul class="cv-list">
+          {cv.certifications.map((c) => <li>{c}</li>)}
+        </ul>
+      </section>
+    </div>
+  </div></div>
+</Base>
+

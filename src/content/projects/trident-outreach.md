@@ -1,6 +1,6 @@
 ---
 title: Trident College outreach
-summary: Three sessions with the CBU Robotics Club at Trident College in Solwezi, from computer vision to drones, ending in a mining design challenge and a visit to the mine.
+summary: "Three sessions with the CBU Robotics Club at Trident College in Solwezi, from computer vision to drones, building to a mining design challenge and a visit to the mine itself."
 year: '2026'
 role: Club team member, teaching and demos
 team: CBU Robotics Club
@@ -35,7 +35,9 @@ story: true
 
 ### Taking the club's workshops beyond the university.
 
-The CBU Robotics Club took its workshops to Trident College in Solwezi, and built the sessions around a visit to the Trident mine at the end.
+Workshops usually end in a classroom. This series ended at a mine.
+
+The CBU Robotics Club took its workshops to Trident College in Solwezi and built every session around one destination: a visit to the Trident mine at the end.
 
 ## How it works
 
@@ -48,7 +50,9 @@ The CBU Robotics Club took its workshops to Trident College in Solwezi, and buil
   <li data-icon="ui/pickaxe"><b>The mine</b><span>A visit, ready to spot where drones and AI could help</span></li>
 </ol>
 
-Each session built on the one before, so the second felt like a continuation, not a restart. Every afternoon was a single block of more than three hours, with the mornings kept for our team to prepare and rehearse.
+We wrote it like a story, not a syllabus. Each session picked up where the last one ended, so the second felt like the next chapter, not a restart. By the time students reached the mine, they knew what to look for: the places where drones and AI could actually help.
+
+Every afternoon was a single block of more than three hours, with the mornings kept for our team to prepare and rehearse.
 
 ## Where it is now
 

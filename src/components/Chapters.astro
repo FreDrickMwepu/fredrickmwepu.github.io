@@ -2,14 +2,19 @@
 // Wraps a rendered story into chapters, so wide screens can lay each one out in two columns:
 // <section class="chapter"><header class="chapter-head">## label + ### claim</header><div class="chapter-body">the rest</div></section>
 // The story markdown keeps its plain shape ("## Label", "### Claim", then text, pictures and diagrams).
+// `tiles` (story bento pages): extra classes and a style for each chapter section, in order
+interface Props { tiles?: { cls: string; style: string }[] }
+const { tiles } = Astro.props;
 const html = await Astro.slots.render('default');
 const parts = html.split(/(?=<h2[\s>])/);
 const intro = parts.length && !parts[0].startsWith('<h2') ? parts.shift()! : '';
 const chapters = parts
-  .map((part) => {
+  .map((part, i) => {
     const m = part.match(/^(<h2[\s\S]*?<\/h2>\s*(?:<h3[\s\S]*?<\/h3>)?)([\s\S]*)$/);
     if (!m) return part;
-    return `<section class="chapter"><header class="chapter-head">${m[1]}</header><div class="chapter-body">${m[2]}</div></section>`;
+    const t = tiles?.[i];
+    const attrs = t ? ` class="chapter ${t.cls}" style="${t.style}"` : ' class="chapter"';
+    return `<section${attrs}><header class="chapter-head">${m[1]}</header><div class="chapter-body">${m[2]}</div></section>`;
   })
   .join('');
 ---

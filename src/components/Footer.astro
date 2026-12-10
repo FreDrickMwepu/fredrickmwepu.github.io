@@ -1,9 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import { site } from '../data/site';
-import { url } from '../lib/url';
 import thumbsUp from '../assets/cutouts/fred-thumbs-up.png';
-// "BUILD." with each letter filled with a project (tools/build_letters/), sized in em to match the "LET'S" line
+// "BUILD." with each letter filled with a project (tools/build_letters/), sized in em to the poster type
 import buildLetters from '../assets/art/build-letters.webp';
 
 const year = new Date().getFullYear();
@@ -15,10 +14,10 @@ const links = [
 ];
 ---
 
-<footer class="site-footer on-red" id="contact">
+<footer class="site-footer on-red">
   <div class="wrap footer-poster">
     <p class="poster-word" aria-hidden="true">
-      <span>LET'S</span><span class="build-letters"><Image src={buildLetters} alt="" widths={[600, 1000, 1648]} sizes="(min-width: 1224px) 830px, 66vw" /></span>
+      <span class="build-letters"><Image src={buildLetters} alt="" widths={[600, 1000, 1648]} sizes="(min-width: 1224px) 830px, 66vw" /></span>
     </p>
     <figure class="cutout footer-cutout" aria-hidden="true">
       <Image src={thumbsUp} alt="" widths={[300, 600, 900]} sizes="(min-width: 1000px) 380px, 34vw" />
@@ -26,15 +25,9 @@ const links = [
   </div>
   <div class="wrap footer-grid">
     <div>
-      <p class="eyebrow">Contact</p>
-      <h2 class="footer-title">Building something with robots? Let's talk.</h2>
-      <p class="footer-lead">
-        Hardware and CAD work, collaborations, or robotics education in Zambia: my inbox is open.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn-cream" href={`mailto:${site.email}`}>Email me</a>
-        <a class="btn btn-light" href={url('/cv')}>View my CV</a>
-      </div>
+      <p class="eyebrow">Elsewhere</p>
+      <h2 class="footer-title">Where else to find me</h2>
+      <p class="footer-lead">The finished pieces live here. The work in progress lives there.</p>
     </div>
     <ul class="footer-links">
       {

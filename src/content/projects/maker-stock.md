@@ -1,6 +1,6 @@
 ---
 title: The Maker Stock
-summary: Posts on CAD and 3D printing under the name The Maker Stock, starting with one question, can you 3D print a voting system?
+summary: "The Maker Stock: my own series of short posts on CAD and 3D printing, one idea at a time, starting with one big question: can you 3D print a voting system?"
 role: Writing and design
 status: Posted on social media
 disciplines: [design-media]
@@ -35,16 +35,18 @@ story: true
 
 ### One idea at a time.
 
-The Maker Stock is my own series of short posts that explain one CAD or 3D printing idea at a time, such as what 3D CAD is or what solid modelling means.
+CAD and 3D printing can feel like a wall of jargon from the outside. The Maker Stock is my own series of short posts that takes that wall down one brick at a time: one idea per post, such as what 3D CAD actually is, or what solid modelling means.
 
 ## How it works
 
 ### A quiet grey ground and one object.
 
-Each post sits on a quiet grey ground with a single rendered object. Alongside them run stories that ask a bigger question, starting with this one: can you 3D print a voting system?
+Every post sits on a quiet grey ground with a single rendered object. No clutter, nothing competing for attention: just the idea and the thing that shows it.
+
+Alongside them run stories that ask a bigger question, starting with this one: can you 3D print a voting system?
 
 ## Where it is now
 
 ### Posted on social media.
 
-The posts are up on social media.
+The posts are up on social media, and the series is mine to keep growing.

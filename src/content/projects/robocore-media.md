@@ -1,6 +1,6 @@
 ---
 title: RoboCore videos and print
-summary: A pitch video, an IDE launch film, trade-fair stand loops and a 30-page technical poster set that explain RoboCore to schools and funders.
+summary: "A pitch video, an IDE launch film, trade-fair stand loops and a 30-page technical poster set: four ways of showing schools and funders what RoboCore is."
 year: '2026'
 role: Direction, 3D shots, edit and layout
 team: RoboCore team, Plastal-Bot Builders
@@ -10,9 +10,8 @@ group: experiments
 kind: Film and print
 disciplines: [design-media]
 order: 14
-loop: loops/robocore-media.mp4
-cover: ../../assets/projects/robocore-stand-slide.jpg
-coverAlt: The "So we built RoboCore" slide from the ICTAZ stand video, with the board, the robot and the app side by side
+cover: ../../assets/projects/while-it-prints-youtube.webp
+coverAlt: "The thumbnail of my YouTube video While It Prints, a day at the UniPod: my photo beside sketches of the parts printed that day, with the YouTube logo in the corner"
 tools: [Blender, HyperFrames, KiCad renders, Figma]
 facts:
   - { label: Pitch video, value: 'For the MIT Solve 2027 application' }
@@ -21,6 +20,7 @@ facts:
   - { label: Posters, value: '30-page A4 technical reference' }
 links:
   - { label: Watch the pitch video, url: 'https://youtu.be/_jnTEealU_8' }
+  - { label: Visit my YouTube channel, url: 'https://www.youtube.com/@fredrickmwepu22' }
 story: true
 ---
 
@@ -28,22 +28,24 @@ story: true
 
 ### A robotics kit is hard to explain in words.
 
-Schools, funders and judges need to see the board, the robot and the app working, quickly.
+Describe a robotics kit in a paragraph and people nod politely. Show them the board, the robot and the app working, and they get it in seconds. Schools, funders and judges rarely have more than that, so RoboCore needed to be seen, not just described.
 
 ## How it works
 
 ### Four ways to show it.
 
 - **Pitch video** for RoboCore's MIT Solve application, with Blender shots of the board and robot built from the real CAD files.
-- **IDE launch film:** a short, silent film showing the coding app with live screen recordings.
-- **Stand loops** for the ICTAZ Tech Fair: a main cut, a short attract loop and a technical cut built from real V2 footage.
+- **IDE launch film:** a short, silent film showing the coding app at work, with live screen recordings.
+- **Stand loops** for the ICTAZ Tech Fair: a main cut, a short attract loop to pull people in, and a technical cut built from real V2 footage.
 - **Technical posters:** a 30-page A4 reference set covering the board's pinout, parts and robot builds.
+
+Each one is made for a different moment: a judge with three minutes, a visitor walking past a stand, a teacher who wants the details.
 
 ## What broke
 
 ### People saw the parts and asked what it all does.
 
-At the ICTAZ Tech Fair, some visitors couldn't see the whole project from what we showed. So I made short animations of the robot on missions, delivering things and clearing up, to show what it does.
+At the ICTAZ Tech Fair, some visitors couldn't see the whole project from what we showed. They saw parts, not purpose. So I made [short animations of the robot on missions](../robocore-in-motion/), delivering things and clearing up, to show what it's for.
 
 ## Where it is now
 

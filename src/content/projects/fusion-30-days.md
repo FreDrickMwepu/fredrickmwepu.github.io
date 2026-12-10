@@ -1,23 +1,22 @@
 ---
 title: Learn Fusion 360 in 30 days
-summary: Thumbnails for my 30-day Fusion 360 video course, one object a day, from a simple box to a carabiner.
+summary: "Thirty thumbnails for my 30-day Fusion 360 video course: one object a day, from a simple box to a carabiner, all in one frame."
 role: Thumbnail design
 status: Made for the course videos
 disciplines: [design-media, teaching]
 group: design
 kind: Own series
 order: 4
-cover: ../../assets/design/fusion-30-days/introduction.jpg
-coverAlt: Thumbnail reading Master Fusion 360 in 30 days with a black and white portrait of Fredrick
-coverFit: contain
+cover: ../../assets/design/fusion-30-days/introduction.webp
+coverAlt: Thumbnail reading Learn Fusion 360 in 30 days, with a black and white portrait of Fredrick and the Fusion 360 logo
 tools: [Figma, Fusion 360]
 facts:
   - { label: Series, value: '30 days plus an introduction' }
   - { label: Format, value: '1280 × 720 video thumbnails' }
   - { label: Made in, value: 'Figma, with renders from Fusion 360' }
 gallery:
-  - src: ../../assets/design/fusion-30-days/introduction.jpg
-    alt: Introduction thumbnail reading Master Fusion 360 in 30 days
+  - src: ../../assets/design/fusion-30-days/introduction.webp
+    alt: Introduction thumbnail reading Learn Fusion 360 in 30 days
     caption: The introduction
   - src: ../../assets/design/fusion-30-days/day-17-gear.jpg
     alt: Day 17 thumbnail with a rendered spur gear
@@ -35,13 +34,15 @@ story: true
 
 ### Thirty videos, one course.
 
-A course with 30 videos needs 30 thumbnails that look like one course. Each day is a new object to model, so the object became the star of every thumbnail.
+A course with 30 videos needs 30 thumbnails that still look like one course. Each day brings a new object to model, so the answer was simple: make the object the star of every thumbnail.
 
 ## How it works
 
 ### The frame never changes. The object does.
 
-My portrait in black and white on the left, a yellow day tag, and the day's object in full colour on the right. Across the month the objects go from a box with a lid and a pen holder to dice, a robotic arm with grippers, headphones, a spanner, a spur gear, a coffee mug, a nut and bolt, a business card holder and a carabiner.
+The layout stays put: my portrait in black and white on the left, a yellow day tag, and the day's object in full colour on the right. Only the object changes, so the whole series reads at a glance and each day still has its own face.
+
+Across the month, the objects climb in difficulty: from a box with a lid and a pen holder, to dice, a robotic arm with grippers, headphones, a spanner, a spur gear, a coffee mug, a nut and bolt, a business card holder and, finally, a carabiner.
 
 ## Where it is now
 

@@ -1,6 +1,6 @@
 ---
 title: RoboCore brand and launch kit
-summary: The look RoboCore wears at expos and online, a stand banner, flyers and a social kit for the launch, all built around one line.
+summary: "The look RoboCore wears at expos and online: a stand banner, flyers and a social kit for the launch, all built around one line."
 year: '2026'
 role: Brand direction and design
 team: RoboCore team, Plastal-Bot Builders
@@ -36,19 +36,21 @@ story: true
 
 ### RoboCore needed to look like itself.
 
-At an expo, people give a stand a few seconds. RoboCore needed a look that leads with the robot and the promise, with Plastal-Bot Builders signing small as the maker.
+At an expo, a stand gets a few seconds of someone's attention, if that. RoboCore needed a look that leads with the robot and the promise, with Plastal-Bot Builders signing small as the maker.
 
 ## The turn
 
 ### One line instead of three words.
 
-The first tagline was "Build. Code. Create." It said what you do, not why it matters. We replaced it with one line that says both: Robotics that Zambian classrooms can own.
+The first tagline was "Build. Code. Create." It said what you do, not why it matters. So we replaced it with one line that says both: Robotics that Zambian classrooms can own.
 
 ## How it works
 
 ### One kit, every size.
 
-Navy, yellow and cream, with contour lines drawn from the real Copperbelt land, and the robot rendered in Blender from its actual design. The same parts build a roll-up, an outdoor banner, a two-sided flyer and a tri-fold brochure at standard print sizes, each with a QR code to the website. Online, a social kit and a set of launch posts carry the same look.
+Navy, yellow and cream. Contour lines drawn from the real land of the Copperbelt. And the robot, rendered in Blender from its actual design, not an illustration of it.
+
+The same parts build everything: a roll-up, an outdoor banner, a two-sided flyer and a tri-fold brochure at standard print sizes, each with a QR code to the website. Online, a social kit and a set of launch posts carry the same look, so the stand and the feed feel like one brand.
 
 ## Where it is now
 

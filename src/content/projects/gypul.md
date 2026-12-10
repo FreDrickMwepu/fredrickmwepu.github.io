@@ -1,6 +1,6 @@
 ---
 title: Gypul, my first balancing robot
-summary: A hand-built, 3D-printed self-balancing robot, and the prototype RoboCore grew out of.
+summary: "My first self-balancing robot: hand-built, 3D printed, and the prototype RoboCore grew out of."
 role: Design, build and code
 status: Built and working
 group: robots
@@ -26,7 +26,9 @@ story: true
 
 ### Could I build the robot myself?
 
-Since 2022 I've been part of programmes that put robotics in front of young people across Zambia. The same wall kept coming up: robot kits are expensive to import, or simply not available here. Gypul started as a simple question. Could I build one myself?
+Since 2022 I've been part of programmes that put robotics in front of young people across Zambia, and the same wall kept coming up. Robot kits are expensive to import, when you can find them here at all.
+
+Gypul began as a simple, slightly stubborn question: what if I just built one myself?
 
 ## How it works
 
@@ -39,16 +41,20 @@ Since 2022 I've been part of programmes that put robotics in front of young peop
   <li data-icon="ui/circle-dot"><b>Wheels</b><span>Roll back under the lean, and it stays up</span></li>
 </ol>
 
-I designed and printed the body, wired the electronics by hand and wrote the code that keeps it upright.
+Gypul stands on two wheels and, by rights, should fall flat on its face. It doesn't, because it never stops correcting. I designed and printed the body, wired the electronics by hand and wrote the code that keeps it upright.
 
 ## What broke
 
 ### Balance is mostly about where the weight sits.
 
-The hard part wasn't any single part. Where the weight sits changes everything, and the motion sensor needed careful calibration before the robot trusted what it was feeling. I wasn't an expert in any of it, 3D modelling, electronics, control or code, so Gypul is where I learned all four at once.
+No single part was the problem. Where the weight sits changes everything, and the motion sensor needed careful calibration before the robot could trust what it was feeling.
+
+I wasn't an expert in any of it: 3D modelling, electronics, control or code. Gypul is where I learned all four at once, mostly by watching it fall over.
 
 ## Where it is now
 
 ### Built, working, and the reason RoboCore exists.
 
-Gypul showed me how much a learner gets out of a robot they can see inside. That's why [RoboCore](../robocore-robot/) exists, and why the RoboCore controller has a motion sensor on board. Its grandchild is the [wheel-leg robot](../wheel-leg-robot/), and its CAD became the [robot showcase animation](../robot-showcase-animation/).
+Gypul showed me how much a learner gets from a robot they can see inside. That's why [RoboCore](../robocore-robot/) exists, and why the RoboCore controller carries a motion sensor on board.
+
+The family keeps growing. Its grandchild is the [wheel-leg robot](../wheel-leg-robot/), and its CAD went on to star in the [robot showcase animation](../robot-showcase-animation/).

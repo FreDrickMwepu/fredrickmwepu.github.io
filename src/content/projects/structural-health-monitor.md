@@ -1,6 +1,6 @@
 ---
 title: Embedded structural health monitor
-summary: A low-cost system that watches a structure's vibration, strain and surroundings to catch early signs of damage, designed for Zambian conditions.
+summary: "A low-cost system that listens to a structure's vibration, strain and surroundings to catch early signs of damage, designed for Zambian conditions."
 year: '2026'
 role: Group member, system design, embedded hardware and CAD
 team: Computer Engineering group project, The Copperbelt University
@@ -31,13 +31,13 @@ story: true
 
 ### Bridges are mostly checked by eye.
 
-Bridges and buildings are mostly checked by eye, every so often. Damage found late is expensive and dangerous.
+Most bridges and buildings are checked by eye, every so often. By the time damage is visible, it's already expensive, and sometimes dangerous.
 
 ## What I was up against
 
 ### Most monitoring assumes internet and a big budget.
 
-Most structural monitoring systems assume constant internet and a big budget, which doesn't fit many Zambian sites. So ours had to be cheap, modular, and able to keep working when the network doesn't.
+Most structural monitoring systems assume a steady internet connection and a big budget. Neither fits many Zambian sites. So ours had to be cheap, modular, and able to keep working when the network doesn't.
 
 ## How it works
 
@@ -49,10 +49,12 @@ Most structural monitoring systems assume constant internet and a big budget, wh
   <li data-icon="ui/triangle-alert"><b>Early warning</b><span>Flags signs of stress or deterioration as they appear</span></li>
 </ol>
 
-As a team of four, we reviewed existing systems to set the requirements, designed the architecture and the hardware, and planned the enclosure, the electronics and the embedded logic. I also modelled the RC frame and the monitor's enclosure in Fusion 360.
+The thinking happens on the device, not in the cloud, so a lost signal doesn't mean a blind spot.
+
+We were a team of four. Together we reviewed existing systems to set the requirements, designed the architecture and the hardware, and planned the enclosure, the electronics and the embedded logic. I also modelled the RC frame and the monitor's enclosure in Fusion 360.
 
 ## Where it is now
 
 ### Designed as a university group project.
 
-Continuous, low-cost monitoring means maintenance can be planned before something fails, not after.
+The idea is simple: watch a structure all the time, cheaply, and maintenance can be planned before something fails, not after.

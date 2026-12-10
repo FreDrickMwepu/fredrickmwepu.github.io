@@ -31,14 +31,14 @@ const catalogue: { part: string; w: number }[] = [
   // lab (8)
   { part: 'uno4', w: 160 }, { part: 'resistors', w: 120 }, { part: 'calipers', w: 160 }, { part: 'circuit', w: 170 },
   { part: 'launch', w: 120 }, { part: 'screws', w: 160 }, { part: 'iron', w: 170 }, { part: 'diyrobot', w: 130 },
-  // cv (8)
+  // record (8)
   { part: 'uno5', w: 150 }, { part: 'capacitor', w: 140 }, { part: 'shuttle2', w: 160 }, { part: 'leds', w: 150 },
   { part: 'uno6', w: 160 }, { part: 'printed', w: 160 }, { part: 'spaceship2', w: 170 }, { part: 'caps', w: 150 },
 ];
 
 // Home (24 parts), About and CV (10 each) between them show every part; other pages (case
 // studies, 404) start at a point taken from their path, so they differ but stay the same per build.
-const pageStart: Record<string, number> = { '/': 0, '/about': 24, '/cv': 34 };
+const pageStart: Record<string, number> = { '/': 0, '/about': 24, '/record': 34 };
 const path = pathWithoutBase(Astro.url.pathname);
 const hash = [...path].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const from = Astro.props.from ?? pageStart[path] ?? hash % catalogue.length;

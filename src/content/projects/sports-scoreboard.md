@@ -1,6 +1,6 @@
 ---
 title: Digital sports scoreboard
-summary: The structure and mechanics of an LED scoreboard, taken to prototype stage and issued as a print-ready A1 technical sheet.
+summary: "The frame and mechanics of the CBU Robotics Club's LED scoreboard, taken to prototype and issued as a print-ready A1 technical sheet."
 year: '2026'
 role: Structural and mechanical design
 team: CBU Robotics Club
@@ -25,16 +25,18 @@ story: true
 
 ### The club wanted its own scoreboard.
 
-The CBU Robotics Club set out to build an LED scoreboard, and I took on the structure and the mechanics.
+The CBU Robotics Club set out to build its own LED scoreboard, and I took on the part that holds it all together: the structure and the mechanics.
 
 ## How it works
 
 ### Segments of light in a frame.
 
-I designed the frame and structure in Fusion 360, the holders for the horizontal and vertical LED segments and the time dots, and diffusers that spread each LED into an even bar of light.
+Every digit on a scoreboard is a handful of bars that switch on and off. I designed what holds them: the frame and structure in Fusion 360, holders for the horizontal and vertical LED segments, and the time dots.
+
+A bare LED is a bright point, not a bar. So each segment gets a diffuser that spreads its light into one even stripe, the way a scoreboard should look from across the room.
 
 ## Where it is now
 
 ### On one sheet, ready to build.
 
-The design went to prototype stage and was issued as a single A1 technical sheet: the views, the parts and the details needed to build it.
+The design reached prototype stage and was issued as a single A1 technical sheet: every view, every part and every detail needed to build it, on one page.

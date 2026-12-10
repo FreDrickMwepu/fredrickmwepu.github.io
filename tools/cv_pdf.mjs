@@ -1,11 +1,11 @@
 // Makes public/fredrick-mwepu-cv.pdf from the CV page with Chrome's print engine (the page's own print styles).
-// Start the dev server first, then: node tools/cv_pdf.mjs [http://localhost:4327/cv/]
+// Start the dev server first, then: node tools/cv_pdf.mjs [http://localhost:4327/record/]
 import { spawn } from 'node:child_process';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const pageUrl = process.argv[2] || 'http://localhost:4327/cv/';
+const pageUrl = process.argv[2] || 'http://localhost:4327/record/';
 const out = 'public/fredrick-mwepu-cv.pdf';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const port = 9300 + Math.floor(Math.random() * 500);

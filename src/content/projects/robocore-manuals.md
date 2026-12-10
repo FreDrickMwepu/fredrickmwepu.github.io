@@ -1,6 +1,6 @@
 ---
 title: RoboCore manuals
-summary: Ten documents that take a learner from opening the box to building, coding and fixing the robot, from a one-page quick start to a teacher's guide.
+summary: "Ten documents that take a learner from opening the box to building, coding and fixing the robot: from a one-page quick start to a full teacher's guide, all designed in Figma."
 year: '2026'
 role: Writing, design and layout
 team: RoboCore team, Plastal-Bot Builders
@@ -10,8 +10,8 @@ group: teaching
 kind: Manuals
 disciplines: [teaching, design-media]
 order: 30
-cover: ../../assets/projects/manuals/build-guide.jpg
-coverAlt: Pages of the RoboCore build guide laid out side by side, with line drawings of each step
+cover: ../../assets/projects/manuals/manuals-set.jpg
+coverAlt: "The RoboCore manuals fanned out together: troubleshooting, mission cards, block reference, teacher's guide, controller guide, safety and quick start, with the build guide, IDE manual and pinout card in front"
 tools: [Figma, Fusion 360, Blender, Python]
 facts:
   - { label: Documents, value: "Ten, from quick start to teacher's guide" }
@@ -41,13 +41,17 @@ story: true
 
 ### A kit is only as good as its instructions.
 
-A box of parts teaches nothing on its own. RoboCore needed manuals for the robot, the controller and the coding app, and I wanted every one of them designed properly in Figma, not typed up as an afterthought.
+A box of parts teaches nothing on its own. The instructions are where a kit becomes a lesson.
+
+RoboCore needed manuals for the robot, the controller and the coding app, and I wanted every one of them designed properly in Figma, not typed up as an afterthought.
 
 ## What I was up against
 
 ### A wrong instruction is worse than none.
 
-In a RoboCore class, students build the robot themselves while the teacher checks. So the manuals speak to the student, with a "teacher check" where it matters. And every fact on them had to match the real product, so each one was checked against the board's pin reference, its test notes, the circuit board itself and the app's source.
+In a RoboCore class, students build the robot themselves while the teacher checks their work. So the manuals speak straight to the student, with a "teacher check" wherever it matters.
+
+And every fact had to match the real product. One wrong pin number can cost a class a whole lesson. So each document was checked against the board's pin reference, its test notes, the circuit board itself and the app's source code.
 
 ## How it works
 
@@ -60,10 +64,10 @@ In a RoboCore class, students build the robot themselves while the teacher check
   <li data-icon="ui/life-buoy"><b>Fix</b><span>Troubleshooting and spares, plus a teacher's guide</span></li>
 </ol>
 
-The mission cards turn the robot into a set of challenges: a traffic light, a doorbell, driving a square, stopping before a wall, following a line, a delivery robot and more.
+The mission cards are where it gets fun. They turn the robot into a set of challenges: a traffic light, a doorbell, driving a square, stopping before a wall, following a line, a delivery robot and more.
 
 ## Where it is now
 
 ### Drafts, waiting for the first real build.
 
-All ten exist as drafts. Before anything is printed, each step gets checked on the first real build of the robot.
+All ten exist as drafts. Before anything is printed, every step gets checked against the first real build of the robot.

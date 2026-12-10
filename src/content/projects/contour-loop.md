@@ -1,6 +1,6 @@
 ---
 title: Copperbelt contour loop
-summary: Moving contour lines generated from real elevation data of the Copperbelt, made as seamless 20-second loops.
+summary: "The real shape of the Copperbelt, set in motion: contour lines generated from elevation data, made as seamless 20-second loops."
 year: '2026'
 role: Code and design
 status: Live on the RoboCore website
@@ -23,13 +23,13 @@ story: true
 
 ### RoboCore's contour lines are real. I wanted them to move.
 
-The contour lines in RoboCore's branding come from the real shape of the land around the Copperbelt. I wanted them to flow, like a map coming to life.
+The contour lines in RoboCore's branding aren't decoration. They come from the real shape of the land around the Copperbelt. I wanted them to flow, like a map coming to life.
 
 ## The turn
 
 ### Code, not TouchDesigner.
 
-My TouchDesigner licence is for personal work, so I wrote the loop as a script instead. That also meant the brand colours come out exactly right.
+My TouchDesigner licence is for personal work, so I wrote the loop as a script instead. It turned out to be the better choice anyway: with code, the brand colours come out exactly right, every frame.
 
 ## How it works
 
@@ -40,6 +40,8 @@ My TouchDesigner licence is for personal work, so I wrote the loop as a script i
   <li data-icon="ui/waves"><b>Contour lines</b><span>Drawn straight from the slope, no tracing</span></li>
   <li data-icon="ui/repeat"><b>The loop</b><span>Every line sinks exactly five steps, so the end lands on the start</span></li>
 </ol>
+
+The trick is in the last step. Because every line sinks by exactly five steps over twenty seconds, the final frame matches the first, and the loop has no visible seam. It can play forever.
 
 ## Where it is now
 

@@ -1,6 +1,6 @@
 ---
 title: LEGO SPIKE Prime robotics bootcamp
-summary: Six weeks of building and coding LEGO SPIKE Prime robots with learners aged 10 to 16 at the American Corner, with me as lead instructor.
+summary: "Six weeks of building and coding LEGO SPIKE Prime robots with learners aged 10 to 16 at the American Corner, free of charge, with me as lead instructor."
 year: '2025'
 role: Lead instructor
 team: Plastal-Bot Builders
@@ -10,8 +10,8 @@ group: teaching
 kind: Bootcamp
 disciplines: [teaching, robotics-ai]
 order: 3
-cover: ../../assets/projects/teaching/spike-robot.jpg
-coverAlt: A LEGO SPIKE Prime robot with a distance sensor on the front, built by learners during the bootcamp
+cover: ../../assets/projects/teaching/spike-robot-mat.jpg
+coverAlt: A learner's hand setting a LEGO SPIKE Prime robot down on the test mat beside a laptop, on the last day of the bootcamp
 tools: [LEGO SPIKE Prime, Block coding]
 facts:
   - { label: When, value: '31 May to 12 July 2025' }
@@ -32,7 +32,7 @@ story: true
 
 ### Robots, for free, on a Saturday.
 
-Plastal-Bot Builders ran a free LEGO SPIKE Prime bootcamp for young learners at the American Corner at the Copperbelt University, supported by American Spaces Zambia. I was the lead instructor.
+Plastal-Bot Builders ran a free LEGO SPIKE Prime bootcamp for young learners at the American Corner at the Copperbelt University, supported by American Spaces Zambia. No fees, no experience needed, just curiosity. I was the lead instructor.
 
 ## How it works
 
@@ -46,10 +46,10 @@ Plastal-Bot Builders ran a free LEGO SPIKE Prime bootcamp for young learners at 
   <li data-icon="ui/trophy"><b>The challenge</b><span>A final robot challenge in front of judges</span></li>
 </ol>
 
-Lessons ran online on Fridays and hands-on on Saturdays, so every new idea got tried on a real robot the next day.
+Lessons ran online on Fridays and hands-on on Saturdays. So every new idea learned on Friday got tried on a real robot the very next day, while it was still fresh.
 
 ## Where it is now
 
 ### Every learner went home with a certificate.
 
-The bootcamp ended with the robot challenge and a certificate for every learner. I also designed [the posters](../lego-spike-bootcamp-posters/) that ran alongside it.
+Six weeks after opening the box, the learners faced a final robot challenge in front of judges, and every one of them went home with a certificate. I also designed [the posters](../lego-spike-bootcamp-posters/) that ran alongside the bootcamp.

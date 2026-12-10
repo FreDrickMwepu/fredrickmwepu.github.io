@@ -1,33 +1,51 @@
 ---
 title: Wheel-leg balancing robot
-summary: A two-wheeled robot with legs that learns to balance in simulation before it ever touches the floor.
+summary: "Two wheels, two legs and an open lattice body: designed in Fusion, taught to balance in a simulator and given its own phone app, all before it touches the floor."
 year: '2026'
-role: Mechanical design, simulation and training
-status: Trained in simulation, parts ready to print
+role: Design, simulation, training and the app
+status: Designed and trained in simulation, parts ready to print
 partners: [robocore]
 group: robots
 kind: Side project
 loop: loops/wheel-leg-robot.mp4
 disciplines: [robotics-ai, mechanical]
 featured: true
+storyBento: true
 story: true
 order: 3
-cover: ../../assets/projects/wheel-leg-anatomy.webp
-coverAlt: Labelled 3D model of the wheel-leg robot showing its controller, legs, motors and wheels
-tools: [Fusion 360, MuJoCo, Stable-Baselines3, Python, Bambu Lab A1 mini]
+cover: ../../assets/projects/wheel-leg/r5-front-right.webp
+coverAlt: Fusion 360 render of the wheel-leg robot, an open black and white lattice body on two black legs with red motors and white wheels
+coverFit: contain
+tools: [Fusion 360, Bambu Studio, MuJoCo, Stable-Baselines3, Python, JavaScript, WebGL, Bambu Lab A1 mini]
 facts:
   - { label: Brain, value: 'RoboCore V2 (ESP32-S3)' }
   - { label: Weight, value: 'About 540 g (from the CAD)' }
   - { label: Height, value: '139–197 mm to the board top' }
   - { label: Width, value: '181 mm across the wheels' }
-  - { label: Battery, value: 'Three 18650 cells in parallel' }
+  - { label: Battery, value: 'Three Samsung 35E 18650 cells in parallel' }
   - { label: Leg travel, value: '−40° to +40°' }
+  - { label: Printing, value: 'About 11½ hours and 249 g of filament' }
   - { label: Speed, value: '0.3 m/s, in simulation' }
   - { label: Pushes, value: 'Takes 2 N, falls at 2.5 N (simulation)' }
 gallery:
-  - src: ../../assets/projects/wheel-leg-poses.webp
-    alt: The wheel-leg robot in several poses from crouched to fully standing
-    caption: Leg poses from crouched to standing
+  - src: ../../assets/projects/wheel-leg/r5-front-left.webp
+    alt: The wheel-leg robot from the front left, low down, showing the black core, white side plates, red motors and white wheels
+  - src: ../../assets/projects/wheel-leg/r5-front.webp
+    alt: The wheel-leg robot straight from the front, both legs and wheels spread either side of the body
+  - src: ../../assets/projects/wheel-leg/r5-top.webp
+    alt: The wheel-leg robot from above the front, with the RoboCore V2 board on the white deck
+  - src: ../../assets/projects/wheel-leg/r5-rear-left.webp
+    alt: The wheel-leg robot from the rear left, with the tail skid behind the leg
+  - src: ../../assets/projects/wheel-leg/r5-inside-rear.webp
+    alt: The wheel-leg robot with its core and deck hidden, showing the protection board standing behind three purple battery cells
+  - src: ../../assets/projects/wheel-leg/r5-wheel.jpg
+    alt: Close-up of the two-part wheel, a white wheel with a clamp ring held by six small screws and a black tyre
+  - src: ../../assets/projects/wheel-leg/r5-side.webp
+    alt: The wheel-leg robot from the right side, with the crank and rocker linking the body to the leg
+  - src: ../../assets/projects/wheel-leg/r5-inside-front.webp
+    alt: The wheel-leg robot with its core and deck hidden, showing the three purple cells under the controller board
+  - src: ../../assets/projects/wheel-leg/r5-leg.jpg
+    alt: Close-up of the right leg with its wheel hidden, showing the red gearmotor in its ribbed motor box
 ---
 
 ## The spark
@@ -60,6 +78,19 @@ So I sketched the robot I actually wanted and made a short animation of it: a ta
 ![The wheel-leg animation beside the Fusion 360 model built to match it](../../assets/projects/stories/wheel-leg-video-vs-cad.webp)
 *My animation (left) and the Fusion 360 model built to match it.*
 
+## Opening it up
+
+### The box was too closed, so I opened it.
+
+That third body was a closed box: it worked, but you couldn't see anything inside it. For the fifth revision, R5, I wanted a frame you can see into. The body became a black lattice core between two white side plates, and the same straight ribs and triangular pockets run down the legs, the links and the motor boxes.
+
+Printing shaped the rest. I have black and white PLA, so every part is one colour and every plate on my printer is one spool. The wheels needed a lot of support material, which I didn't like, so each wheel became two parts: the wheel, and a clamp ring held on with six small screws. Neither needs any support now.
+
+The real parts are in the model too: the three Samsung 35E cells and the protection board standing in a slot behind them. Everything prints on my A1 mini in seven plates and a fit test, about eleven and a half hours and 249 g of filament.
+
+![Exploded Fusion 360 view of the wheel-leg robot: the board, deck and battery tray lifted above the black lattice core, with the white side plates, the links, the legs with their red motors, and the wheels and tyres pulled out to each side](../../assets/projects/wheel-leg/r5-exploded.webp)
+*R5 pulled apart: board, deck, battery tray, core and side plates, links, legs and motors, wheels and tyres.*
+
 ## How it works
 
 ### Design it, simulate it, train it, then build it.
@@ -77,18 +108,7 @@ The training is built around the real hardware. The simulated robot only gets wh
 ![The simulated wheel-leg robot in MuJoCo being pushed sideways while it balances](../../assets/projects/stories/wheel-leg-sim-push.webp)
 *In the simulator: a 2-newton push, and the robot catches itself.*
 
-## What's in it
-
-### Every part had to earn its place.
-
-<dl class="parts">
-  <div><dt>RoboCore V2 controller</dt><dd>Our own board, and the reason this robot exists: an ESP32-S3 with the motion sensor right on the board.</dd></div>
-  <div><dt>Two MG90S servos at the hips</dt><dd>Cheap, light and already in my box. The catch: they can't tell the board where they are, so the robot only knows the angle it last asked for.</dd></div>
-  <div><dt>Two DG01D-E gearmotors</dt><dd>Small gearmotors with encoders, so the board can measure how fast each wheel turns.</dd></div>
-  <div><dt>683ZZ ball bearings</dt><dd>In every leg pivot. A printed pin wobbles; a bearing doesn't.</dd></div>
-  <div><dt>Three 18650 cells</dt><dd>In parallel: one cell's voltage, three cells' runtime. The V2 board runs straight from a single cell.</dd></div>
-  <div><dt>Bambu Lab A1 mini <small>my go-to</small></dt><dd>My own printer. Every printed part is laid out to fit its 180 mm bed.</dd></div>
-</dl>
+The simulated robot is the third body, the orange one. R5 kept its outline, pivots, legs and wheels and only moved a few grams around, so there's no need to train it again for the new frame.
 
 ## What broke
 
@@ -100,6 +120,34 @@ The fixes came from both sides. In the design, the feet became a skid at the bac
 
 ![The first wheel-leg design with an orange box body](../../assets/projects/stories/wheel-leg-v1.webp) ![The second design with parallelogram legs and a black body](../../assets/projects/stories/wheel-leg-v2.webp)
 *The two designs before the one I drew myself.*
+
+## The app
+
+### It got its own app before it got printed.
+
+I wanted to test and drive it from my phone, so I made it an app: Robot, Test, Drive and Log, with a big red STOP on every screen. Test talks to the board over Wi-Fi, the same link my [board twin](../board-twin/) uses: battery, tilt, and each wheel on its own. Drive balances and drives a simulated robot for now, with a joystick, a top speed and a slider for the leg height.
+
+The robot on screen is the real CAD, exported from Fusion and drawn with my own small WebGL code, so you can turn it round with a finger. Neither screen has met the real robot yet. That comes with the first print.
+
+![The app on a phone: the Test screen with battery and tilt, and the Drive screen with the 3D robot and a joystick](../../assets/projects/stories/wheel-leg-app-phone.webp)
+*Test and Drive on a phone.*
+
+![The app's Drive screen sideways, with the 3D robot in the middle and the joystick on the right](../../assets/projects/stories/wheel-leg-app-landscape.webp)
+*Drive, held sideways.*
+
+## What's in it
+
+### Every part had to earn its place.
+
+<dl class="parts">
+  <div><dt>RoboCore V2 controller</dt><dd>Our own board, and the reason this robot exists: an ESP32-S3 with the motion sensor right on the board.</dd></div>
+  <div><dt>Two MG90S servos at the hips</dt><dd>Cheap, light and already in my box. The catch: they can't tell the board where they are, so the robot only knows the angle it last asked for.</dd></div>
+  <div><dt>Two DG01D-E gearmotors</dt><dd>Small gearmotors with encoders, so the board can measure how fast each wheel turns.</dd></div>
+  <div><dt>683ZZ ball bearings</dt><dd>In every leg pivot. A printed pin wobbles; a bearing doesn't.</dd></div>
+  <div><dt>Three Samsung 35E cells</dt><dd>18650 cells in parallel: one cell's voltage, three cells' runtime. The V2 board runs straight from a single cell.</dd></div>
+  <div><dt>A 1S protection board</dt><dd>Stands in a slot behind the cells and looks after them: no over-charging, no running flat, no short circuits.</dd></div>
+  <div><dt>Bambu Lab A1 mini <small>my go-to</small></dt><dd>My own printer. Every printed part is laid out to fit its 180 mm bed, in black and white PLA with black TPU tyres.</dd></div>
+</dl>
 
 ## Where it is now
 
@@ -114,10 +162,7 @@ Across twenty randomised robots, the current policy stands, drives, turns, stops
   <figcaption>The trained robot in the simulator: balancing, a 2-newton push, driving, turning, crouching and standing tall. About 35 seconds, no sound.</figcaption>
 </figure>
 
-The parts are ready for my printer. After that comes the hard part every robot learner meets: making what works in simulation work on the floor.
-
-![The wheel-leg robot in several poses from crouched to fully standing](../../assets/projects/wheel-leg-poses.webp)
-*From crouched to standing.*
+R5 is drawn down to the last screw and sliced for my printer, and the app is waiting for it. After that comes the hard part every robot learner meets: making what works in simulation work on the floor.
 
 ## If I built it again
 
