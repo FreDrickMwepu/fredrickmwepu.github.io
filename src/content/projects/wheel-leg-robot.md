@@ -129,11 +129,12 @@ I wanted to test and drive it from my phone, so I made it an app: Robot, Test, D
 
 The robot on screen is the real CAD, exported from Fusion and drawn with my own small WebGL code, so you can turn it round with a finger. Neither screen has met the real robot yet. That comes with the first print.
 
-![The app on a phone: the Test screen with battery and tilt, and the Drive screen with the 3D robot and a joystick](../../assets/projects/stories/wheel-leg-app-phone.webp)
-*Test and Drive on a phone.*
-
-![The app's Drive screen sideways, with the 3D robot in the middle and the joystick on the right](../../assets/projects/stories/wheel-leg-app-landscape.webp)
-*Drive, held sideways.*
+<figure class="story-video">
+  <video muted loop playsinline controls preload="none" poster="../../video/wheel-leg-app.webp" aria-label="The wheel-leg app on a laptop and on a phone held sideways. On the laptop, the Test screen runs each wheel of the simulated robot in turn; on the phone, the Drive screen drives it with the joystick and lowers its legs with the height slider">
+    <source src="../../video/wheel-leg-app.mp4" type="video/mp4" />
+  </video>
+  <figcaption>Test on a laptop and Drive on a phone held sideways, both on the simulated robot: the wheels run one at a time, then the robot drives about and lowers its legs. About 20 seconds, no sound.</figcaption>
+</figure>
 
 ## What's in it
 
